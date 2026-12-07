@@ -82,7 +82,11 @@ body:has(.apartment) { background: var(--gray-50); }
 .apartment-gallery { background: var(--white); border-radius: var(--card-radius); overflow: hidden; box-shadow: var(--card-shadow); }
 .apartment-hero { position: relative; height: 400px; background: var(--gray-100); }
 .apartment-stage { height: 100%; background: #111; }
-.apartment-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.apartment-hero img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+.property-price-period { align-self: flex-end; margin: 0 0 3px; color: var(--gray-600); font-weight: 600; }
+.property-detail-page .property-description p { margin: 0; white-space: pre-wrap; line-height: 1.7; color: var(--gray-700); }
+.lightbox { z-index: 10000; }
+.lightbox img { object-fit: contain; }
 .apartment-hero video,
 .apartment-hero iframe { width: 100%; height: 100%; border: 0; display: block; background: #111; object-fit: contain; }
 .apartment-stage { position: relative; }

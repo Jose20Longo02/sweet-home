@@ -1,146 +1,196 @@
-<link rel="stylesheet" href="/css/rentals-catalogue.css?v=20261113-video-stage" />
-<section class="catalogue apartment">
-  <a class="apartment-back" href="<%= cataloguePath %>"><%= lang === 'en' ? 'All furnished apartments' : 'Alle möblierten Wohnungen' %></a>
-  <div class="apartment-layout">
-    <div>
-      <div class="apartment-gallery" data-title="<%= rental.title %>" data-watch="<%= lang === 'en' ? 'Watch the video' : 'Video ansehen' %>" data-play="<%= lang === 'en' ? 'Play video' : 'Video abspielen' %>" data-video-label="<%= lang === 'en' ? 'Apartment video' : 'Video der Wohnung' %>">
-        <% const slideCount = (video ? 1 : 0) + photos.length; %>
-        <div class="apartment-hero">
-          <div class="apartment-stage" id="apartmentStage">
-            <% if (video && video.kind === 'file') { %>
-              <video id="apartmentVideo" controls playsinline src="<%= video.url %>"></video>
-              <button class="video-play-overlay" type="button" aria-label="<%= lang === 'en' ? 'Play video' : 'Video abspielen' %>">
-                <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-                  <circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.6)" stroke="white" stroke-width="2" />
-                  <polygon points="26,20 26,44 46,32" fill="white" />
-                </svg>
-              </button>
-            <% } else if (video && video.embed) { %>
-              <iframe src="<%= video.embed %>" title="<%= lang === 'en' ? 'Apartment video' : 'Video der Wohnung' %>" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-            <% } else if (video) { %>
-              <a class="apartment-video-link" href="<%= video.url %>" target="_blank" rel="noopener"><%= lang === 'en' ? 'Watch the video' : 'Video ansehen' %></a>
-            <% } else if (photos.length) { %>
-              <img id="apartment-hero" src="<%= photos[0] %>" alt="<%= rental.title %>">
-            <% } %>
-          </div>
-          <% if (slideCount > 1) { %>
-            <button type="button" class="gallery-nav prev" id="apartmentPrev" aria-label="<%= lang === 'en' ? 'Previous' : 'Zurück' %>">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="15,18 9,12 15,6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="gallery-nav next" id="apartmentNext" aria-label="<%= lang === 'en' ? 'Next' : 'Weiter' %>">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polyline points="9,18 15,12 9,6"></polyline>
-              </svg>
-            </button>
-          <% } %>
+<link rel="stylesheet" href="/css/property-detail.css?v=20261207-rental-layout" />
+<link rel="stylesheet" href="/css/rentals-catalogue.css?v=20261207-rental-layout" />
+<% const slideCount = (video ? 1 : 0) + photos.length; %>
+<div class="property-detail-page">
+  <nav class="breadcrumb-nav">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="<%= lang === 'en' ? '/en' : '/' %>"><%= lang === 'en' ? 'Home' : 'Start' %></a></li>
+        <li><a href="<%= cataloguePath %>"><%= lang === 'en' ? 'Furnished apartments' : 'Möblierte Wohnungen' %></a></li>
+        <li class="active"><%= rental.title %></li>
+      </ol>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="property-header">
+      <div class="property-title-section">
+        <h1 class="property-title"><%= rental.title %></h1>
+        <div class="property-location">
+          <span class="icon icon-20 icon-inline icon-mask icon-location" style="color: #000;"></span>
+          <%= rental.neighborhood || 'Berlin' %><% if (rental.neighborhood) { %>, Berlin<% } %><% if (rental.fullAddress) { %> (<%= rental.fullAddress %>)<% } %>
         </div>
-        <% if (video || photos.length > 1) { %>
-          <div class="apartment-thumbs">
-            <% if (video) { %>
-              <button type="button" class="is-active is-video" data-kind="<%= video.kind %>" data-src="<%= video.embed || video.url %>" aria-label="<%= lang === 'en' ? 'Video' : 'Video' %>">
-                <% if (photos.length) { %><img src="<%= photos[0] %>" alt=""><% } %>
-                <span class="play-badge" aria-hidden="true">
-                  <svg viewBox="0 0 36 36" width="28" height="28">
-                    <circle cx="18" cy="18" r="17" fill="rgba(0,0,0,0.55)" stroke="white" stroke-width="1.5" />
-                    <polygon points="14,10 14,26 26,18" fill="white" />
-                  </svg>
-                </span>
-              </button>
-            <% } %>
-            <% photos.forEach(function (photo, index) { %>
-              <button type="button" class="<%= !video && index === 0 ? 'is-active' : '' %>" data-kind="photo" data-src="<%= photo %>" aria-label="<%= lang === 'en' ? 'Photo ' + (index + 1) : 'Foto ' + (index + 1) %>">
-                <img src="<%= photo %>" alt="">
-              </button>
-            <% }) %>
+        <% if (rental.rentLabel) { %>
+          <div class="property-meta">
+            <span class="property-price-header"><%= rental.rentLabel %></span>
+            <span class="property-price-period"><%= lang === 'en' ? 'per month' : 'pro Monat' %></span>
           </div>
         <% } %>
       </div>
-      <div class="apartment-copy">
-        <h1><%= rental.title %></h1>
-        <p class="apartment-place"><%= rental.neighborhood || 'Berlin' %><% if (rental.neighborhood) { %>, Berlin<% } %></p>
-        <p class="apartment-rent"><%= rental.rentLabel %> <span><%= lang === 'en' ? 'per month' : 'pro Monat' %></span></p>
-        <section class="apartment-details" aria-labelledby="apartment-details-title">
-          <h2 id="apartment-details-title"><%= lang === 'en' ? 'Apartment details' : 'Angaben zur Wohnung' %></h2>
-          <dl class="apartment-details-grid">
+      <div class="property-actions">
+        <div class="property-actions-row">
+          <button type="button" class="btn btn-outline" id="apartmentShare">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16,6 12,2 8,6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span class="btn-text"><%= lang === 'en' ? 'Share' : 'Teilen' %></span>
+          </button>
+          <a class="btn btn-primary" href="#inquiry">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="btn-text"><%= lang === 'en' ? 'Contact' : 'Kontakt' %></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="property-content">
+      <div class="property-main">
+        <section class="photo-gallery apartment-gallery" data-title="<%= rental.title %>" data-watch="<%= lang === 'en' ? 'Watch the video' : 'Video ansehen' %>" data-play="<%= lang === 'en' ? 'Play video' : 'Video abspielen' %>" data-video-label="<%= lang === 'en' ? 'Apartment video' : 'Video der Wohnung' %>">
+          <div class="gallery-main apartment-hero">
+            <div class="main-photo apartment-stage" id="apartmentStage">
+              <% if (video && video.kind === 'file') { %>
+                <video id="apartmentVideo" controls playsinline src="<%= video.url %>"></video>
+                <button class="video-play-overlay" type="button" aria-label="<%= lang === 'en' ? 'Play video' : 'Video abspielen' %>">
+                  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.6)" stroke="white" stroke-width="2" />
+                    <polygon points="26,20 26,44 46,32" fill="white" />
+                  </svg>
+                </button>
+              <% } else if (video && video.embed) { %>
+                <iframe src="<%= video.embed %>" title="<%= lang === 'en' ? 'Apartment video' : 'Video der Wohnung' %>" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+              <% } else if (video) { %>
+                <a class="apartment-video-link" href="<%= video.url %>" target="_blank" rel="noopener"><%= lang === 'en' ? 'Watch the video' : 'Video ansehen' %></a>
+              <% } else if (photos.length) { %>
+                <img id="apartment-hero" src="<%= photos[0] %>" alt="<%= rental.title %>">
+              <% } %>
+            </div>
+            <% if (slideCount > 1) { %>
+              <button type="button" class="gallery-nav prev" id="apartmentPrev" aria-label="<%= lang === 'en' ? 'Previous' : 'Zurück' %>">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15,18 9,12 15,6"></polyline></svg>
+              </button>
+              <button type="button" class="gallery-nav next" id="apartmentNext" aria-label="<%= lang === 'en' ? 'Next' : 'Weiter' %>">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9,18 15,12 9,6"></polyline></svg>
+              </button>
+            <% } %>
+          </div>
+          <% if (video || photos.length > 1) { %>
+            <div class="gallery-thumbnails apartment-thumbs">
+              <% if (video) { %>
+                <button type="button" class="thumbnail is-active is-video" data-kind="<%= video.kind %>" data-src="<%= video.embed || video.url %>" aria-label="<%= lang === 'en' ? 'Video' : 'Video' %>">
+                  <% if (photos.length) { %><img src="<%= photos[0] %>" alt=""><% } %>
+                  <span class="play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="17" fill="rgba(0,0,0,0.55)" stroke="white" stroke-width="1.5" /><polygon points="14,10 14,26 26,18" fill="white" /></svg>
+                  </span>
+                </button>
+              <% } %>
+              <% photos.forEach(function (photo, index) { %>
+                <button type="button" class="thumbnail <%= !video && index === 0 ? 'is-active active' : '' %>" data-kind="photo" data-src="<%= photo %>" aria-label="<%= lang === 'en' ? 'Photo ' + (index + 1) : 'Foto ' + (index + 1) %>">
+                  <img src="<%= photo %>" alt="<%= rental.title %>">
+                </button>
+              <% }) %>
+            </div>
+          <% } %>
+        </section>
+
+        <section class="property-details">
+          <div class="details-grid">
             <% if (rental.sizeLabel) { %>
-              <div><dt><%= lang === 'en' ? 'Size' : 'Wohnfläche' %></dt><dd><%= rental.sizeLabel %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Size' : 'Wohnfläche' %></span><span class="detail-value"><%= rental.sizeLabel %></span></div></div>
             <% } %>
             <% if (rental.roomsValue) { %>
-              <div><dt><%= lang === 'en' ? 'Rooms' : 'Zimmer' %></dt><dd><%= rental.roomsValue %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Rooms' : 'Zimmer' %></span><span class="detail-value"><%= rental.roomsValue %></span></div></div>
             <% } %>
             <% if (rental.floorValue) { %>
-              <div><dt><%= lang === 'en' ? 'Floor' : 'Etage' %></dt><dd><%= rental.floorValue %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Floor' : 'Etage' %></span><span class="detail-value"><%= rental.floorValue %></span></div></div>
             <% } %>
             <% if (rental.stayLabel) { %>
-              <div><dt><%= lang === 'en' ? 'Length of stay' : 'Mietdauer' %></dt><dd><%= rental.stayLabel %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Length of stay' : 'Mietdauer' %></span><span class="detail-value"><%= rental.stayLabel %></span></div></div>
             <% } %>
             <% if (rental.depositLabel) { %>
-              <div><dt><%= lang === 'en' ? 'Deposit' : 'Kaution' %></dt><dd><%= rental.depositLabel %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Deposit' : 'Kaution' %></span><span class="detail-value"><%= rental.depositLabel %></span></div></div>
             <% } %>
             <% if (rental.availableLabel) { %>
-              <div><dt><%= lang === 'en' ? 'Available from' : 'Einzug ab' %></dt><dd><%= rental.availableLabel %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Available from' : 'Einzug ab' %></span><span class="detail-value"><%= rental.availableLabel %></span></div></div>
             <% } %>
             <% if (rental.utilitiesValue) { %>
-              <div><dt><%= lang === 'en' ? 'Utilities' : 'Nebenkosten' %></dt><dd><%= rental.utilitiesValue %></dd></div>
+              <div class="detail-item"><div class="detail-content"><span class="detail-label"><%= lang === 'en' ? 'Utilities' : 'Nebenkosten' %></span><span class="detail-value"><%= rental.utilitiesValue %></span></div></div>
             <% } %>
-          </dl>
+          </div>
           <% if (rental.note) { %><p class="apartment-note"><%= rental.note %></p><% } %>
         </section>
+
         <% if (description) { %>
-          <section class="apartment-description">
+          <section class="property-description">
             <h2><%= lang === 'en' ? 'Description' : 'Beschreibung' %></h2>
             <p><%= description %></p>
           </section>
         <% } %>
       </div>
+
+      <aside class="property-sidebar">
+        <div class="contact-card apartment-inquiry" id="inquiry">
+          <h3><%= lang === 'en' ? 'Send inquiry' : 'Anfrage senden' %></h3>
+          <p><%= lang === 'en'
+            ? 'Tell us when you would like to move in. This is a request, not a booking.'
+            : 'Schreiben Sie uns, wann Sie einziehen möchten. Das ist eine Anfrage, keine Buchung.' %></p>
+          <% if (formError) { %><p class="catalogue-error"><%= formError %></p><% } %>
+          <form method="post" action="<%= rental.href %>" <% if (process.env.RECAPTCHA_SITE_KEY) { %> data-recaptcha-site-key="<%= process.env.RECAPTCHA_SITE_KEY %>" <% } %>>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <% if (process.env.RECAPTCHA_SITE_KEY) { %>
+              <input type="hidden" name="recaptchaToken" id="rentalRecaptchaToken">
+            <% } %>
+            <input type="text" name="hp_field" tabindex="-1" autocomplete="off" style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+            <label><%= lang === 'en' ? 'Name' : 'Name' %>
+              <input name="name" required maxlength="100" value="<%= form.name %>">
+            </label>
+            <label><%= lang === 'en' ? 'Email' : 'E-Mail' %>
+              <input type="email" name="email" required maxlength="200" value="<%= form.email %>">
+            </label>
+            <div class="apartment-phone">
+              <label><%= lang === 'en' ? 'Code' : 'Vorwahl' %>
+                <input name="countryCode" required maxlength="8" value="<%= form.countryCode || '+49' %>">
+              </label>
+              <label><%= lang === 'en' ? 'Phone' : 'Telefon' %>
+                <input name="phone" required maxlength="30" value="<%= form.phone %>">
+              </label>
+            </div>
+            <div class="apartment-optional">
+              <label><%= lang === 'en' ? 'Move-in' : 'Einzug' %>
+                <input type="date" name="moveIn" value="<%= form.moveIn %>">
+              </label>
+              <label><%= lang === 'en' ? 'Months' : 'Monate' %>
+                <input type="number" name="stay" min="1" max="36" value="<%= form.stay %>">
+              </label>
+              <label><%= lang === 'en' ? 'People' : 'Personen' %>
+                <input type="number" name="people" min="1" max="12" value="<%= form.people %>">
+              </label>
+            </div>
+            <label><%= lang === 'en' ? 'Message' : 'Nachricht' %>
+              <textarea name="message" required minlength="10" maxlength="2000"><%= form.message %></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary catalogue-cta"><%= lang === 'en' ? 'Send inquiry' : 'Anfrage senden' %></button>
+          </form>
+        </div>
+      </aside>
     </div>
-    <aside class="apartment-inquiry" id="inquiry">
-      <h2><%= lang === 'en' ? 'Send inquiry' : 'Anfrage senden' %></h2>
-      <p><%= lang === 'en'
-        ? 'Tell us when you would like to move in. This is a request, not a booking.'
-        : 'Schreiben Sie uns, wann Sie einziehen möchten. Das ist eine Anfrage, keine Buchung.' %></p>
-      <% if (formError) { %><p class="catalogue-error"><%= formError %></p><% } %>
-      <form method="post" action="<%= rental.href %>" <% if (process.env.RECAPTCHA_SITE_KEY) { %> data-recaptcha-site-key="<%= process.env.RECAPTCHA_SITE_KEY %>" <% } %>>
-        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <% if (process.env.RECAPTCHA_SITE_KEY) { %>
-          <input type="hidden" name="recaptchaToken" id="rentalRecaptchaToken">
-        <% } %>
-        <input type="text" name="hp_field" tabindex="-1" autocomplete="off" style="position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-        <label><%= lang === 'en' ? 'Name' : 'Name' %>
-          <input name="name" required maxlength="100" value="<%= form.name %>">
-        </label>
-        <label><%= lang === 'en' ? 'Email' : 'E-Mail' %>
-          <input type="email" name="email" required maxlength="200" value="<%= form.email %>">
-        </label>
-        <div class="apartment-phone">
-          <label><%= lang === 'en' ? 'Code' : 'Vorwahl' %>
-            <input name="countryCode" required maxlength="8" value="<%= form.countryCode || '+49' %>">
-          </label>
-          <label><%= lang === 'en' ? 'Phone' : 'Telefon' %>
-            <input name="phone" required maxlength="30" value="<%= form.phone %>">
-          </label>
-        </div>
-        <div class="apartment-optional">
-          <label><%= lang === 'en' ? 'Move-in' : 'Einzug' %>
-            <input type="date" name="moveIn" value="<%= form.moveIn %>">
-          </label>
-          <label><%= lang === 'en' ? 'Months' : 'Monate' %>
-            <input type="number" name="stay" min="1" max="36" value="<%= form.stay %>">
-          </label>
-          <label><%= lang === 'en' ? 'People' : 'Personen' %>
-            <input type="number" name="people" min="1" max="12" value="<%= form.people %>">
-          </label>
-        </div>
-        <label><%= lang === 'en' ? 'Message' : 'Nachricht' %>
-          <textarea name="message" required minlength="10" maxlength="2000"><%= form.message %></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary catalogue-cta"><%= lang === 'en' ? 'Send inquiry' : 'Anfrage senden' %></button>
-      </form>
-    </aside>
   </div>
-</section>
+</div>
+
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lightbox-close" type="button" aria-label="<%= lang === 'en' ? 'Close' : 'Schließen' %>">&times;</button>
+  <button class="lightbox-nav lightbox-prev" type="button" aria-label="<%= lang === 'en' ? 'Previous' : 'Zurück' %>">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15,18 9,12 15,6"></polyline></svg>
+  </button>
+  <img id="lightboxImage" alt="<%= rental.title %>">
+  <button class="lightbox-nav lightbox-next" type="button" aria-label="<%= lang === 'en' ? 'Next' : 'Weiter' %>">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9,18 15,12 9,6"></polyline></svg>
+  </button>
+</div>
+
 <% if (process.env.RECAPTCHA_SITE_KEY) { %>
   <script src="https://www.google.com/recaptcha/api.js?render=<%= process.env.RECAPTCHA_SITE_KEY %>"></script>
 <% } %>
@@ -154,8 +204,47 @@
   var watchLabel = gallery ? gallery.getAttribute('data-watch') || 'Watch the video' : 'Watch the video';
   var playLabel = gallery ? gallery.getAttribute('data-play') || 'Play video' : 'Play video';
   var videoLabel = gallery ? gallery.getAttribute('data-video-label') || 'Apartment video' : 'Apartment video';
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImage = document.getElementById('lightboxImage');
+
   function playBadge() {
     return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(0,0,0,0.6)" stroke="white" stroke-width="2" /><polygon points="26,20 26,44 46,32" fill="white" /></svg>';
+  }
+  function photoIndexes() {
+    return thumbs.reduce(function (list, item, itemIndex) {
+      if (item.getAttribute('data-kind') === 'photo') list.push(itemIndex);
+      return list;
+    }, []);
+  }
+  function lightboxOpen() {
+    return lightbox && lightbox.classList.contains('show');
+  }
+  function paintLightbox() {
+    if (!lightboxOpen() || !lightboxImage || !thumbs[index]) return;
+    if (thumbs[index].getAttribute('data-kind') !== 'photo') return;
+    lightboxImage.src = thumbs[index].getAttribute('data-src') || '';
+    lightboxImage.alt = title;
+  }
+  function openLightbox() {
+    if (!lightbox || !thumbs[index] || thumbs[index].getAttribute('data-kind') !== 'photo') return;
+    lightbox.hidden = false;
+    lightbox.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    paintLightbox();
+  }
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('show');
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function stepPhoto(direction) {
+    var photos = photoIndexes();
+    if (!photos.length) return;
+    var pos = photos.indexOf(index);
+    if (pos < 0) pos = 0;
+    showPhoto(photos[(pos + direction + photos.length) % photos.length]);
+    paintLightbox();
   }
   function bindPlayOverlay() {
     if (!stage) return;
@@ -214,10 +303,11 @@
       link.textContent = watchLabel;
       stage.appendChild(link);
     }
-    thumbs.forEach(function (item, itemIndex) { item.classList.toggle('is-active', itemIndex === index); });
-    if (typeof thumbs[index].scrollIntoView === 'function') {
-      thumbs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
+    thumbs.forEach(function (item, itemIndex) {
+      var on = itemIndex === index;
+      item.classList.toggle('is-active', on);
+      item.classList.toggle('active', on);
+    });
     bindPlayOverlay();
   }
   thumbs.forEach(function (button, buttonIndex) {
@@ -227,14 +317,52 @@
   var next = document.getElementById('apartmentNext');
   if (prev) prev.addEventListener('click', function () { showPhoto(index - 1); });
   if (next) next.addEventListener('click', function () { showPhoto(index + 1); });
+  if (stage) {
+    stage.addEventListener('click', function (event) {
+      if (event.target.closest('video, iframe, a, button')) return;
+      openLightbox();
+    });
+  }
+  if (lightbox) {
+    lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', function () { stepPhoto(-1); });
+    lightbox.querySelector('.lightbox-next').addEventListener('click', function () { stepPhoto(1); });
+    lightbox.addEventListener('click', function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
   bindPlayOverlay();
   document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && lightboxOpen()) { closeLightbox(); return; }
     if (!thumbs.length) return;
     var tag = event.target && event.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (lightboxOpen()) {
+      if (event.key === 'ArrowLeft') stepPhoto(-1);
+      if (event.key === 'ArrowRight') stepPhoto(1);
+      return;
+    }
     if (event.key === 'ArrowLeft') showPhoto(index - 1);
     if (event.key === 'ArrowRight') showPhoto(index + 1);
   });
+  var share = document.getElementById('apartmentShare');
+  if (share) {
+    share.addEventListener('click', function () {
+      var label = share.querySelector('.btn-text');
+      var original = label ? label.textContent : '';
+      if (navigator.share) {
+        navigator.share({ title: title, url: window.location.href }).catch(function () {});
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+          if (!label) return;
+          label.textContent = '<%= lang === 'en' ? 'Link copied' : 'Link kopiert' %>';
+          setTimeout(function () { label.textContent = original; }, 1600);
+        });
+      }
+    });
+  }
   var form = document.querySelector('.apartment-inquiry form');
   if (!form) return;
   var siteKey = form.getAttribute('data-recaptcha-site-key');

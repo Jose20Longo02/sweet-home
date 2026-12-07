@@ -802,6 +802,7 @@ function catalogueCard(rental, lang) {
     excerpt: excerpt(description),
     cover: photos[0] || '',
     neighborhood: rental.neighborhood || '',
+    fullAddress: rental.full_address || '',
     rentLabel: euroPublic(rental.monthly_rent),
     depositLabel: euroPublic(rental.deposit),
     sizeLabel: size == null || Number.isNaN(size) ? '' : `${size.toLocaleString('de-DE', { maximumFractionDigits: 2 })} m²`,
@@ -921,7 +922,7 @@ async function renderApartment(req, res, resolved, extras) {
     video: presentRentalVideo(rental.video_url),
     cataloguePath: CATALOGUE_PATHS[lang],
     headPartial: '../partials/seo/rental-apartment-head',
-    useMainContainer: true,
+    useMainContainer: false,
     localeAlternatePaths: alternates,
     canonicalUrl: `${base}${canonicalPath}`,
     hreflangAlternates: {
