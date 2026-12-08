@@ -19,7 +19,9 @@
 | `Sweet_Home_Tasks_Sep_Cycle.docx`           | Phase S (S1–S10) — received 2026-09-18. Done except the popup, now in Phase T     |
 | `Sweet_Home_Fixes_Oct_2026.docx`            | Phase T (T1–T8) — received 2026-10-01. **Closed** on the site 2026-10-02            |
 | `Sweet_Home_Tasks_Oct_Cycle.docx`           | Phase U (U0–U6) — received 2026-10-06. Live except the U5 popup items, now in V7   |
-| `Sweet_Home_Push_List_Oct_2026.docx`        | **ACTIVE** November push (V1–V9) — received 2026-10-27. Do V1–V3 first             |
+| `Sweet_Home_Push_List_Oct_2026.docx`        | November push (V1–V9) — received 2026-10-27. Website side finished. BMBy paste and the recrawl quota stay outside Phase W |
+| `Sweet_Home_Jose_Tasks_Dec.docx`            | **ACTIVE** Phase W technical list — received 2026-12-08. Titles and meta first     |
+| `Sweet Home Blog Batch December.docx`       | **ACTIVE** Phase W articles — received 2026-12-08. Two refreshes, two new posts. Nothing published |
 
 
 Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOOK.md)` (go-live / redirects / GSC).
@@ -28,7 +30,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-10-29):** **Phase V**. V4 descriptions are drafted and waiting for Adi. Nothing in that batch is live. The homepage financing card and the mortgage-calculator link are still local until the next deploy. Phase U is on the site except the U5 popup items, which V7 replaces. U6 still applies to every new page.
+- **Current priority (2026-12-08):** **Phase W**. The checklist below is the working list. Nothing in Phase W is implemented and nothing is live. Do W1, then W2 in the publishing order, then W3, then W4. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -65,6 +67,271 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
   - Sources: link a credible source for figures; wording accuracy (e.g. “gesetzliche Maklerkostenteilung (Dezember 2020)” not “Bestellerprinzip”)
   - Capitalize German nouns; clear CTA
   - **GEO / AI:** mention brand **“Sweet Home Berlin”** a few more times in the text
+
+---
+
+# Phase W — December 2026 (Adi, 8 December). Checklist only. Nothing implemented.
+
+**Sources:** `docs/Sweet_Home_Jose_Tasks_Dec.docx` and `docs/Sweet Home Blog Batch December.docx`. Adi's email: she now writes the content. José handles the technical side. The title and meta text is ready to paste. Two posts are refreshes. Two posts are new. Nothing in the batch is published.
+
+**Do the work in this order.** Do not start a later section while an earlier stop is still open.
+
+1. **W0** Rules and stops. Read this before touching a page.
+2. **W1** Five title tags and meta descriptions. Highest impact. Do this first.
+3. **W2** Publish the four articles in Adi's order: prices, families, Charlottenburg, selling.
+4. **W3** Internal links on pages that already exist.
+5. **W4** Technical items to confirm, then close only the ones that are actually open.
+
+Search Console indexing is José's step, after a deploy, and only when he says the request was sent. Do not mark an indexing box done before that. Do not add these URLs to a recrawl batch that is already in progress unless José asks.
+
+## W0 — Rules for this whole phase
+
+- [ ] Work locally. Do not commit, push, or deploy until José asks.
+- [ ] Do not email Adi, Israel, or Irem. José sends the status himself.
+- [ ] U6 applies to every page in this phase. No em dash except a number range. Internal links open in the same tab. External links open in a new tab. An English page links only to an `/en/` URL. Never link a URL that 301s. One link per target. Read the page as a person before it goes live.
+- [ ] The article body is pasted from the batch document. Do not rewrite Adi's facts, tables, examples, or prices. During the read-through, fix only a broken sentence, an em dash, or a missing "Sweet Home Berlin" if the draft never names the brand.
+- [ ] Heading map from the batch document: the "H1" row is the visible page heading. Each section heading in the document is an H2 on the site. Each FAQ question is an H3. The FAQ is real HTML, not an image of a list.
+- [ ] Tables in the document become HTML tables.
+- [ ] The meta title and the H1 are different. Paste each one into its own field.
+- [ ] The layout adds ` | Sweet Home` when the stored title does not already contain "Sweet Home". Blog meta titles in this batch do not include that suffix. Paste them without adding it. The listings title in W1 already includes `| Sweet Home`. Paste that one exactly, so the suffix is not added twice.
+- [ ] A refresh keeps its URL, its hreflang pair, and its current byline. Replace the title, the meta description, the H1, the body, the images, and the read time.
+- [ ] A new post uses the slug in the batch document. Do not invent a shorter slug.
+- [ ] Save the German body from the German article and the English body from the English article. Do not Admin-Save one language. Admin-Save sends that language through DeepL and overwrites the other.
+- [ ] Image files use a relative path under `/images/blog/`. Before using a Wikimedia image, open its file page, confirm the licence allows this use, and credit the author. Two images say "See file page" for the author. Those names are unknown until the file page is open. Do not guess them.
+- [ ] Where the batch says `LINK NEEDED` or `LINK FEHLT`, put the real calculator URL from the table below. Those two words must not appear on the site.
+- [ ] The selling post has no author yet. Adi wrote "To be assigned by Sweet Home" and "Von Sweet Home festzulegen". Stop and ask José before that post is published. Do not assign Irem, Corina, or any other name.
+- [ ] The selling category does not exist yet. Adi allows "Buying guides" / "Kaufleitfäden" until a selling category exists. Use that. Do not invent a category slug.
+- [ ] Add the current-listing cards block only where the site already has listings for that topic.
+- [ ] After each page is deployed, leave the Search Console box open until José confirms the indexing request.
+
+## W1 — New titles and meta descriptions
+
+These five pages get many impressions and few clicks. Paste the strings below. Then José requests indexing for each URL.
+
+- [x] Before pasting the investment-guide meta, open the live English page and check the two figures. Adi's meta says prices around 5,000 EUR/m2 and vacancy near 0.3%. If the page uses different figures, change the meta so it matches the page. Do not change the page to match the meta. Checked 2026-12-08. The page says €5,511/m² for 2025 and vacancy of 0.3%. The meta uses those figures. The page body was not changed.
+
+| URL | Title tag, paste exactly | Meta description, paste exactly |
+| --- | --- | --- |
+| `/en/properties-for-sale-berlin` | Buy an Apartment in Berlin: Current Listings and Prices \| Sweet Home | Browse apartments for sale in Berlin with Sweet Home. Current listings, honest prices and purchase costs, and English-speaking guidance from first search to the notary. |
+| `/en/blog/berlin-rents-by-district-2026` | Berlin Rents by District 2026: What You Pay per m2 | What rent costs across Berlin's districts in 2026, from the most affordable areas to the most expensive, compared side by side in a clear per-square-metre table. |
+| `/en/blog/berlin-real-estate-investment-guide-2026` | Berlin Real Estate Investment Guide 2026: Yields, Prices, Risks | Is Berlin property a good investment in 2026? Prices around 5,000 EUR/m2 and vacancy near 0.3%, plus yields, costs and risks, explained for international investors. |
+| `/en/blog/capital-gains-tax-property-germany` | Capital Gains Tax on German Property: 0% After 10 Years | How capital gains tax works on German property: pay nothing after holding for 10 years (or if you live in it), plus how the speculation period is calculated. |
+| `/en/blog/is-buying-property-in-berlin-worth-it` | Is Buying Property in Berlin Worth It in 2026? | Is it worth buying an apartment in Berlin in 2026? The case for and against, prices, costs, financing and who it suits, for owner-occupiers and investors. |
+
+- [x] `/en/properties-for-sale-berlin` title and meta updated. The title tag was already Adi's sentence. The meta is the new sentence. Visible H1 stays "Apartments for Sale in Berlin".
+- [x] `/en/blog/berlin-rents-by-district-2026` title and meta updated. Visible H1 stays "Berlin Rents 2026: Rent Index for Buyers".
+- [x] `/en/blog/berlin-real-estate-investment-guide-2026` title and meta updated, after the figure check above. Visible H1 stays "Berlin Property Investment: 0.3% Vacancy, €5,511/m²".
+- [x] `/en/blog/capital-gains-tax-property-germany` title and meta updated. The title tag was already Adi's sentence. The meta is the new sentence. Visible H1 stays the same heading.
+- [x] `/en/blog/is-buying-property-in-berlin-worth-it` title and meta updated. Visible H1 stays "Is it still worth buying real estate in Berlin?"
+- [x] View source on each URL and confirm one title tag and one meta description, with no doubled "Sweet Home". Checked on the local preview, 2026-12-08. German pages were not changed.
+- [ ] José requests indexing for these five URLs after the deploy. Leave this box open until he confirms.
+
+**W1 is in the code, not on the live site.** Blog titles and metas are in `config/w1-document-seo.js` and apply only to the English slug. They do not change `title_i18n`, so the H1 stays. The listings meta is the English string in `controllers/propertyController.js`. Deploy before these tags change on sweethome-immobilien.de.
+
+## W2 — Publish four articles
+
+Publishing order, and do not swap it. Article 2 is the hub. The other three link to it.
+
+1. Article 2, Berlin property prices 2026. Refresh.
+2. Article 1, best Berlin districts for families. Refresh.
+3. Article 4, buying an apartment in Charlottenburg. New.
+4. Article 3, selling an apartment in Berlin. New. Opens the selling pillar. Blocked until José names the author.
+
+### W2 shared checks, every article
+
+- [ ] German and English both come from the batch document, not from a translation of each other.
+- [ ] Slug, H1, meta title, meta description, category, author, and read time match the field table for that language.
+- [ ] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence.
+- [ ] Every internal link in the link table below is in a sentence, same tab, one link per target. English points only at `/en/`.
+- [ ] Every source URL at the bottom of the article is an external link in a new tab.
+- [ ] FAQ questions are H3s.
+- [ ] No `LINK NEEDED`, no `LINK FEHLT`, no em dash outside a number range.
+- [ ] hreflang pairs the German URL with the English URL.
+- [ ] The page is in the sitemap.
+- [ ] Human read-through of both languages.
+- [ ] Preview on a free port. Do not use ports 3010 or 3012.
+- [ ] José requests indexing after the deploy. One box per article, left open until he confirms.
+
+### Article 2 — prices. Publish first.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| H1 | Berlin property prices stand at €5,511 per m² going into 2026 and differ almost threefold by district | Immobilienpreise in Berlin lagen zuletzt bei 5.511 € pro m², in Mitte fast dreimal so hoch wie in Spandau |
+| Meta title | Berlin Property Prices 2026, €5,511 per m² by District | Immobilienpreise Berlin 2026 nach Bezirk, 5.511 € pro m² |
+| Meta description | Berlin condos sold for €5,511 per m² on average in 2025, up 5%. All 27 areas compared, from Spandau at €3,235 to Mitte at €9,374. | Eigentumswohnungen in Berlin kosteten 2025 im Schnitt 5.511 € pro m², 5 % mehr als 2024. Alle 27 Lagen von Spandau bis Mitte in einer Tabelle. |
+| Category | Berlin, Market trends | Berlin, Markttrends |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 9 minutes | 9 Minuten |
+| Keyword | berlin property prices | immobilienpreise berlin |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Aerial view of Berlin Mitte with the TV tower, 2012 | Olaf Tausch, CC BY 3.0 or GFDL | Aerial view over the rooftops of Berlin Mitte with the TV tower | Luftbild über die Dächer von Berlin-Mitte mit Fernsehturm |
+| Second, above the district table | Altbau at Grunewaldstraße 82, Schöneberg | Open the file page and copy the author. Do not guess. | Corner Altbau apartment building in Berlin Schöneberg | Altbau-Eckhaus in Berlin-Schöneberg |
+
+Links to weave in. One each.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Where to buy an apartment in Berlin | `/en/blog/where-to-buy-apartment-in-berlin` | `/blog/wo-in-berlin-wohnung-kaufen` |
+| Best districts for families | `/en/blog/best-berlin-districts-for-families` | `/blog/berlin-stadtteile-familien` |
+| Cost of buying | `/en/blog/cost-of-buying-property-berlin` | `/blog/kaufnebenkosten-berlin` |
+| Transfer tax | `/en/blog/berlin-transfer-tax-grunderwerbsteuer` | `/blog/grunderwerbsteuer-berlin` |
+| Purchase costs calculator. The draft says LINK NEEDED / LINK FEHLT. Use these URLs. | `/en/property-purchase-costs-calculator-germany` | `/kaufnebenkosten-rechner` |
+| New build or Altbau | `/en/blog/new-build-vs-altbau-in-berlin-which-is-better` | `/blog/neubau-oder-altbau-berlin` |
+| Buying a tenanted apartment | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| Rents by district | `/en/blog/berlin-rents-by-district-2026` | `/blog/mietpreise-berlin-bezirk` |
+| How to calculate rental yield | `/en/blog/how-to-calculate-rental-yield-berlin` | `/blog/mietrendite-berechnen` |
+| Is buying worth it | `/en/blog/is-buying-property-in-berlin-worth-it` | `/blog/lohnt-sich-immobilie-kaufen-berlin` |
+| Current apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] The 27-area table is the full table from the batch, including the Berlin row at €5,017 / 5.017 € and 11,110 sales.
+- [ ] The five headline figures, the budget table, the purchase-cost table, and the FAQ are all in the body.
+- [ ] Sources are the seven URLs at the end of each language in the batch (Senate press release of 31 July 2026, Gutachterausschuss report and market-analysis page, Berlin transfer-tax FAQ, BGB § 656c, Haus & Grund, Finanztip).
+- [ ] Listing cards if the prices post already supports them.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 1 — families. Publish second.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/best-berlin-districts-for-families` | `/blog/berlin-stadtteile-familien` |
+| H1 | The 7 best Berlin neighborhoods for families in 2026 | Die 7 besten Berliner Bezirke für Familien 2026 |
+| Meta title | The 7 Best Berlin Neighborhoods for Families in 2026 | Die 7 besten Berliner Bezirke für Familien 2026 |
+| Meta description | Seven Berlin districts for families compared by price per m², parks, schools and commute, from Spandau at €3,235 to Prenzlauer Berg at €6,300. | Sieben Berliner Bezirke für Familien im Vergleich nach Preis pro m², Parks und Schulen, von Spandau mit 3.235 € bis Prenzlauer Berg mit 6.300 €. |
+| Category | Berlin, Buying guides | Berlin, Kaufleitfäden |
+| Author | Keep the current byline | Corina Bargan, wie bisher |
+| Read time | 8 minutes | 8 Minuten |
+| Keyword | best neighborhoods for families in berlin | beste bezirke berlin für familien |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Kollwitzplatz, Prenzlauer Berg, 2018 | Joe Mabel | Kollwitzplatz in Prenzlauer Berg with trees and Altbau buildings | Kollwitzplatz in Prenzlauer Berg mit Bäumen und Altbauten |
+| Second, above the schools and Kita section | Playground in the Lietzensee park, 2017 | Fridolin freudenfett | Playground in the Lietzensee park in Charlottenburg | Spielplatz im Lietzenseepark in Charlottenburg |
+
+Links to weave in. One each.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Berlin property prices guide | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| Cost of buying | `/en/blog/cost-of-buying-property-berlin` | `/blog/kaufnebenkosten-berlin` |
+| Prenzlauer Berg listings | `/en/properties-for-sale-prenzlauer-berg` | `/wohnung-kaufen-prenzlauer-berg` |
+| Schöneberg listings | `/en/properties-for-sale-schoeneberg` | `/wohnung-kaufen-schoeneberg` |
+| Charlottenburg listings | `/en/properties-for-sale-charlottenburg` | `/wohnung-kaufen-charlottenburg` |
+| Pankow listings | `/en/properties-for-sale-pankow` | `/wohnung-kaufen-pankow` |
+| Tempelhof listings | `/en/properties-for-sale-tempelhof` | `/wohnung-kaufen-tempelhof` |
+| Reinickendorf listings | `/en/properties-for-sale-reinickendorf` | `/wohnung-kaufen-reinickendorf` |
+| Spandau listings | `/en/properties-for-sale-spandau` | `/wohnung-kaufen-spandau` |
+| Down payment guide | `/en/blog/down-payment-for-buying-apartment-berlin` | `/blog/eigenkapital-wohnungskauf` |
+| Apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] Both comparison tables are in the body: the seven districts, then the 95 m² cost table.
+- [ ] Schools and Kita section keeps both rules: Kita free since 1 August 2018, primary school by catchment.
+- [ ] Sources are the nine URLs at the end of each language (Gutachterausschuss report, Senate press release of 31 July 2026, transfer-tax FAQ, Kita page, primary-school registration, Europa-Schule, Nelson-Mandela-Schule, crime atlas, Haus & Grund).
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 4 — Charlottenburg. Publish third.
+
+| | English | German |
+| --- | --- | --- |
+| Slug, new | `/en/blog/buying-apartment-charlottenburg-guide` | `/blog/wohnung-kaufen-charlottenburg-ratgeber` |
+| H1 | Buying an apartment in Charlottenburg comes down to which corner you pick | Wer in Charlottenburg eine Wohnung kaufen will, entscheidet sich zuerst für eine Ecke |
+| Meta title | Buying an Apartment in Charlottenburg at €5,201 per m² | Wohnung kaufen Charlottenburg, Preise und Lagen 2026 |
+| Meta description | Charlottenburg flats sold for €5,201 per m² on average in 2025. Five areas compared, with trains, protected zones and a worked example. | In Charlottenburg kosteten Wohnungen 2025 im Schnitt 5.201 € pro m². Fünf Lagen im Vergleich, mit Milieuschutz, Anbindung und Rechenbeispiel. |
+| Category | Berlin, Buying guides | Berlin, Kaufleitfäden |
+| Author | Irem Demirci, the author of the other district guides | Irem Demirci, Autorin der anderen Bezirksratgeber |
+| Read time | 6 minutes | 6 Minuten |
+| Keyword | buying an apartment in charlottenburg | wohnung kaufen charlottenburg |
+
+Image, on Wikimedia Commons. Check the licence on the file page. There is no second image.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Savignyplatz, Charlottenburg, 2007 | Uwe Thobae | Savignyplatz in Berlin Charlottenburg | Savignyplatz in Berlin-Charlottenburg |
+
+- [ ] Before writing the three example flats into the page, open the live Charlottenburg listings and confirm they still match the batch, which was checked on 7 December 2026. The three are: let Altbau, 2 rooms, 62.70 m², €252,000; 2 rooms near the palace, 41.17 m², €194,250; Marshall One new build, 2 rooms, 44.93 m², €455,616. If one is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
+
+Links to weave in. The Charlottenburg listings page is mentioned twice in the draft. Link it once.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Charlottenburg listings, once | `/en/properties-for-sale-charlottenburg` | `/wohnung-kaufen-charlottenburg` |
+| New build or Altbau | `/en/blog/new-build-vs-altbau-in-berlin-which-is-better` | `/blog/neubau-oder-altbau-berlin` |
+| Down payment | `/en/blog/down-payment-for-buying-apartment-berlin` | `/blog/eigenkapital-wohnungskauf` |
+| Best districts for families | `/en/blog/best-berlin-districts-for-families` | `/blog/berlin-stadtteile-familien` |
+| Buying a tenanted apartment | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| All apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] The five areas, the 75 m² cost table, the seven Milieuschutz names, the five checks, and the FAQ are in the body.
+- [ ] The Milieuschutz map stays an external link to the borough page, new tab: `https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/stadtentwicklung/stadtplanung/staedtebauliche-bauberatung/artikel.652304.php`
+- [ ] Sources are the seven URLs at the end of each language, including the Klausenerplatz flyer and the Sweet Home Charlottenburg listing URL as a source line, not as a second in-text link.
+- [ ] Listing cards on this post, because Charlottenburg listings exist.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 3 — selling. Publish last. Stop until the author is named.
+
+| | English | German |
+| --- | --- | --- |
+| Slug, new | `/en/blog/selling-apartment-berlin` | `/blog/wohnung-verkaufen-berlin` |
+| H1 | How to sell an apartment in Berlin and what it costs you | So verkaufen Sie Ihre Wohnung in Berlin und so viel bleibt Ihnen am Ende |
+| Meta title | How to Sell an Apartment in Berlin and What It Costs | Wohnung verkaufen in Berlin, Ablauf und Kosten im Überblick |
+| Meta description | Selling a flat in Berlin takes six steps and costs the seller about 3.57% in commission. Documents, taxes, tenant rules and a worked example. | Ein Wohnungsverkauf in Berlin läuft in sechs Schritten und kostet Verkäufer meist 3,57 % Provision. Unterlagen, Steuern, Mieter und Rechenbeispiel. |
+| Category | Berlin, Buying guides, until a selling category exists | Berlin, Kaufleitfäden, until a selling category exists |
+| Author | Ask José. Do not invent one. | Von Sweet Home festzulegen. Ask José. |
+| Read time | 8 minutes | 8 Minuten |
+| Keyword | selling an apartment in berlin | wohnung verkaufen berlin |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Altbau at Apostel-Paulus-Straße 32, Schöneberg | Open the file page and copy the author. Do not guess. | Front of a listed Altbau apartment building in Berlin | Fassade eines denkmalgeschützten Berliner Altbaus |
+| Second, above the costs table | Altbau at Kollwitzstraße 84, Prenzlauer Berg, 2013 | Kvikk | Berlin Altbau with balconies seen from the street | Berliner Altbau mit Balkonen von der Straße gesehen |
+
+- [ ] José has named the author for both languages.
+
+Links to weave in. One each.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| Hausgeld | `/en/blog/hausgeld-service-charges-germany` | `/blog/hausgeld-eigentumswohnung` |
+| Buying a tenanted apartment | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| Capital gains tax | `/en/blog/capital-gains-tax-property-germany` | `/blog/spekulationssteuer-immobilie` |
+| Page for sellers | `/en/owners` | `/owners` |
+
+- [ ] The six steps, the document table, the three tenant rules, the seller cost table, the Charlottenburg couple example (€364,070 sale, about €230,600 left), the timing table, and the FAQ are in the body.
+- [ ] Sources are the eleven URLs at the end of each language (Gutachterausschuss, BGB § 566, § 577, § 656c, § 489, § 311b, Senate conversion page, Haus & Grund, Verbraucherzentrale energy-certificate page as of 31 August 2026, EStG § 23, Senate sale-and-purchase page).
+- [ ] José requests indexing for both URLs after deploy.
+
+## W3 — Internal links on existing pages
+
+Do this after the new Charlottenburg guide and the new selling guide are live, so none of these links point at a 404.
+
+- [ ] Prices post, English and German: add one link to the new Charlottenburg guide beside the existing Moabit and Neukölln guide links. EN `/en/blog/buying-apartment-charlottenburg-guide`. DE `/blog/wohnung-kaufen-charlottenburg-ratgeber`. Do not add a second link if article 2 already links the prices page to itself.
+- [ ] Charlottenburg landing, `/wohnung-kaufen-charlottenburg` and `/en/properties-for-sale-charlottenburg`: add the new guide under "Guides for buying an apartment".
+- [ ] Seller pages `/owners` and `/en/owners`: add one link each to the new selling guide.
+- [ ] Related articles on these four guides, both languages: Kreuzberg (`/blog/wohnung-kaufen-kreuzberg-ratgeber`, `/en/blog/buying-apartment-kreuzberg-guide`), Prenzlauer Berg (`/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`, `/en/blog/buying-apartment-prenzlauer-berg-guide`), Moabit (`/blog/wohnung-kaufen-moabit-ratgeber`, `/en/blog/buying-apartment-moabit-guide`), Neukölln (`/blog/wohnung-kaufen-neukoelln-ratgeber`, `/en/blog/buying-apartment-neukoelln-guide`). Add the Charlottenburg guide once on each.
+- [ ] Homepage, German and English: a "Guides for buyers" strip in the server HTML, not only after a click. Targets, one link each: Immobilienpreise `/blog/immobilienpreise-berlin`, Mietpreise `/blog/mietpreise-berlin-bezirk`, Grunderwerbsteuer `/blog/grunderwerbsteuer-berlin`, Kaufnebenkosten `/blog/kaufnebenkosten-berlin`, and the three calculators `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`. English: `/en/blog/berlin-property-prices-2026`, `/en/blog/berlin-rents-by-district-2026`, `/en/blog/berlin-transfer-tax-grunderwerbsteuer`, `/en/blog/cost-of-buying-property-berlin`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, `/en/rental-yield-calculator-germany`.
+- [ ] Open both homepages in view-source first. V8 already asked for this strip. If a target is already linked, do not add a second link to it. Add only what is missing.
+- [ ] "Link the strong pages to the pages currently on page 2 to 3." Adi did not name those URLs in the December documents. Do not guess them. Wait for José to paste the current page-2 and page-3 URLs, then add one link from the homepage or a pillar guide to each, same rules as above.
+
+## W4 — Technical items to confirm
+
+Confirm each one. Close it only when the check passes. Do not rebuild something that is already correct.
+
+- [ ] Staging host `sweet-home-ien7.onrender.com`: pages send `noindex` and are blocked from crawling. It has been indexed with real listing pages. After the header is live, José submits a removal request in Search Console for that host. Leave the removal box open until he confirms.
+- [ ] Furnished apartment pages: the invalid CAROUSEL structured data (`itemListElement`) is fixed. Validate the German and English apartment URL with the Rich Results Test. The rental lightbox and the sale-style header from 7 December are a separate change. Do not mix that fix into this schema check.
+- [ ] Guide pages: FAQ schema and breadcrumb schema are present on the guides, including the four articles in W2 once they are published. Validate one refresh and one new post.
+- [ ] Calculators: `/kaufnebenkosten-rechner`, `/hypothekenrechner`, `/mietrendite-rechner` and the three English URLs are in `sitemap.xml`, indexed, and paired with hreflang. Confirm. Do not rebuild them.
+- [ ] Mobile map: one finger scrolls the page. Two fingers pan the map. Test on a phone-width view of a page that contains the map.
+- [ ] One overlay rule: a first visit on a phone, arriving from Google, can read the page. No overlay covers it. This applies to every overlay, not only ContactBeat. Desktop and returning visitors stay as they are. The corner button stays. A form the visitor opened is never closed by script. `public/js/contactbeat-triggers.js` stays empty and unloaded. Do not change the V7 script unless a check finds an overlay that still covers that first visit.
 
 ---
 

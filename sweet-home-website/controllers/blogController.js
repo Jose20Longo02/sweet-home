@@ -12,6 +12,7 @@ const { detectLanguageFromFields, getTargetLanguages } = require('../utils/langu
 const { getBlogCoverListingHref } = require('../config/blogCoverListingLinks');
 const { getBlogSlugForLang, withPublicBlogSlug, blogLanguagePaths } = require('../utils/blogSlugI18n');
 const { rewriteEnBlogInternalLinks } = require('../config/n10-berlin-post-slugs');
+const { w1DocumentSeo } = require('../config/w1-document-seo');
 
 const BLOG_TOPIC_DEFS = {
   berlin: ['berlin', 'mitte', 'kreuzberg', 'charlottenburg', 'pankow', 'schoneberg', 'spandau'],
@@ -683,8 +684,10 @@ exports.showPublic = async (req, res, next) => {
       de: siteBase + languagePaths.de,
       en: siteBase + languagePaths.en
     };
+    const w1Seo = lang === 'en' ? w1DocumentSeo(canonicalSlug) : null;
     res.render('blog/blog-detail', {
-      title: pageTitle,
+      title: (w1Seo && w1Seo.title) || pageTitle,
+      seoDescription: (w1Seo && w1Seo.description) || '',
       post: localizedPost,
       coverListingHref: prefixCoverListingHref(getBlogCoverListingHref(post.slug), lang),
       recommendedPosts: recommendedPosts || [],

@@ -17,7 +17,8 @@
     if (clean.length <= max) return clean;
     return `${clean.slice(0, Math.max(0, max - 1)).trim()}…`;
   };
-  const blogDescription = clampText(post.excerpt || post.description || post.title, 155);
+  const approvedMeta = (typeof seoDescription !== 'undefined' && seoDescription) ? String(seoDescription).trim() : '';
+  const blogDescription = approvedMeta || clampText(post.excerpt || post.description || post.title, 155);
   const publishedDate = post.published_at || post.created_at;
   const modifiedDate = post.updated_at || publishedDate;
   const pageTitle = (typeof title !== 'undefined' && title) ? title : post.title;

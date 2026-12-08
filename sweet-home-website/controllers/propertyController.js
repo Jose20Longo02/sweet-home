@@ -3389,7 +3389,7 @@ exports.berlinPropertiesPage = async (req, res, next) => {
       es: 'Propiedades en venta en Berlín'
     };
     const metaDescriptions = {
-      en: 'Berlin condominiums averaged €5,511/m² in 2025, before outlier trimming. Compare current listings and districts.',
+      en: 'Browse apartments for sale in Berlin with Sweet Home. Current listings, honest prices and purchase costs, and English-speaking guidance from first search to the notary.',
       de: '2025 lag der mittlere Kaufpreis bei 5.511 €/m², vor Ausreißerbereinigung. Vergleichen Sie aktuelle Wohnungen in Berlin.',
       es: 'Encuentra propiedades en venta en Berlín, Alemania. Apartamentos, casas y villas. Asesoramiento inmobiliario de Sweet Home para compradores e inversores internacionales.'
     };
