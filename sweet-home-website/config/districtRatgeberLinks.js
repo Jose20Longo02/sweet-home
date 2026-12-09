@@ -13,6 +13,7 @@ const BLOG_ANCHORS = {
   'mietrecht-berlin-kaeufer': 'Mietrecht Berlin für Käufer',
   'neubau-oder-altbau-berlin': 'Neubau oder Altbau in Berlin',
   'berlin-stadtteile-familien': 'Berliner Stadtteile für Familien',
+  'wohnung-kaufen-charlottenburg-ratgeber': 'Wohnung kaufen Charlottenburg',
   'vermietete-wohnung-kaufen-berlin': 'vermietete Wohnung kaufen Berlin',
   'immobilienpreise-berlin': 'Immobilienpreise Berlin',
   'grunderwerbsteuer-berlin': 'Grunderwerbsteuer Berlin',
@@ -35,6 +36,7 @@ const BLOG_ANCHORS_EN = {
   'mietrecht-berlin-kaeufer': 'Berlin rental laws for property buyers',
   'neubau-oder-altbau-berlin': 'New build vs Altbau in Berlin',
   'berlin-stadtteile-familien': 'Best Berlin districts for families',
+  'wohnung-kaufen-charlottenburg-ratgeber': 'Buying an apartment in Charlottenburg',
   'vermietete-wohnung-kaufen-berlin': 'Buying a tenanted apartment in Berlin',
   'immobilienpreise-berlin': 'Berlin property prices',
   'grunderwerbsteuer-berlin': 'Berlin transfer tax (Grunderwerbsteuer)',
@@ -80,16 +82,17 @@ const BLOG_COVERS = {
   'wohnung-kaufen-moabit-ratgeber': '/images/blog/wohnung-kaufen-moabit-ratgeber.jpg',
   'wohnung-kaufen-neukoelln-ratgeber': '/images/blog/wohnung-kaufen-neukoelln-ratgeber.jpg',
   'wohnung-kaufen-prenzlauer-berg-ratgeber': '/images/blog/wohnung-kaufen-prenzlauer-berg-ratgeber.jpg',
-  'wohnung-kaufen-kreuzberg-ratgeber': '/images/blog/wohnung-kaufen-kreuzberg-ratgeber.jpg'
+  'wohnung-kaufen-kreuzberg-ratgeber': '/images/blog/wohnung-kaufen-kreuzberg-ratgeber.jpg',
+  'wohnung-kaufen-charlottenburg-ratgeber': '/images/blog/w2-charlottenburg-hero.jpg'
 };
 
 /** @type {Record<string, string[]>} district → ordered blog slugs (2–4) */
 const DISTRICT_RATGEBER_SLUGS = {
   Charlottenburg: [
+    'wohnung-kaufen-charlottenburg-ratgeber',
     'immobilienpreise-berlin',
     'eigenkapital-wohnungskauf',
-    'neubau-oder-altbau-berlin',
-    'wo-in-berlin-wohnung-kaufen'
+    'neubau-oder-altbau-berlin'
   ],
   Moabit: [
     'wohnung-kaufen-moabit-ratgeber',

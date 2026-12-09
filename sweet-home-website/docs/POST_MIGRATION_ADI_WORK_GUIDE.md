@@ -30,7 +30,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-12-08):** **Phase W**. The checklist below is the working list. Nothing in Phase W is implemented and nothing is live. Do W1, then W2 in the publishing order, then W3, then W4. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
+- **Current priority (2026-12-09):** **Phase W**. W1 is live. All four W2 articles are in the live database as of 2026-12-09. Article 3, the selling guide, is post id 172, byline Corina Bargan, named by José on 2026-12-09. The new photos, the short document titles, the cover alt text, the table layout, and the Charlottenburg guide card are in the repo and go live on the next deploy. Then W3, then W4. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -99,7 +99,7 @@ Search Console indexing is José's step, after a deploy, and only when he says t
 - [ ] Save the German body from the German article and the English body from the English article. Do not Admin-Save one language. Admin-Save sends that language through DeepL and overwrites the other.
 - [ ] Image files use a relative path under `/images/blog/`. Before using a Wikimedia image, open its file page, confirm the licence allows this use, and credit the author. Two images say "See file page" for the author. Those names are unknown until the file page is open. Do not guess them.
 - [ ] Where the batch says `LINK NEEDED` or `LINK FEHLT`, put the real calculator URL from the table below. Those two words must not appear on the site.
-- [ ] The selling post has no author yet. Adi wrote "To be assigned by Sweet Home" and "Von Sweet Home festzulegen". Stop and ask José before that post is published. Do not assign Irem, Corina, or any other name.
+- [x] The selling post has no author yet. Adi wrote "To be assigned by Sweet Home" and "Von Sweet Home festzulegen". José named Corina on 2026-12-09. The post uses Corina Bargan, author_id 18. The other three W2 articles keep their own bylines.
 - [ ] The selling category does not exist yet. Adi allows "Buying guides" / "Kaufleitfäden" until a selling category exists. Use that. Do not invent a category slug.
 - [ ] Add the current-listing cards block only where the site already has listings for that topic.
 - [ ] After each page is deployed, leave the Search Console box open until José confirms the indexing request.
@@ -124,9 +124,9 @@ These five pages get many impressions and few clicks. Paste the strings below. T
 - [x] `/en/blog/capital-gains-tax-property-germany` title and meta updated. The title tag was already Adi's sentence. The meta is the new sentence. Visible H1 stays the same heading.
 - [x] `/en/blog/is-buying-property-in-berlin-worth-it` title and meta updated. Visible H1 stays "Is it still worth buying real estate in Berlin?"
 - [x] View source on each URL and confirm one title tag and one meta description, with no doubled "Sweet Home". Checked on the local preview, 2026-12-08. German pages were not changed.
-- [ ] José requests indexing for these five URLs after the deploy. Leave this box open until he confirms.
+- [x] José requests indexing for these five URLs after the deploy. Confirmed 2026-12-08.
 
-**W1 is in the code, not on the live site.** Blog titles and metas are in `config/w1-document-seo.js` and apply only to the English slug. They do not change `title_i18n`, so the H1 stays. The listings meta is the English string in `controllers/propertyController.js`. Deploy before these tags change on sweethome-immobilien.de.
+**W1 is live as of 2026-12-08.** Checked on sweethome-immobilien.de: one title tag and one meta description on each of the five URLs, headings unchanged, German pages unchanged. Blog titles and metas are in `config/w1-document-seo.js`. The listings meta is the English string in `controllers/propertyController.js`. Indexing is still José's step.
 
 ## W2 — Publish four articles
 
@@ -135,7 +135,9 @@ Publishing order, and do not swap it. Article 2 is the hub. The other three link
 1. Article 2, Berlin property prices 2026. Refresh.
 2. Article 1, best Berlin districts for families. Refresh.
 3. Article 4, buying an apartment in Charlottenburg. New.
-4. Article 3, selling an apartment in Berlin. New. Opens the selling pillar. Blocked until José names the author.
+4. Article 3, selling an apartment in Berlin. New. Opens the selling pillar. Author is Corina Bargan.
+
+Status on 2026-12-09: all four articles are in the live database. The preview on port 3096 checked both languages of articles 2, 1, and 4: one document title, one meta, the H1, the byline, hreflang, the sitemap, and the tables. Article 3 is post id 172. The Schöneberg second photo is Grunewaldstraße 82, author Jörg Zägel, CC BY-SA 3.0, placed above the district table. The selling hero is Apostel-Paulus-Straße 32, author Jörg Zägel, CC BY-SA 3.0. The second selling photo is Kollwitzstraße 84, author Kvikk, CC BY-SA 3.0. There is no category column and no read-time column, so those two fields stay in this guide and are not stored. The new photos, the short document titles, the cover alt text, the table layout, and the Charlottenburg card on the district page are in the repo and appear after the next deploy. Indexing stays open until José confirms it.
 
 ### W2 shared checks, every article
 
@@ -170,7 +172,7 @@ Images, both on Wikimedia Commons. Check the licence on each file page.
 | Use | Find this file | Author | Alt text EN | Alt text DE |
 | --- | --- | --- | --- | --- |
 | Hero | Aerial view of Berlin Mitte with the TV tower, 2012 | Olaf Tausch, CC BY 3.0 or GFDL | Aerial view over the rooftops of Berlin Mitte with the TV tower | Luftbild über die Dächer von Berlin-Mitte mit Fernsehturm |
-| Second, above the district table | Altbau at Grunewaldstraße 82, Schöneberg | Open the file page and copy the author. Do not guess. | Corner Altbau apartment building in Berlin Schöneberg | Altbau-Eckhaus in Berlin-Schöneberg |
+| Second, above the district table | File:Berlin, Schoeneberg, Grunewaldstrasse 82, Mietshaus.jpg. Corner of Gleditschstraße, listed. | Jörg Zägel, CC BY-SA 3.0 | Corner Altbau apartment building in Berlin Schöneberg | Altbau-Eckhaus in Berlin-Schöneberg |
 
 Links to weave in. One each.
 
@@ -188,10 +190,11 @@ Links to weave in. One each.
 | Is buying worth it | `/en/blog/is-buying-property-in-berlin-worth-it` | `/blog/lohnt-sich-immobilie-kaufen-berlin` |
 | Current apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
 
-- [ ] The 27-area table is the full table from the batch, including the Berlin row at €5,017 / 5.017 € and 11,110 sales.
-- [ ] The five headline figures, the budget table, the purchase-cost table, and the FAQ are all in the body.
-- [ ] Sources are the seven URLs at the end of each language in the batch (Senate press release of 31 July 2026, Gutachterausschuss report and market-analysis page, Berlin transfer-tax FAQ, BGB § 656c, Haus & Grund, Finanztip).
-- [ ] Listing cards if the prices post already supports them.
+- [x] The 27-area table is the full table from the batch, including the Berlin row at €5,017 / 5.017 € and 11,110 sales. Published 2026-12-09.
+- [x] The five headline figures, the budget table, the purchase-cost table, and the FAQ are all in the body.
+- [x] Sources are the seven URLs at the end of each language in the batch (Senate press release of 31 July 2026, Gutachterausschuss report and market-analysis page, Berlin transfer-tax FAQ, BGB § 656c, Haus & Grund, Finanztip).
+- [x] Listing cards if the prices post already supports them. Three Berlin cards render.
+- [x] Second image, Altbau at Grunewaldstraße 82, Schöneberg. File page confirms number 82, corner of Gleditschstraße, listed. Author Jörg Zägel, CC BY-SA 3.0. Added above the district table on 2026-12-09. The file goes live with the next deploy.
 - [ ] José requests indexing for both URLs after deploy.
 
 ### Article 1 — families. Publish second.
@@ -230,9 +233,9 @@ Links to weave in. One each.
 | Down payment guide | `/en/blog/down-payment-for-buying-apartment-berlin` | `/blog/eigenkapital-wohnungskauf` |
 | Apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
 
-- [ ] Both comparison tables are in the body: the seven districts, then the 95 m² cost table.
-- [ ] Schools and Kita section keeps both rules: Kita free since 1 August 2018, primary school by catchment.
-- [ ] Sources are the nine URLs at the end of each language (Gutachterausschuss report, Senate press release of 31 July 2026, transfer-tax FAQ, Kita page, primary-school registration, Europa-Schule, Nelson-Mandela-Schule, crime atlas, Haus & Grund).
+- [x] Both comparison tables are in the body: the seven districts, then the 95 m² cost table. Published 2026-12-09. Byline remains Corina Bargan. The Spanish title key was kept.
+- [x] Schools and Kita section keeps both rules: Kita free since 1 August 2018, primary school by catchment. The Lietzensee playground sits above that section.
+- [x] Sources are the nine URLs at the end of each language (Gutachterausschuss report, Senate press release of 31 July 2026, transfer-tax FAQ, Kita page, primary-school registration, Europa-Schule, Nelson-Mandela-Schule, crime atlas, Haus & Grund).
 - [ ] José requests indexing for both URLs after deploy.
 
 ### Article 4 — Charlottenburg. Publish third.
@@ -254,7 +257,7 @@ Image, on Wikimedia Commons. Check the licence on the file page. There is no sec
 | --- | --- | --- | --- | --- |
 | Hero | Savignyplatz, Charlottenburg, 2007 | Uwe Thobae | Savignyplatz in Berlin Charlottenburg | Savignyplatz in Berlin-Charlottenburg |
 
-- [ ] Before writing the three example flats into the page, open the live Charlottenburg listings and confirm they still match the batch, which was checked on 7 December 2026. The three are: let Altbau, 2 rooms, 62.70 m², €252,000; 2 rooms near the palace, 41.17 m², €194,250; Marshall One new build, 2 rooms, 44.93 m², €455,616. If one is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
+- [x] Before writing the three example flats into the page, open the live Charlottenburg listings and confirm they still match the batch, which was checked on 7 December 2026 and again on 9 December 2026. The three are: let Altbau, 2 rooms, 62.70 m², €252,000; 2 rooms near the palace, 41.17 m², €194,250; Marshall One new build, 2 rooms, 44.93 m², €455,616. If one is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
 
 Links to weave in. The Charlottenburg listings page is mentioned twice in the draft. Link it once.
 
@@ -268,13 +271,13 @@ Links to weave in. The Charlottenburg listings page is mentioned twice in the dr
 | Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
 | All apartments for sale in Berlin | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
 
-- [ ] The five areas, the 75 m² cost table, the seven Milieuschutz names, the five checks, and the FAQ are in the body.
-- [ ] The Milieuschutz map stays an external link to the borough page, new tab: `https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/stadtentwicklung/stadtplanung/staedtebauliche-bauberatung/artikel.652304.php`
-- [ ] Sources are the seven URLs at the end of each language, including the Klausenerplatz flyer and the Sweet Home Charlottenburg listing URL as a source line, not as a second in-text link.
-- [ ] Listing cards on this post, because Charlottenburg listings exist.
+- [x] The five areas, the 75 m² cost table, the seven Milieuschutz names, the five checks, and the FAQ are in the body. Published 2026-12-09, post id 171, author Irem Demirci.
+- [x] The Milieuschutz map stays an external link to the borough page, new tab: `https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/stadtentwicklung/stadtplanung/staedtebauliche-bauberatung/artikel.652304.php`
+- [x] Sources are the seven URLs at the end of each language, including the Klausenerplatz flyer and the Sweet Home Charlottenburg listing URL as a source line, not as a second in-text link.
+- [x] Listing cards on this post, because Charlottenburg listings exist. Three Charlottenburg cards render. The card list is the newest three, separate from the three worked examples in the article.
 - [ ] José requests indexing for both URLs after deploy.
 
-### Article 3 — selling. Publish last. Stop until the author is named.
+### Article 3 — selling. Published 2026-12-09, post id 172.
 
 | | English | German |
 | --- | --- | --- |
@@ -283,7 +286,7 @@ Links to weave in. The Charlottenburg listings page is mentioned twice in the dr
 | Meta title | How to Sell an Apartment in Berlin and What It Costs | Wohnung verkaufen in Berlin, Ablauf und Kosten im Überblick |
 | Meta description | Selling a flat in Berlin takes six steps and costs the seller about 3.57% in commission. Documents, taxes, tenant rules and a worked example. | Ein Wohnungsverkauf in Berlin läuft in sechs Schritten und kostet Verkäufer meist 3,57 % Provision. Unterlagen, Steuern, Mieter und Rechenbeispiel. |
 | Category | Berlin, Buying guides, until a selling category exists | Berlin, Kaufleitfäden, until a selling category exists |
-| Author | Ask José. Do not invent one. | Von Sweet Home festzulegen. Ask José. |
+| Author | Corina Bargan, named by José on 2026-12-09 | Corina Bargan, named by José on 2026-12-09 |
 | Read time | 8 minutes | 8 Minuten |
 | Keyword | selling an apartment in berlin | wohnung verkaufen berlin |
 
@@ -291,10 +294,10 @@ Images, both on Wikimedia Commons. Check the licence on each file page.
 
 | Use | Find this file | Author | Alt text EN | Alt text DE |
 | --- | --- | --- | --- | --- |
-| Hero | Altbau at Apostel-Paulus-Straße 32, Schöneberg | Open the file page and copy the author. Do not guess. | Front of a listed Altbau apartment building in Berlin | Fassade eines denkmalgeschützten Berliner Altbaus |
-| Second, above the costs table | Altbau at Kollwitzstraße 84, Prenzlauer Berg, 2013 | Kvikk | Berlin Altbau with balconies seen from the street | Berliner Altbau mit Balkonen von der Straße gesehen |
+| Hero | File:Berlin, Schoeneberg, Apostel-Paulus-Strasse 32, Mietshaus.jpg. The file page says number 32, built 1898/1899, listed. | Jörg Zägel, CC BY-SA 3.0, 2013 | Front of a listed Altbau apartment building in Berlin | Fassade eines denkmalgeschützten Berliner Altbaus |
+| Second, above the costs table | File:Berlin prenzlauer Berg Kollwitzstraße 84 (09070046).JPG, 2013 | Kvikk, CC BY-SA 3.0 | Berlin Altbau with balconies seen from the street | Berliner Altbau mit Balkonen von der Straße gesehen |
 
-- [ ] José has named the author for both languages.
+- [x] José has named the author for both languages. Corina Bargan, author_id 18.
 
 Links to weave in. One each.
 
@@ -306,8 +309,8 @@ Links to weave in. One each.
 | Capital gains tax | `/en/blog/capital-gains-tax-property-germany` | `/blog/spekulationssteuer-immobilie` |
 | Page for sellers | `/en/owners` | `/owners` |
 
-- [ ] The six steps, the document table, the three tenant rules, the seller cost table, the Charlottenburg couple example (€364,070 sale, about €230,600 left), the timing table, and the FAQ are in the body.
-- [ ] Sources are the eleven URLs at the end of each language (Gutachterausschuss, BGB § 566, § 577, § 656c, § 489, § 311b, Senate conversion page, Haus & Grund, Verbraucherzentrale energy-certificate page as of 31 August 2026, EStG § 23, Senate sale-and-purchase page).
+- [x] The six steps, the document table, the three tenant rules, the seller cost table, the Charlottenburg couple example (€364,070 sale, about €230,600 left), the timing table, and the FAQ are in the body. The German FAQ keeps the extra question "Wie finde ich den richtigen Verkaufspreis?". Published 2026-12-09, post id 172.
+- [x] Sources are the eleven URLs at the end of each language (Gutachterausschuss, BGB § 566, § 577, § 656c, § 489, § 311b, Senate conversion page, Haus & Grund, Verbraucherzentrale energy-certificate page as of 31 August 2026, EStG § 23, Senate sale-and-purchase page).
 - [ ] José requests indexing for both URLs after deploy.
 
 ## W3 — Internal links on existing pages

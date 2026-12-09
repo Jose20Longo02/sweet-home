@@ -1,5 +1,5 @@
 <% if (typeof title === 'undefined' || !title) { title = post.title; } headPartial = '../partials/seo/blog-detail-head'; %>
-<link rel="stylesheet" href="/css/blog.css?v=20261105-enquiry" />
+<link rel="stylesheet" href="/css/blog.css?v=20261209-article-tables-3" />
 <style>
   .blog-detail .content .internal-landing-link {
     color: #1f7a45;
@@ -364,10 +364,10 @@
         <% if (post.cover_image) { %>
           <% if (typeof coverListingHref !== 'undefined' && coverListingHref) { %>
             <a href="<%= coverListingHref %>" class="cover-listing-link">
-              <img src="<%= post.cover_image %>" alt="<%= post.title %>" class="cover" />
+              <img src="<%= post.cover_image %>" alt="<%= (typeof coverAlt !== 'undefined' && coverAlt) ? coverAlt : post.title %>" class="cover" />
             </a>
           <% } else { %>
-            <img src="<%= post.cover_image %>" alt="<%= post.title %>" class="cover" />
+            <img src="<%= post.cover_image %>" alt="<%= (typeof coverAlt !== 'undefined' && coverAlt) ? coverAlt : post.title %>" class="cover" />
           <% } %>
         <% } %>
       </header>

@@ -12,7 +12,7 @@ const { detectLanguageFromFields, getTargetLanguages } = require('../utils/langu
 const { getBlogCoverListingHref } = require('../config/blogCoverListingLinks');
 const { getBlogSlugForLang, withPublicBlogSlug, blogLanguagePaths } = require('../utils/blogSlugI18n');
 const { rewriteEnBlogInternalLinks } = require('../config/n10-berlin-post-slugs');
-const { w1DocumentSeo } = require('../config/w1-document-seo');
+const { w1DocumentSeo, w2CoverAlt } = require('../config/w1-document-seo');
 
 const BLOG_TOPIC_DEFS = {
   berlin: ['berlin', 'mitte', 'kreuzberg', 'charlottenburg', 'pankow', 'schoneberg', 'spandau'],
@@ -406,6 +406,17 @@ const BLOG_LISTING_CARDS = {
     where: `p.slug IS NOT NULL AND BTRIM(p.slug) <> '' AND p.type = 'Apartment'`,
     params: []
   },
+  'wohnung-kaufen-charlottenburg-ratgeber': {
+    district: 'Charlottenburg',
+    where: `LOWER(COALESCE(p.neighborhood, '')) LIKE $1`,
+    params: ['%charlottenburg%']
+  },
+  'berlin-stadtteile-familien': {
+    district: 'Berlin',
+    citywide: true,
+    where: `p.slug IS NOT NULL AND BTRIM(p.slug) <> '' AND p.type = 'Apartment'`,
+    params: []
+  },
   'wohnung-kaufen-neukoelln-ratgeber': {
     district: 'Neukölln',
     where: `(LOWER(COALESCE(p.neighborhood, '')) LIKE $1 OR LOWER(COALESCE(p.neighborhood, '')) LIKE $2)
@@ -500,6 +511,38 @@ function insertBlogEnquiry(html, deSlug, lang) {
     }
   }
   return source + block;
+}
+
+function headerLabels(table) {
+  const head = table.match(/<thead\b[^>]*>[\s\S]*?<\/thead>/i);
+  if (!head) return [];
+  return [...head[0].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((match) => (
+    match[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  ));
+}
+
+function labelTableCells(table) {
+  const headers = headerLabels(table);
+  if (!headers.length) return table;
+  return table.replace(/<tbody\b[^>]*>[\s\S]*?<\/tbody>/gi, (body) => (
+    body.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (row) => {
+      let index = 0;
+      return row.replace(/<td\b([^>]*)>/gi, (open, attrs) => {
+        const label = headers[index] || '';
+        index += 1;
+        if (!label || /\sdata-label\s*=/i.test(attrs)) return open;
+        return `<td${attrs} data-label="${label.replace(/"/g, '&quot;')}">`;
+      });
+    })
+  ));
+}
+
+function wrapArticleTables(html) {
+  const source = String(html || '');
+  if (!/<table\b/i.test(source)) return source;
+  return source.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (table) => (
+    `<div class="article-table" tabindex="0">${labelTableCells(table)}</div>`
+  ));
 }
 
 function prefixCoverListingHref(href, lang) {
@@ -675,7 +718,9 @@ exports.showPublic = async (req, res, next) => {
       title: localizedBlogField(p, 'title', lang) || p.title
     }, lang));
     const enquirySlug = localizedPost.slugDe || post.slug;
-    localizedPost.content = insertBlogEnquiry(localizedPost.content, enquirySlug, lang);
+    localizedPost.content = wrapArticleTables(
+      insertBlogEnquiry(localizedPost.content, enquirySlug, lang)
+    );
     const listingCards = await loadBlogListingCards(enquirySlug, lang);
     const languagePaths = blogLanguagePaths(localizedPost);
     const siteBase = String(res.locals.baseUrl || '').replace(/\/$/, '');
@@ -684,10 +729,11 @@ exports.showPublic = async (req, res, next) => {
       de: siteBase + languagePaths.de,
       en: siteBase + languagePaths.en
     };
-    const w1Seo = lang === 'en' ? w1DocumentSeo(canonicalSlug) : null;
+    const w1Seo = w1DocumentSeo(canonicalSlug);
     res.render('blog/blog-detail', {
       title: (w1Seo && w1Seo.title) || pageTitle,
       seoDescription: (w1Seo && w1Seo.description) || '',
+      coverAlt: w2CoverAlt(canonicalSlug),
       post: localizedPost,
       coverListingHref: prefixCoverListingHref(getBlogCoverListingHref(post.slug), lang),
       recommendedPosts: recommendedPosts || [],
