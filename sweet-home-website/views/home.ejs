@@ -378,6 +378,29 @@ window.__FEATURED_I18N__ = window.__FEATURED_I18N__ || {
           <span class="home-buyer-guides__name"><%= t('home.buyerGuides.yield', buyerGuidesEn ? 'Rental yield calculator' : 'Mietrendite-Rechner') %></span>
         </a>
       </li>
+      <% const pageTwoGuides = buyerGuidesEn ? [
+        { href: '/en/blog/is-buying-property-in-berlin-worth-it', name: 'Is buying in Berlin worth it' },
+        { href: '/en/blog/best-berlin-districts-for-property-investment', name: 'Best districts for investment' },
+        { href: '/en/blog/berlin-rental-laws-explained-for-property-buyers', name: 'Berlin rental laws' },
+        { href: '/en/blog/buying-tenanted-apartment-berlin', name: 'Buying a tenanted apartment' },
+        { href: '/en/blog/what-to-check-before-buying-an-apartment-in-berlin', name: 'What to check before buying' }
+      ] : [
+        { href: '/blog/immobilie-als-kapitalanlage-berlin', name: 'Immobilie als Kapitalanlage' },
+        { href: '/blog/lohnt-sich-immobilie-kaufen-berlin', name: 'Lohnt sich der Wohnungskauf' },
+        { href: '/blog/hausgeld-eigentumswohnung', name: 'Hausgeld' },
+        { href: '/blog/auslaender-immobilien-kaufen-berlin', name: 'Immobilienkauf für Ausländer' },
+        { href: '/blog/steuern-fuer-vermieter', name: 'Steuern für Vermieter' },
+        { href: '/blog/mietrecht-berlin-kaeufer', name: 'Mietrecht für Käufer' },
+        { href: '/blog/wohnungskauf-berlin-checkliste', name: 'Checkliste Wohnungskauf' }
+      ]; %>
+      <% pageTwoGuides.forEach(function(item){ %>
+      <li>
+        <a href="<%= item.href %>">
+          <span class="home-buyer-guides__kind"><%= t('home.buyerGuides.kindGuide', buyerGuidesEn ? 'Guide' : 'Ratgeber') %></span>
+          <span class="home-buyer-guides__name"><%= item.name %></span>
+        </a>
+      </li>
+      <% }); %>
     </ul>
   </div>
 </section>

@@ -149,6 +149,11 @@
     <p><%= t('owners.scope.p2','') %></p>
     <p><%= t('owners.scope.p3','') %></p>
     <p><%= t('owners.scope.p4','') %></p>
+    <% if (typeof lang !== 'undefined' && lang === 'en') { %>
+      <p>How a sale in Berlin works, and what it costs, is in our guide to <a href="/en/blog/selling-apartment-berlin">selling an apartment in Berlin</a>.</p>
+    <% } else { %>
+      <p>Wie ein Verkauf in Berlin abläuft und was er kostet, steht in unserem Ratgeber <a href="/blog/wohnung-verkaufen-berlin">Wohnung verkaufen in Berlin</a>.</p>
+    <% } %>
   </div>
 </section>
 

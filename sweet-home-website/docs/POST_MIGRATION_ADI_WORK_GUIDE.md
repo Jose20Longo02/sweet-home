@@ -21,7 +21,7 @@
 | `Sweet_Home_Tasks_Oct_Cycle.docx`           | Phase U (U0–U6) — received 2026-10-06. Live except the U5 popup items, now in V7   |
 | `Sweet_Home_Push_List_Oct_2026.docx`        | November push (V1–V9) — received 2026-10-27. Website side finished. BMBy paste and the recrawl quota stay outside Phase W |
 | `Sweet_Home_Jose_Tasks_Dec.docx`            | **ACTIVE** Phase W technical list — received 2026-12-08. Titles and meta first     |
-| `Sweet Home Blog Batch December.docx`       | **ACTIVE** Phase W articles — received 2026-12-08. Two refreshes, two new posts. Nothing published |
+| `Sweet Home Blog Batch December.docx`       | Phase W articles — received 2026-12-08. All four published and indexed 2026-12-09 |
 
 
 Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOOK.md)` (go-live / redirects / GSC).
@@ -30,7 +30,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-12-09):** **Phase W**. W1 is live. All four W2 articles are in the live database as of 2026-12-09. Article 3, the selling guide, is post id 172, byline Corina Bargan, named by José on 2026-12-09. The new photos, the short document titles, the cover alt text, the table layout, and the Charlottenburg guide card are in the repo and go live on the next deploy. Then W3, then W4. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
+- **Current priority (2026-12-11):** **Phase W**. W1 and W2 are closed. W3 is in progress. The prices-post link, the Charlottenburg district card, the homepage buyer-guide strip, and the Charlottenburg card in related articles are already live. The owners-page link and the extra buyer-guide links for the page 2 and page 3 guides are in the repo and go live on the next deploy. Then W4. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -100,7 +100,7 @@ Search Console indexing is José's step, after a deploy, and only when he says t
 - [ ] Image files use a relative path under `/images/blog/`. Before using a Wikimedia image, open its file page, confirm the licence allows this use, and credit the author. Two images say "See file page" for the author. Those names are unknown until the file page is open. Do not guess them.
 - [ ] Where the batch says `LINK NEEDED` or `LINK FEHLT`, put the real calculator URL from the table below. Those two words must not appear on the site.
 - [x] The selling post has no author yet. Adi wrote "To be assigned by Sweet Home" and "Von Sweet Home festzulegen". José named Corina on 2026-12-09. The post uses Corina Bargan, author_id 18. The other three W2 articles keep their own bylines.
-- [ ] The selling category does not exist yet. Adi allows "Buying guides" / "Kaufleitfäden" until a selling category exists. Use that. Do not invent a category slug.
+- [x] The selling category does not exist yet. Adi allows "Buying guides" / "Kaufleitfäden" until a selling category exists. There is no category column on a post, so none was invented. The selling guide uses the existing topic chips. Closed with W2 on 2026-12-09.
 - [ ] Add the current-listing cards block only where the site already has listings for that topic.
 - [ ] After each page is deployed, leave the Search Console box open until José confirms the indexing request.
 
@@ -137,24 +137,26 @@ Publishing order, and do not swap it. Article 2 is the hub. The other three link
 3. Article 4, buying an apartment in Charlottenburg. New.
 4. Article 3, selling an apartment in Berlin. New. Opens the selling pillar. Author is Corina Bargan.
 
-Status on 2026-12-09: all four articles are in the live database. The preview on port 3096 checked both languages of articles 2, 1, and 4: one document title, one meta, the H1, the byline, hreflang, the sitemap, and the tables. Article 3 is post id 172. The Schöneberg second photo is Grunewaldstraße 82, author Jörg Zägel, CC BY-SA 3.0, placed above the district table. The selling hero is Apostel-Paulus-Straße 32, author Jörg Zägel, CC BY-SA 3.0. The second selling photo is Kollwitzstraße 84, author Kvikk, CC BY-SA 3.0. There is no category column and no read-time column, so those two fields stay in this guide and are not stored. The new photos, the short document titles, the cover alt text, the table layout, and the Charlottenburg card on the district page are in the repo and appear after the next deploy. Indexing stays open until José confirms it.
+**W2 is closed as of 2026-12-09.** All four articles are live on sweethome-immobilien.de. The deploy check the same day found one short title tag, one meta description, one H1, the right byline, the cover alt, and wrapped tables on all eight URLs. All seven new JPEGs returned 200. José confirmed indexing of the eight URLs the same day.
+
+Posts: prices id 154, Irem Demirci. Families id 143, Corina Bargan, Spanish title key kept. Charlottenburg id 171, Irem Demirci. Selling id 172, Corina Bargan. There is no category column and no read-time column, so those two fields from the tables below are not stored.
 
 ### W2 shared checks, every article
 
-- [ ] German and English both come from the batch document, not from a translation of each other.
-- [ ] Slug, H1, meta title, meta description, category, author, and read time match the field table for that language.
-- [ ] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence.
-- [ ] Every internal link in the link table below is in a sentence, same tab, one link per target. English points only at `/en/`.
-- [ ] Every source URL at the bottom of the article is an external link in a new tab.
-- [ ] FAQ questions are H3s.
-- [ ] No `LINK NEEDED`, no `LINK FEHLT`, no em dash outside a number range.
-- [ ] hreflang pairs the German URL with the English URL.
-- [ ] The page is in the sitemap.
-- [ ] Human read-through of both languages.
-- [ ] Preview on a free port. Do not use ports 3010 or 3012.
-- [ ] José requests indexing after the deploy. One box per article, left open until he confirms.
+- [x] German and English both come from the batch document, not from a translation of each other. Saved 2026-12-09 from `scripts/w2/`.
+- [x] Slug, H1, meta title, and meta description match the field table for that language. Author matches: Irem on prices and Charlottenburg, Corina on families and selling. Category and read time have no database column, so they stay in the tables below and are not stored.
+- [x] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence. Charlottenburg has a hero only, as the brief says. The prices second photo is Grunewaldstraße 82.
+- [x] Every internal link in the link table below is in a sentence, same tab, one link per target. English points only at `/en/`.
+- [x] Every source URL at the bottom of the article is an external link in a new tab.
+- [x] FAQ questions are H3s. The German selling FAQ keeps the extra question "Wie finde ich den richtigen Verkaufspreis?".
+- [x] No `LINK NEEDED`, no `LINK FEHLT`, no em dash outside a number range.
+- [x] hreflang pairs the German URL with the English URL. Checked on the preview, and the pairs are in `config/n10-berlin-post-slugs.js`.
+- [x] The page is in the sitemap. A published row is listed from `slug` and `slug_i18n`.
+- [x] Human read-through of both languages before each post went into the database.
+- [x] Preview on port 3096. Ports 3010 and 3012 were not used.
+- [x] José requests indexing after the deploy. All four articles confirmed 2026-12-09.
 
-### Article 2 — prices. Publish first.
+### Article 2 — prices. Closed 2026-12-09, post id 154.
 
 | | English | German |
 | --- | --- | --- |
@@ -171,7 +173,7 @@ Images, both on Wikimedia Commons. Check the licence on each file page.
 
 | Use | Find this file | Author | Alt text EN | Alt text DE |
 | --- | --- | --- | --- | --- |
-| Hero | Aerial view of Berlin Mitte with the TV tower, 2012 | Olaf Tausch, CC BY 3.0 or GFDL | Aerial view over the rooftops of Berlin Mitte with the TV tower | Luftbild über die Dächer von Berlin-Mitte mit Fernsehturm |
+| Hero | File:Luftbild_Berlin-Mitte_01.jpg, 2012 | Olaf Tausch, CC BY 3.0 | Aerial view over the rooftops of Berlin Mitte with the TV tower | Luftbild über die Dächer von Berlin-Mitte mit Fernsehturm |
 | Second, above the district table | File:Berlin, Schoeneberg, Grunewaldstrasse 82, Mietshaus.jpg. Corner of Gleditschstraße, listed. | Jörg Zägel, CC BY-SA 3.0 | Corner Altbau apartment building in Berlin Schöneberg | Altbau-Eckhaus in Berlin-Schöneberg |
 
 Links to weave in. One each.
@@ -194,10 +196,10 @@ Links to weave in. One each.
 - [x] The five headline figures, the budget table, the purchase-cost table, and the FAQ are all in the body.
 - [x] Sources are the seven URLs at the end of each language in the batch (Senate press release of 31 July 2026, Gutachterausschuss report and market-analysis page, Berlin transfer-tax FAQ, BGB § 656c, Haus & Grund, Finanztip).
 - [x] Listing cards if the prices post already supports them. Three Berlin cards render.
-- [x] Second image, Altbau at Grunewaldstraße 82, Schöneberg. File page confirms number 82, corner of Gleditschstraße, listed. Author Jörg Zägel, CC BY-SA 3.0. Added above the district table on 2026-12-09. The file goes live with the next deploy.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] Second image, Altbau at Grunewaldstraße 82, Schöneberg. File page confirms number 82, corner of Gleditschstraße, listed. Author Jörg Zägel, CC BY-SA 3.0. Added above the district table on 2026-12-09. Live after the same-day deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-09.
 
-### Article 1 — families. Publish second.
+### Article 1 — families. Closed 2026-12-09, post id 143.
 
 | | English | German |
 | --- | --- | --- |
@@ -214,8 +216,8 @@ Images, both on Wikimedia Commons. Check the licence on each file page.
 
 | Use | Find this file | Author | Alt text EN | Alt text DE |
 | --- | --- | --- | --- | --- |
-| Hero | Kollwitzplatz, Prenzlauer Berg, 2018 | Joe Mabel | Kollwitzplatz in Prenzlauer Berg with trees and Altbau buildings | Kollwitzplatz in Prenzlauer Berg mit Bäumen und Altbauten |
-| Second, above the schools and Kita section | Playground in the Lietzensee park, 2017 | Fridolin freudenfett | Playground in the Lietzensee park in Charlottenburg | Spielplatz im Lietzenseepark in Charlottenburg |
+| Hero | File:Berlin-Prenzlauer_Berg_-_Kollwitzplatz_02.jpg, 2018 | Joe Mabel, CC BY-SA 4.0 | Kollwitzplatz in Prenzlauer Berg with trees and Altbau buildings | Kollwitzplatz in Prenzlauer Berg mit Bäumen und Altbauten |
+| Second, above the schools and Kita section | File:Charlottenburg_Lietzenseepark_Spielplatz.jpg, 2017 | Fridolin freudenfett, CC BY-SA 4.0 | Playground in the Lietzensee park in Charlottenburg | Spielplatz im Lietzenseepark in Charlottenburg |
 
 Links to weave in. One each.
 
@@ -236,9 +238,9 @@ Links to weave in. One each.
 - [x] Both comparison tables are in the body: the seven districts, then the 95 m² cost table. Published 2026-12-09. Byline remains Corina Bargan. The Spanish title key was kept.
 - [x] Schools and Kita section keeps both rules: Kita free since 1 August 2018, primary school by catchment. The Lietzensee playground sits above that section.
 - [x] Sources are the nine URLs at the end of each language (Gutachterausschuss report, Senate press release of 31 July 2026, transfer-tax FAQ, Kita page, primary-school registration, Europa-Schule, Nelson-Mandela-Schule, crime atlas, Haus & Grund).
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-09.
 
-### Article 4 — Charlottenburg. Publish third.
+### Article 4 — Charlottenburg. Closed 2026-12-09, post id 171.
 
 | | English | German |
 | --- | --- | --- |
@@ -255,7 +257,7 @@ Image, on Wikimedia Commons. Check the licence on the file page. There is no sec
 
 | Use | Find this file | Author | Alt text EN | Alt text DE |
 | --- | --- | --- | --- | --- |
-| Hero | Savignyplatz, Charlottenburg, 2007 | Uwe Thobae | Savignyplatz in Berlin Charlottenburg | Savignyplatz in Berlin-Charlottenburg |
+| Hero | File:Savigny-Platz.jpg, 2007 | Uwe Thobae, CC BY-SA 3.0 | Savignyplatz in Berlin Charlottenburg | Savignyplatz in Berlin-Charlottenburg |
 
 - [x] Before writing the three example flats into the page, open the live Charlottenburg listings and confirm they still match the batch, which was checked on 7 December 2026 and again on 9 December 2026. The three are: let Altbau, 2 rooms, 62.70 m², €252,000; 2 rooms near the palace, 41.17 m², €194,250; Marshall One new build, 2 rooms, 44.93 m², €455,616. If one is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
 
@@ -275,9 +277,9 @@ Links to weave in. The Charlottenburg listings page is mentioned twice in the dr
 - [x] The Milieuschutz map stays an external link to the borough page, new tab: `https://www.berlin.de/ba-charlottenburg-wilmersdorf/verwaltung/aemter/stadtentwicklung/stadtplanung/staedtebauliche-bauberatung/artikel.652304.php`
 - [x] Sources are the seven URLs at the end of each language, including the Klausenerplatz flyer and the Sweet Home Charlottenburg listing URL as a source line, not as a second in-text link.
 - [x] Listing cards on this post, because Charlottenburg listings exist. Three Charlottenburg cards render. The card list is the newest three, separate from the three worked examples in the article.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-09.
 
-### Article 3 — selling. Published 2026-12-09, post id 172.
+### Article 3 — selling. Closed 2026-12-09, post id 172.
 
 | | English | German |
 | --- | --- | --- |
@@ -311,19 +313,19 @@ Links to weave in. One each.
 
 - [x] The six steps, the document table, the three tenant rules, the seller cost table, the Charlottenburg couple example (€364,070 sale, about €230,600 left), the timing table, and the FAQ are in the body. The German FAQ keeps the extra question "Wie finde ich den richtigen Verkaufspreis?". Published 2026-12-09, post id 172.
 - [x] Sources are the eleven URLs at the end of each language (Gutachterausschuss, BGB § 566, § 577, § 656c, § 489, § 311b, Senate conversion page, Haus & Grund, Verbraucherzentrale energy-certificate page as of 31 August 2026, EStG § 23, Senate sale-and-purchase page).
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-09.
 
 ## W3 — Internal links on existing pages
 
 Do this after the new Charlottenburg guide and the new selling guide are live, so none of these links point at a 404.
 
-- [ ] Prices post, English and German: add one link to the new Charlottenburg guide beside the existing Moabit and Neukölln guide links. EN `/en/blog/buying-apartment-charlottenburg-guide`. DE `/blog/wohnung-kaufen-charlottenburg-ratgeber`. Do not add a second link if article 2 already links the prices page to itself.
-- [ ] Charlottenburg landing, `/wohnung-kaufen-charlottenburg` and `/en/properties-for-sale-charlottenburg`: add the new guide under "Guides for buying an apartment".
-- [ ] Seller pages `/owners` and `/en/owners`: add one link each to the new selling guide.
-- [ ] Related articles on these four guides, both languages: Kreuzberg (`/blog/wohnung-kaufen-kreuzberg-ratgeber`, `/en/blog/buying-apartment-kreuzberg-guide`), Prenzlauer Berg (`/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`, `/en/blog/buying-apartment-prenzlauer-berg-guide`), Moabit (`/blog/wohnung-kaufen-moabit-ratgeber`, `/en/blog/buying-apartment-moabit-guide`), Neukölln (`/blog/wohnung-kaufen-neukoelln-ratgeber`, `/en/blog/buying-apartment-neukoelln-guide`). Add the Charlottenburg guide once on each.
-- [ ] Homepage, German and English: a "Guides for buyers" strip in the server HTML, not only after a click. Targets, one link each: Immobilienpreise `/blog/immobilienpreise-berlin`, Mietpreise `/blog/mietpreise-berlin-bezirk`, Grunderwerbsteuer `/blog/grunderwerbsteuer-berlin`, Kaufnebenkosten `/blog/kaufnebenkosten-berlin`, and the three calculators `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`. English: `/en/blog/berlin-property-prices-2026`, `/en/blog/berlin-rents-by-district-2026`, `/en/blog/berlin-transfer-tax-grunderwerbsteuer`, `/en/blog/cost-of-buying-property-berlin`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, `/en/rental-yield-calculator-germany`.
-- [ ] Open both homepages in view-source first. V8 already asked for this strip. If a target is already linked, do not add a second link to it. Add only what is missing.
-- [ ] "Link the strong pages to the pages currently on page 2 to 3." Adi did not name those URLs in the December documents. Do not guess them. Wait for José to paste the current page-2 and page-3 URLs, then add one link from the homepage or a pillar guide to each, same rules as above.
+- [x] Prices post, English and German: add one link to the new Charlottenburg guide beside the existing Moabit and Neukölln guide links. EN `/en/blog/buying-apartment-charlottenburg-guide`. DE `/blog/wohnung-kaufen-charlottenburg-ratgeber`. Do not add a second link if article 2 already links the prices page to itself. Confirmed live 2026-12-09.
+- [x] Charlottenburg landing, `/wohnung-kaufen-charlottenburg` and `/en/properties-for-sale-charlottenburg`: add the new guide under "Guides for buying an apartment". Confirmed live 2026-12-09, with the Savignyplatz cover.
+- [x] Seller pages `/owners` and `/en/owners`: add one link each to the new selling guide. Added 2026-12-11 at the end of the seller section. German links `/blog/wohnung-verkaufen-berlin`. English links `/en/blog/selling-apartment-berlin`. One link on each page. Goes live on the next deploy.
+- [x] Related articles on these four guides, both languages: Kreuzberg (`/blog/wohnung-kaufen-kreuzberg-ratgeber`, `/en/blog/buying-apartment-kreuzberg-guide`), Prenzlauer Berg (`/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`, `/en/blog/buying-apartment-prenzlauer-berg-guide`), Moabit (`/blog/wohnung-kaufen-moabit-ratgeber`, `/en/blog/buying-apartment-moabit-guide`), Neukölln (`/blog/wohnung-kaufen-neukoelln-ratgeber`, `/en/blog/buying-apartment-neukoelln-guide`). Checked live 2026-12-11. The Charlottenburg guide is already one card in Related articles on all eight URLs. No second card was added.
+- [x] Homepage, German and English: a "Guides for buyers" strip in the server HTML, not only after a click. Targets, one link each: Immobilienpreise `/blog/immobilienpreise-berlin`, Mietpreise `/blog/mietpreise-berlin-bezirk`, Grunderwerbsteuer `/blog/grunderwerbsteuer-berlin`, Kaufnebenkosten `/blog/kaufnebenkosten-berlin`, and the three calculators `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`. English: `/en/blog/berlin-property-prices-2026`, `/en/blog/berlin-rents-by-district-2026`, `/en/blog/berlin-transfer-tax-grunderwerbsteuer`, `/en/blog/cost-of-buying-property-berlin`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, `/en/rental-yield-calculator-germany`.
+- [x] Open both homepages in view-source first. V8 already asked for this strip. Checked live 2026-12-11. Every target above is already in the server HTML once. No second link was added. The strip also has the financing guide, which is a different page and was left in place.
+- [x] "Link the strong pages to the pages currently on page 2 to 3." José pasted the Search Console rows for positions 11 to 30 on 2026-12-11, ordered link, clicks, impressions, position. The homepage buyer-guide strip now links each guide in that range that was not already linked. German: `/blog/immobilie-als-kapitalanlage-berlin`, `/blog/lohnt-sich-immobilie-kaufen-berlin`, `/blog/hausgeld-eigentumswohnung`, `/blog/auslaender-immobilien-kaufen-berlin`, `/blog/steuern-fuer-vermieter`, `/blog/mietrecht-berlin-kaeufer`, `/blog/wohnungskauf-berlin-checkliste`. English: `/en/blog/is-buying-property-in-berlin-worth-it`, `/en/blog/best-berlin-districts-for-property-investment`, `/en/blog/berlin-rental-laws-explained-for-property-buyers`, `/en/blog/buying-tenanted-apartment-berlin`, `/en/blog/what-to-check-before-buying-an-apartment-in-berlin`. One link each. Goes live on the next deploy. Already linked, so left as they were: the homepage, the existing buyer-guide strip, the Berlin listing hubs, Services, and the district landing cards. Left out on purpose: two single listings, one project page, the listings URL with `?page=3`, and the Cyprus pages. Cyprus stays in the footer only.
 
 ## W4 — Technical items to confirm
 
