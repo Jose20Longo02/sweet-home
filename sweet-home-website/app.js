@@ -734,11 +734,17 @@ app.use((req, res, next) => {
     '/en/properties/wilmersdorf-hubertusallee-6-8': '/properties/wilmersdorf-hubertusallee-6-8',
     '/en/properties/steglitz-steglitzer-damm-24-8': '/properties/steglitz-steglitzer-damm-24-8',
     '/en/properties/moabit-stephanstr-52-3': '/properties/moabit-stephanstr-52-3',
-    // N7 — duplicate Erasmusstraße Moabit listing (id 229 → keep id 87)
-    '/properties/geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite':
-      '/properties/helle-wohnung-im-3-og-mit-aufzug-in-moabit-ideal-zur-eigennutzung',
-    '/en/properties/geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite':
-      '/properties/helle-wohnung-im-3-og-mit-aufzug-in-moabit-ideal-zur-eigennutzung'
+    // N7 — Erasmusstraße 6, Moabit. The kept listing (id 87) is gone.
+    // Id 229 is the same apartment and is still active, so the old slug points there.
+    '/properties/helle-wohnung-im-3-og-mit-aufzug-in-moabit-ideal-zur-eigennutzung':
+      '/properties/geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite',
+    '/en/properties/helle-wohnung-im-3-og-mit-aufzug-in-moabit-ideal-zur-eigennutzung':
+      '/en/properties/geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite',
+    // Removed Moabit listing. No remaining row, so both languages go to the Moabit sale page.
+    '/properties/charmante-4-zimmer-altbauwohnung-mit-loggia-in-moabit-bezugsfreie':
+      '/wohnung-kaufen-moabit',
+    '/en/properties/charmante-4-zimmer-altbauwohnung-mit-loggia-in-moabit-bezugsfreie':
+      '/en/properties-for-sale-moabit'
   };
   if (highValueLegacyRedirects[normalizedPath]) {
     const query = req.originalUrl.includes('?') ? `?${req.originalUrl.split('?')[1]}` : '';
@@ -1995,10 +2001,6 @@ app.get('/sitemap.xml', async (req, res, next) => {
     });
 
     // Dynamic properties (Berlin / Germany focus — exclude Cyprus & UAE individual listings, N5)
-    // Also exclude legacy slugs that 301 via highValueLegacyRedirects (Semrush "wrong pages in sitemap").
-    const sitemapExcludedPropertySlugs = new Set([
-      'geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite'
-    ]);
     const props = await query(`
       SELECT slug, updated_at, created_at
       FROM properties
@@ -2009,7 +2011,7 @@ app.get('/sitemap.xml', async (req, res, next) => {
       LIMIT 5000
     `);
     const propUrls = (props.rows || [])
-      .filter((r) => r.slug && !sitemapExcludedPropertySlugs.has(String(r.slug)))
+      .filter((r) => r.slug)
       .map(r => ({
       loc: `${base}/properties/${r.slug}`,
       lastmod: (r.updated_at || r.created_at) ? new Date(r.updated_at || r.created_at).toISOString() : null,
