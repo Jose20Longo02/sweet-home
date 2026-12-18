@@ -12,6 +12,7 @@ const { spamDetection } = require('../middleware/spamDetection');
 const { logEvent } = require('../utils/analytics');
 const { getLeadNotificationSetting, getZapierDefaultAgentForSource, normalizeEmailList } = require('../utils/leadNotificationSettings');
 const { consumeLeadThankYou, setLeadThankYou } = require('../utils/leadThankYou');
+const { applyBmbyText } = require('../utils/bmbyText');
 const recaptchaMinScore = (() => {
   const v = parseFloat(process.env.RECAPTCHA_MIN_SCORE || '0.5');
   return Number.isFinite(v) ? v : 0.5;
@@ -216,7 +217,7 @@ router.post(
             headers: {
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(applyBmbyText(payload))
           });
 
           const webhookType = isSellerLead ? 'seller ' : '';

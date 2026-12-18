@@ -18,6 +18,7 @@ const { extractAttributionFromRequest, deriveTrafficSource } = require('../utils
 const { scheduleLeadEnrichment, enrichLeadById, enrichPendingLeads, isConfigured: isGa4AcquisitionConfigured } = require('../utils/ga4Acquisition');
 const { setLeadThankYou } = require('../utils/leadThankYou');
 const { applyRentalToZapierPayload, rentalThankYouEmail, rentalStaffEmail } = require('../utils/rentalLeadDelivery');
+const { applyBmbyText } = require('../utils/bmbyText');
 
 const { validationResult } = require('express-validator');
 
@@ -269,7 +270,7 @@ const sendToZapier = async (leadData) => {
       created_at: leadData.created_at,
       timestamp: new Date().toISOString()
     };
-    const zapierPayload = applyRentalToZapierPayload(payload, leadData, resolveOriginBase());
+    const zapierPayload = applyBmbyText(applyRentalToZapierPayload(payload, leadData, resolveOriginBase()));
 
     const webhookTargets = [primaryWebhookUrl];
     if (String(leadData && leadData.source || '') === 'berlin_investor_strategy_form') {
