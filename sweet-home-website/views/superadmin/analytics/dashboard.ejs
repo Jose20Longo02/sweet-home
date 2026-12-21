@@ -67,8 +67,16 @@
           <p class="value"><%= (summary.unique_visits || 0).toLocaleString() %></p>
         </div>
         <div class="summary-card">
-          <p class="label">Property views</p>
+          <p class="label">Sale listing views</p>
           <p class="value"><%= (summary.property_views || 0).toLocaleString() %></p>
+        </div>
+        <div class="summary-card">
+          <p class="label">Rental visits</p>
+          <p class="value"><%= (summary.rental_views || 0).toLocaleString() %></p>
+        </div>
+        <div class="summary-card">
+          <p class="label">Rental inquiries</p>
+          <p class="value"><%= (summary.rental_inquiries || 0).toLocaleString() %></p>
         </div>
         <div class="summary-card">
           <p class="label">Project views</p>
@@ -88,7 +96,7 @@
         <div class="panel-header">
           <div>
             <h2>Traffic overview</h2>
-            <p>Daily breakdown of visits, property interest, and leads. <strong>Note:</strong> "Other pages" tracks general pages (homepage, blog, etc.), while property/project views track detail pages separately.</p>
+            <p>Daily breakdown of visits, sale listings, rental pages, and leads. Rental visits are the furnished catalogue and each furnished apartment. Sale listing views stay separate.</p>
           </div>
         </div>
         <div class="chart-container" style="position: relative; height: 300px; margin-top: 1rem;">
@@ -102,7 +110,7 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Top properties (<%= metric === 'forms' ? 'Leads' : 'Views' %>)</h2>
+              <h2>Sale listings (<%= metric === 'forms' ? 'Leads' : 'Views' %>)</h2>
               <p>Showing <%= topProperties.length %> properties</p>
             </div>
             <div style="display: flex; gap: 0.5rem; align-items: center;">
@@ -292,6 +300,47 @@
             </div>
           <% } %>
         </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Furnished apartments (<%= metric === 'forms' ? 'Inquiries' : 'Visits' %>)</h2>
+            <p>Showing <%= topRentals.length %> rentals. Catalogue visits are in the Rental visits total above, not on one apartment.</p>
+          </div>
+        </div>
+        <% if (!topRentals.length) { %>
+          <p class="empty-state">No furnished apartments in this range.</p>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table class="analytics-table sortable-table" data-table="rentals">
+              <thead>
+                <tr>
+                  <th class="sortable" data-column="title">Apartment <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-column="location">Location <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-column="views">Visits <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-column="leads">Inquiries <span class="sort-indicator"></span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% topRentals.forEach(item => { %>
+                  <tr data-title="<%= (item.title || '').toLowerCase() %>" data-location="<%= ((item.neighborhood || item.city || '')).toLowerCase() %>" data-views="<%= item.total_views || 0 %>" data-leads="<%= item.total_leads || 0 %>">
+                    <td>
+                      <% if (item.slug) { %>
+                        <a href="/moeblierte-wohnung/<%= item.slug %>" target="_blank" rel="noopener" class="table-link line-clamp"><%= item.title %></a>
+                      <% } else { %>
+                        <span class="line-clamp"><%= item.title %></span>
+                      <% } %>
+                    </td>
+                    <td><%= item.neighborhood || item.city || '' %></td>
+                    <td class="number"><%= (item.total_views || 0).toLocaleString() %></td>
+                    <td class="number"><%= (item.total_leads || 0).toLocaleString() %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
       </section>
 
       <section class="grid two-columns">

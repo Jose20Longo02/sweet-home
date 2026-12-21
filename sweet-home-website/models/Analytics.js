@@ -10,6 +10,15 @@ function metricColumn(sortBy) {
   return sortBy === 'forms' ? 'total_leads' : 'total_views';
 }
 
+function rentalPageSql(alias) {
+  const path = alias ? `${alias}.meta->>'path'` : `meta->>'path'`;
+  return `(
+    ${path} IN ('/moeblierte-wohnungen-berlin', '/en/furnished-apartments-berlin')
+    OR ${path} LIKE '/moeblierte-wohnung/%'
+    OR ${path} LIKE '/en/furnished-apartment/%'
+  )`;
+}
+
 async function getSummary({ startDate, endDate }) {
   const { rows } = await query(
     `
@@ -17,6 +26,8 @@ async function getSummary({ startDate, endDate }) {
         COUNT(*) FILTER (WHERE event_type = 'page_view') AS page_views,
         COUNT(*) FILTER (WHERE event_type = 'property_view') AS property_views,
         COUNT(*) FILTER (WHERE event_type = 'project_view') AS project_views,
+        COUNT(*) FILTER (WHERE event_type = 'page_view' AND ${rentalPageSql('')}) AS rental_views,
+        COUNT(*) FILTER (WHERE event_type = 'contact_form_submit' AND entity_type = 'rental') AS rental_inquiries,
         COUNT(*) FILTER (WHERE event_type = 'contact_form_submit') AS form_submissions,
         (
           SELECT COUNT(DISTINCT session_id)
@@ -32,7 +43,7 @@ async function getSummary({ startDate, endDate }) {
     `,
     [startDate, endDate]
   );
-  return rows[0] || { page_views: 0, property_views: 0, project_views: 0, form_submissions: 0, unique_visits: 0 };
+  return rows[0] || { page_views: 0, property_views: 0, project_views: 0, rental_views: 0, rental_inquiries: 0, form_submissions: 0, unique_visits: 0 };
 }
 
 async function getTimeSeries({ startDate, endDate }) {
@@ -46,6 +57,8 @@ async function getTimeSeries({ startDate, endDate }) {
         COUNT(e.*) FILTER (WHERE e.event_type = 'page_view') AS page_views,
         COUNT(e.*) FILTER (WHERE e.event_type = 'property_view') AS property_views,
         COUNT(e.*) FILTER (WHERE e.event_type = 'project_view') AS project_views,
+        COUNT(e.*) FILTER (WHERE e.event_type = 'page_view' AND ${rentalPageSql('e')}) AS rental_views,
+        COUNT(e.*) FILTER (WHERE e.event_type = 'contact_form_submit' AND e.entity_type = 'rental') AS rental_inquiries,
         COUNT(e.*) FILTER (WHERE e.event_type = 'contact_form_submit') AS form_submissions,
         (
           SELECT COUNT(DISTINCT session_id)
@@ -344,6 +357,46 @@ async function getLocationInsights({ startDate, endDate, limit = 6 }) {
   return rows;
 }
 
+async function getTopRentals({ startDate, endDate, limit = 40, sortBy = 'views' }) {
+  const orderColumn = sortBy === 'forms' ? 'total_leads' : 'total_views';
+  const { rows } = await query(
+    `
+      SELECT
+        r.id,
+        r.slug,
+        r.title,
+        r.neighborhood,
+        r.city,
+        (
+          SELECT COUNT(*)
+          FROM analytics_events e
+          WHERE e.event_type = 'page_view'
+            AND e.created_at >= $1::date
+            AND e.created_at < ($2::date + INTERVAL '1 day')
+            AND r.slug IS NOT NULL
+            AND e.meta->>'path' IN (
+              '/moeblierte-wohnung/' || r.slug,
+              '/en/furnished-apartment/' || COALESCE(NULLIF(r.slug_i18n->>'en', ''), r.slug)
+            )
+        ) AS total_views,
+        (
+          SELECT COUNT(*)
+          FROM analytics_events e
+          WHERE e.event_type = 'contact_form_submit'
+            AND e.entity_type = 'rental'
+            AND e.entity_id = r.id
+            AND e.created_at >= $1::date
+            AND e.created_at < ($2::date + INTERVAL '1 day')
+        ) AS total_leads
+      FROM furnished_rentals r
+      ORDER BY ${orderColumn} DESC, total_views DESC, r.title ASC
+      LIMIT $3
+    `,
+    [startDate, endDate, limit]
+  );
+  return rows;
+}
+
 async function getTopPages({ startDate, endDate, limit = 6 }) {
   const { rows } = await query(
     `
@@ -415,6 +468,7 @@ module.exports = {
   getTimeSeries,
   getTopProperties,
   getTopProjects,
+  getTopRentals,
   getAgentPerformance,
   getLocationInsights,
   getTopPages,

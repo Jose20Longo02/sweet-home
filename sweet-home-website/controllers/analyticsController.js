@@ -5,6 +5,7 @@ const {
   getTimeSeries,
   getTopProperties,
   getTopProjects,
+  getTopRentals,
   getAgentPerformance,
   getLocationInsights,
   getTopPages,
@@ -79,6 +80,7 @@ exports.dashboard = async (req, res, next) => {
       summary,
       timeSeries,
       topProperties,
+      topRentals,
       topProjects,
       agentPerformance,
       locationInsights,
@@ -101,6 +103,12 @@ exports.dashboard = async (req, res, next) => {
         minPrice: propertyMinPrice,
         maxPrice: propertyMaxPrice,
         minRooms: propertyMinRooms
+      }),
+      getTopRentals({
+        startDate: dateFrom,
+        endDate: dateTo,
+        sortBy: metric,
+        limit
       }),
       getTopProjects({ 
         startDate: dateFrom, 
@@ -131,6 +139,8 @@ exports.dashboard = async (req, res, next) => {
       page_views: Number(summary.page_views || 0),
       property_views: Number(summary.property_views || 0),
       project_views: Number(summary.project_views || 0),
+      rental_views: Number(summary.rental_views || 0),
+      rental_inquiries: Number(summary.rental_inquiries || 0),
       form_submissions: Number(summary.form_submissions || 0),
       unique_visits: Number(summary.unique_visits || 0)
     };
@@ -146,6 +156,7 @@ exports.dashboard = async (req, res, next) => {
       summary: normalizedSummary,
       timeSeries,
       topProperties,
+      topRentals,
       topProjects,
       agentPerformance,
       locationInsights,

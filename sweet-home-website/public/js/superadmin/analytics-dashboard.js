@@ -91,6 +91,7 @@
     const labels = [];
     const pageViews = [];
     const propertyViews = [];
+    const rentalViews = [];
     const projectViews = [];
     const formSubmissions = [];
     const uniqueVisits = [];
@@ -99,12 +100,13 @@
       labels.push(formatDateLabel(item.date));
       pageViews.push(Number(item.page_views || 0));
       propertyViews.push(Number(item.property_views || 0));
+      rentalViews.push(Number(item.rental_views || 0));
       projectViews.push(Number(item.project_views || 0));
       formSubmissions.push(Number(item.form_submissions || 0));
       uniqueVisits.push(Number(item.unique_visits || 0));
     });
 
-    return { labels, pageViews, propertyViews, projectViews, formSubmissions, uniqueVisits };
+    return { labels, pageViews, propertyViews, rentalViews, projectViews, formSubmissions, uniqueVisits };
   }
 
   function initChart() {
@@ -128,7 +130,7 @@
       return;
     }
 
-    const { labels, pageViews, propertyViews, projectViews, formSubmissions, uniqueVisits } = buildChartSeries();
+    const { labels, pageViews, propertyViews, rentalViews, projectViews, formSubmissions, uniqueVisits } = buildChartSeries();
 
     if (loadingEl) loadingEl.style.display = 'none';
     if (errorEl) errorEl.style.display = 'none';
@@ -162,7 +164,7 @@
               pointHoverBorderWidth: 3
             },
             {
-              label: 'Property views',
+              label: 'Sale listing views',
               data: propertyViews,
               borderColor: '#3b82f6',
               backgroundColor: 'rgba(59, 130, 246, 0.08)',
@@ -175,6 +177,23 @@
               pointBorderColor: '#ffffff',
               pointBorderWidth: 2.5,
               pointHoverBackgroundColor: '#2563eb',
+              pointHoverBorderColor: '#ffffff',
+              pointHoverBorderWidth: 3
+            },
+            {
+              label: 'Rental visits',
+              data: rentalViews,
+              borderColor: '#0f766e',
+              backgroundColor: 'rgba(15, 118, 110, 0.08)',
+              borderWidth: 3,
+              tension: 0.4,
+              fill: true,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#0f766e',
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 2.5,
+              pointHoverBackgroundColor: '#115e59',
               pointHoverBorderColor: '#ffffff',
               pointHoverBorderWidth: 3
             },
