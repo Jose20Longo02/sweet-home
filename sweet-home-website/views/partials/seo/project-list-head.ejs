@@ -4,11 +4,14 @@
   const projectListUrl = (typeof canonicalUrl !== 'undefined' && canonicalUrl)
     ? canonicalUrl
     : `${siteBaseUrl}${(typeof localePrefix !== 'undefined' && localePrefix) ? localePrefix : ''}/projects`;
-  const robotsContent = (typeof robotsMeta !== 'undefined' && robotsMeta) ? robotsMeta : 'index,follow';
   const f = (typeof filters !== 'undefined' && filters) ? filters : {};
   const country = f.country || '';
   const city = f.city || '';
   const resolvedPage = (typeof currentPage !== 'undefined' && currentPage) ? Number(currentPage) : 1;
+  const pageBeyondOne = (typeof noindexPagination !== 'undefined' && noindexPagination) || resolvedPage > 1;
+  const robotsContent = pageBeyondOne
+    ? 'noindex,follow'
+    : ((typeof robotsMeta !== 'undefined' && robotsMeta) ? robotsMeta : 'index,follow');
   const currentLang = (typeof lang !== 'undefined' && lang) ? String(lang).toLowerCase() : 'en';
   const pageOgLocale = (typeof ogLocale !== 'undefined' && ogLocale)
     ? ogLocale

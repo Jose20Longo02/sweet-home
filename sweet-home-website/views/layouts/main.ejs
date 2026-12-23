@@ -33,6 +33,9 @@
   <% if (typeof headPartial !== 'undefined' && headPartial) { try { %>
     <%- include(headPartial) %>
   <% } catch (e) { /* safely ignore optional head partial errors */ } } %>
+  <% if (typeof noindexPagination !== 'undefined' && noindexPagination && !(typeof ownsRobots !== 'undefined' && ownsRobots) && !(typeof noindexHost !== 'undefined' && noindexHost)) { %>
+  <meta name="robots" content="noindex, follow">
+  <% } %>
   <link rel="preload" as="style" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="preload" as="style" href="/css/variables.css" />

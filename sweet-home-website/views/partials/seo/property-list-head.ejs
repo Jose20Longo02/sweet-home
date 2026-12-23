@@ -7,7 +7,10 @@
   const pageUrl = (typeof canonicalUrl !== 'undefined' && canonicalUrl)
     ? canonicalUrl
     : `${siteBaseUrl}/properties`;
-  const robotsContent = (typeof robotsMeta !== 'undefined' && robotsMeta) ? robotsMeta : 'index,follow';
+  const pageBeyondOne = (typeof noindexPagination !== 'undefined' && noindexPagination);
+  const robotsContent = pageBeyondOne
+    ? 'noindex,follow'
+    : ((typeof robotsMeta !== 'undefined' && robotsMeta) ? robotsMeta : 'index,follow');
   const ogLocale = (typeof lang !== 'undefined' && lang === 'de') ? 'de_DE' : 'en_US';
 %>
 <meta name="description" content="<%= pageDesc %>">

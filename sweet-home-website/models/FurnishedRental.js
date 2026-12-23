@@ -145,7 +145,7 @@ class FurnishedRental {
 
   static async publishedForSitemap() {
     const res = await query(
-      `SELECT slug, slug_i18n, updated_at
+      `SELECT slug, slug_i18n, updated_at, created_at
          FROM furnished_rentals
         WHERE status = 'published' AND slug IS NOT NULL`
     );

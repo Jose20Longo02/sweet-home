@@ -41,6 +41,7 @@ const leadValidations = [
 router.get('/thank-you', (req, res) => {
   const thankYou = consumeLeadThankYou(req);
   res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.locals.ownsRobots = true;
   res.render('lead/thank-you', {
     title: 'Thank you',
     leadName: thankYou.name,

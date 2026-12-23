@@ -14,6 +14,7 @@ const PgSession      = require('connect-pg-simple')(session);
 const compression    = require('compression');
 const morgan         = require('morgan');
 const os             = require('os');
+const fs             = require('fs');
 const authRoutes     = require('./routes/authRoutes');
 const projectRoutes  = require('./routes/projectRoutes');
 const publicProjectRoutes = require('./routes/publicProjectRoutes');
@@ -243,6 +244,13 @@ app.use((req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow');
     res.locals.noindexHost = true;
   }
+  next();
+});
+
+// List pages beyond page 1 stay reachable, but they are not indexable.
+app.use((req, res, next) => {
+  const page = Number.parseInt(req.query && req.query.page, 10);
+  if (Number.isFinite(page) && page > 1) res.locals.noindexPagination = true;
   next();
 });
 
@@ -1929,21 +1937,48 @@ Sweet Home Berlin helps people buy, sell, and let apartments in Berlin. German i
 app.get('/sitemap.xml', async (req, res, next) => {
   try {
     const base = res.locals.baseUrl;
+    const fileLastmod = (relPath) => {
+      try {
+        return fs.statSync(path.join(__dirname, relPath)).mtime.toISOString();
+      } catch (_) {
+        return fs.statSync(__filename).mtime.toISOString();
+      }
+    };
+    const dateLastmod = (value, fallbackFile) => {
+      if (value) {
+        const parsed = new Date(value);
+        if (!Number.isNaN(parsed.getTime())) return parsed.toISOString();
+      }
+      return fileLastmod(fallbackFile);
+    };
+    const staticFileByPath = {
+      '': 'views/home.ejs',
+      about: 'views/about.ejs',
+      contact: 'views/contact.ejs',
+      projects: 'views/projects/project-list.ejs',
+      properties: 'views/properties/property-list.ejs',
+      blog: 'views/blog/blog-list.ejs',
+      privacy: 'views/privacy.ejs',
+      terms: 'views/terms.ejs',
+      cookies: 'views/cookies.ejs',
+      services: 'views/services.ejs',
+      owners: 'views/owners.ejs'
+    };
 
     // Static pages (including locale-prefixed variants)
     const staticPaths = ['', 'about', 'contact', 'projects', 'properties', 'blog', 'privacy', 'terms', 'cookies', 'services', 'owners'];
     const staticUrls = staticPaths.map(p => ({ 
       loc: `${base}/${p}`.replace(/\/$/, '/'), 
-      lastmod: null,
+      lastmod: fileLastmod(staticFileByPath[p] || 'app.js'),
       changefreq: p === '' ? 'daily' : 'weekly',
       priority: p === '' ? '1.0' : '0.8'
     }));
     // Locale-prefixed static pages
-    staticUrls.push({ loc: `${base}/en`, lastmod: null, changefreq: 'daily', priority: '1.0' });
+    staticUrls.push({ loc: `${base}/en`, lastmod: fileLastmod('views/home.ejs'), changefreq: 'daily', priority: '1.0' });
     staticPaths
       .filter((p) => p !== '')
       .forEach((p) => {
-        staticUrls.push({ loc: `${base}/en/${p}`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
+        staticUrls.push({ loc: `${base}/en/${p}`, lastmod: fileLastmod(staticFileByPath[p] || 'app.js'), changefreq: 'weekly', priority: '0.8' });
       });
     [
       'hypothekenrechner',
@@ -1953,15 +1988,15 @@ app.get('/sitemap.xml', async (req, res, next) => {
       'en/property-purchase-costs-calculator-germany',
       'en/rental-yield-calculator-germany'
     ].forEach((p) => {
-      staticUrls.push({ loc: `${base}/${p}`, lastmod: null, changefreq: 'monthly', priority: '0.8' });
+      staticUrls.push({ loc: `${base}/${p}`, lastmod: fileLastmod('views/calculators/page.ejs'), changefreq: 'monthly', priority: '0.8' });
     });
     // Core city landing pages (all languages)
-    staticUrls.push({ loc: `${base}/moeblierte-wohnungen-berlin`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/en/furnished-apartments-berlin`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
+    staticUrls.push({ loc: `${base}/moeblierte-wohnungen-berlin`, lastmod: fileLastmod('views/rentals/catalogue.ejs'), changefreq: 'weekly', priority: '0.8' });
+    staticUrls.push({ loc: `${base}/en/furnished-apartments-berlin`, lastmod: fileLastmod('views/rentals/catalogue.ejs'), changefreq: 'weekly', priority: '0.8' });
     const FurnishedRental = require('./models/FurnishedRental');
     const rentalRows = await FurnishedRental.publishedForSitemap();
     rentalRows.forEach((rental) => {
-      const lastmod = rental.updated_at ? new Date(rental.updated_at).toISOString() : null;
+      const lastmod = dateLastmod(rental.updated_at || rental.created_at, 'views/rentals/apartment.ejs');
       if (rental.slug) {
         staticUrls.push({ loc: `${base}/moeblierte-wohnung/${rental.slug}`, lastmod, changefreq: 'weekly', priority: '0.7' });
       }
@@ -1970,34 +2005,53 @@ app.get('/sitemap.xml', async (req, res, next) => {
         staticUrls.push({ loc: `${base}/en/furnished-apartment/${enSlug}`, lastmod, changefreq: 'weekly', priority: '0.7' });
       }
     });
-    staticUrls.push({ loc: `${base}/wohnungen-berlin-kaufen`, lastmod: null, changefreq: 'weekly', priority: '0.9' });
-    staticUrls.push({ loc: `${base}/en/properties-for-sale-berlin`, lastmod: null, changefreq: 'weekly', priority: '0.9' });
+    staticUrls.push({ loc: `${base}/wohnungen-berlin-kaufen`, lastmod: fileLastmod('views/properties-for-sale-berlin.ejs'), changefreq: 'weekly', priority: '0.9' });
+    staticUrls.push({ loc: `${base}/en/properties-for-sale-berlin`, lastmod: fileLastmod('views/properties-for-sale-berlin.ejs'), changefreq: 'weekly', priority: '0.9' });
     // Keep one hub each for Cyprus / Dubai (N5); exclude bulk CY/DXB listings below
-    staticUrls.push({ loc: `${base}/immobilien-dubai-kaufen`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/en/properties-for-sale-dubai`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/immobilien-zypern-kaufen`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/en/properties-for-sale-cyprus`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/immobilien-dubai-kaufen`, lastmod: fileLastmod('views/properties-for-sale-dubai.ejs'), changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/en/properties-for-sale-dubai`, lastmod: fileLastmod('views/properties-for-sale-dubai.ejs'), changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/immobilien-zypern-kaufen`, lastmod: fileLastmod('views/properties-for-sale-cyprus.ejs'), changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/en/properties-for-sale-cyprus`, lastmod: fileLastmod('views/properties-for-sale-cyprus.ejs'), changefreq: 'weekly', priority: '0.7' });
     // Strategy pages are ad landings (S5). Keep them reachable; do not list them in the sitemap.
     // Clean SEO property search URLs (Berlin / Germany only)
-    staticUrls.push({ loc: `${base}/properties/for-sale/germany`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/properties/for-sale/germany/berlin`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/en/properties/for-sale/germany`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/en/properties/for-sale/germany/berlin`, lastmod: null, changefreq: 'weekly', priority: '0.7' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-charlottenburg`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-moabit`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-friedrichshain-kreuzberg`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-schoeneberg`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-prenzlauer-berg`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-wedding`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-tempelhof`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-neukoelln`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-reinickendorf`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-kreuzberg`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-spandau`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-berlin-mitte`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
-    staticUrls.push({ loc: `${base}/wohnung-kaufen-pankow`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
+    const propertyListLastmod = fileLastmod('views/properties/property-list.ejs');
+    staticUrls.push({ loc: `${base}/properties/for-sale/germany`, lastmod: propertyListLastmod, changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/properties/for-sale/germany/berlin`, lastmod: propertyListLastmod, changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/en/properties/for-sale/germany`, lastmod: propertyListLastmod, changefreq: 'weekly', priority: '0.7' });
+    staticUrls.push({ loc: `${base}/en/properties/for-sale/germany/berlin`, lastmod: propertyListLastmod, changefreq: 'weekly', priority: '0.7' });
+    const districtDeFiles = {
+      '/wohnung-kaufen-charlottenburg': 'views/properties-charlottenburg-de.ejs',
+      '/wohnung-kaufen-moabit': 'views/properties-moabit-de.ejs',
+      '/wohnung-kaufen-friedrichshain-kreuzberg': 'views/properties-friedrichshain-kreuzberg-de.ejs',
+      '/wohnung-kaufen-schoeneberg': 'views/properties-schoeneberg-de.ejs',
+      '/wohnung-kaufen-prenzlauer-berg': 'views/properties-prenzlauer-berg-de.ejs',
+      '/wohnung-kaufen-wedding': 'views/properties-wedding-de.ejs',
+      '/wohnung-kaufen-tempelhof': 'views/properties-tempelhof-de.ejs'
+    };
+    [
+      '/wohnung-kaufen-charlottenburg',
+      '/wohnung-kaufen-moabit',
+      '/wohnung-kaufen-friedrichshain-kreuzberg',
+      '/wohnung-kaufen-schoeneberg',
+      '/wohnung-kaufen-prenzlauer-berg',
+      '/wohnung-kaufen-wedding',
+      '/wohnung-kaufen-tempelhof',
+      '/wohnung-kaufen-neukoelln',
+      '/wohnung-kaufen-reinickendorf',
+      '/wohnung-kaufen-kreuzberg',
+      '/wohnung-kaufen-spandau',
+      '/wohnung-kaufen-berlin-mitte',
+      '/wohnung-kaufen-pankow'
+    ].forEach((districtPath) => {
+      staticUrls.push({
+        loc: `${base}${districtPath}`,
+        lastmod: fileLastmod(districtDeFiles[districtPath] || 'views/properties-berlin-district-de.ejs'),
+        changefreq: 'weekly',
+        priority: '0.8'
+      });
+    });
     BERLIN_DISTRICT_LANDINGS.forEach((landing) => {
-      staticUrls.push({ loc: `${base}${landing.enPath}`, lastmod: null, changefreq: 'weekly', priority: '0.8' });
+      staticUrls.push({ loc: `${base}${landing.enPath}`, lastmod: fileLastmod('views/properties-berlin-district-en.ejs'), changefreq: 'weekly', priority: '0.8' });
     });
 
     // Dynamic properties (Berlin / Germany focus — exclude Cyprus & UAE individual listings, N5)
@@ -2007,6 +2061,7 @@ app.get('/sitemap.xml', async (req, res, next) => {
       WHERE slug IS NOT NULL
         AND COALESCE(country, '') NOT IN ('Cyprus', 'UAE')
         AND COALESCE(status, 'active') = 'active'
+        AND COALESCE(sold, false) IS NOT TRUE
       ORDER BY updated_at DESC NULLS LAST, created_at DESC NULLS LAST
       LIMIT 5000
     `);
@@ -2014,7 +2069,7 @@ app.get('/sitemap.xml', async (req, res, next) => {
       .filter((r) => r.slug)
       .map(r => ({
       loc: `${base}/properties/${r.slug}`,
-      lastmod: (r.updated_at || r.created_at) ? new Date(r.updated_at || r.created_at).toISOString() : null,
+      lastmod: dateLastmod(r.updated_at || r.created_at, 'views/properties/property-detail.ejs'),
       changefreq: 'weekly',
       priority: '0.9'
     }));
@@ -2030,7 +2085,7 @@ app.get('/sitemap.xml', async (req, res, next) => {
     `);
     const projUrls = (projs.rows || []).map(r => ({
       loc: `${base}/projects/${r.slug}`,
-      lastmod: (r.updated_at || r.created_at) ? new Date(r.updated_at || r.created_at).toISOString() : null,
+      lastmod: dateLastmod(r.updated_at || r.created_at, 'views/projects/project-detail.ejs'),
       changefreq: 'monthly',
       priority: '0.8'
     }));
@@ -2053,12 +2108,12 @@ app.get('/sitemap.xml', async (req, res, next) => {
       .filter((r) => !isEnOnlyBlogSlug(r.slug))
       .map(r => ({
       loc: `${base}/blog/${r.slug}`,
-      lastmod: (r.updated_at || r.published_at || r.created_at) ? new Date(r.updated_at || r.published_at || r.created_at).toISOString() : null,
+      lastmod: dateLastmod(r.updated_at || r.published_at || r.created_at, 'views/blog/blog-detail.ejs'),
       changefreq: 'monthly',
       priority: '0.7'
     }));
     const localizedBlogUrls = (posts.rows || []).flatMap(r => {
-      const lastmod = (r.updated_at || r.published_at || r.created_at) ? new Date(r.updated_at || r.published_at || r.created_at).toISOString() : null;
+      const lastmod = dateLastmod(r.updated_at || r.published_at || r.created_at, 'views/blog/blog-detail.ejs');
       const enSlug = getBlogSlugForLang(r, 'en');
       return ([
         { loc: `${base}/en/blog/${enSlug}`, lastmod, changefreq: 'monthly', priority: '0.7' },

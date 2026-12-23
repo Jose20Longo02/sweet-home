@@ -20,8 +20,10 @@
 | `Sweet_Home_Fixes_Oct_2026.docx`            | Phase T (T1–T8) — received 2026-10-01. **Closed** on the site 2026-10-02            |
 | `Sweet_Home_Tasks_Oct_Cycle.docx`           | Phase U (U0–U6) — received 2026-10-06. Live except the U5 popup items, now in V7   |
 | `Sweet_Home_Push_List_Oct_2026.docx`        | November push (V1–V9) — received 2026-10-27. Website side finished. BMBy paste and the recrawl quota stay outside Phase W |
-| `Sweet_Home_Jose_Tasks_Dec.docx`            | **ACTIVE** Phase W technical list — received 2026-12-08. Titles and meta first     |
+| `Sweet_Home_Jose_Tasks_Dec.docx`            | Phase W technical list — received 2026-12-08. **Closed** 2026-12-14                |
 | `Sweet Home Blog Batch December.docx`       | Phase W articles — received 2026-12-08. All four published and indexed 2026-12-09 |
+| `Sweet_Home_Jose_Tasks.docx`                | **ACTIVE** Phase X technical list — received 2026-12-23. Staging and indexing first |
+| `Sweet Home Blog Batch 2, December 2026.docx` | Phase X articles — received 2026-12-23. Five refreshes and one new Mitte guide. Nothing published |
 
 
 Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOOK.md)` (go-live / redirects / GSC).
@@ -30,7 +32,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-12-14):** **Phase W is closed.** W1, W2, W3, and W4 are closed. José confirmed on 2026-12-14 that all six calculator URLs say "URL is on Google". U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
+- **Current priority (2026-12-23):** **Phase X is open.** X1 is closed. X2 code is local and previewed on port 3097. The prices and investment pillar links are already in the live database. Homepage, pagination, sold-listing, and sitemap changes wait for deploy. X2f stays open until José says each indexing request was sent. Do not start X3 until the X2 deploy checks are written down. Phase W stays closed. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -70,7 +72,487 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ---
 
-# Phase W — December 2026 (Adi, 8 December). Checklist only. Nothing implemented.
+# Phase X — December 2026 (Adi, 23 December). X1 closed. X2 local, waiting for deploy.
+
+**Sources:** `docs/Sweet_Home_Jose_Tasks.docx` and `docs/Sweet Home Blog Batch 2, December 2026.docx`. Adi's email of 23 December: start with the staging duplicate and indexing, because those protect the pages and the links being built. The posts are ready to publish. She asked whether the format is clear. The format matches the December batch and is clear.
+
+**Do the work in this order.** Do not start a later section while an earlier stop is still open.
+
+1. **X0** Rules and stops. Read this before touching a page.
+2. **X1** Staging duplicate. Adi listed this first.
+3. **X2** Indexing of the key guides, crawl-budget cuts, and a clean sitemap.
+4. **X3** Business schema, then confirm FAQ and breadcrumb schema on the guides.
+5. **X4** Year refresh. Content comes from Adi. José's side is a 301 only if a slug changes from `-2026` to `-2027`.
+6. **X5** Publish the six articles in Adi's order: rent index, tenanted, furnished, transfer tax, Hausgeld, Mitte.
+7. **X6** Internal links on pages that already exist. Do this after the Mitte guide is live.
+8. **X7** Lower priority. Do this only after X1 to X6 are closed, or after a stop is written down.
+
+Search Console indexing is José's step, after a deploy, and only when he says the request was sent. Do not mark an indexing box done before that. Do not claim a recrawl was requested.
+
+A first live look on 2026-12-23 is written into the boxes below so the later check has a starting point. Those notes are not a close. Close a box only when the check for that box is done.
+
+## X0 — Rules for this whole phase
+
+- [ ] Work locally for code, CSS, views, and redirects. Do not commit, push, or deploy until José asks.
+- [ ] Publishing a blog post writes the live database immediately. Do not publish an article until its read-through is done and José says to publish that article.
+- [ ] Do not email Adi, Israel, Irem, or anyone else. José sends the status himself.
+- [ ] Do not create a git branch unless José asks. Do not commit `.env`. Do not print `DATABASE_URL` or any secret.
+- [ ] Preview on a free port only. Do not use ports 3010 or 3012. Do not kill node on 3000, 3011, 3012, 3013, or 3014.
+- [ ] U6 applies to every page in this phase. No em dash except a number range. Internal links open in the same tab. External links open in a new tab. An English page links only to an `/en/` URL. Never link a URL that 301s. One link per target. Read the page as a person before it goes live.
+- [ ] English calculator pages already exist. A new English link to a calculator goes to the English calculator URL, not the German one.
+- [ ] The article body is pasted from the batch document. Do not rewrite Adi's facts, tables, examples, or prices. During the read-through, fix only a broken sentence, an em dash, or a missing "Sweet Home Berlin" if the draft never names the brand.
+- [ ] Heading map from the batch document: the "H1" row is the visible page heading. Each section heading in the document is an H2 on the site. Each FAQ question is an H3. The FAQ is real HTML, not an image of a list.
+- [ ] Tables in the document become HTML tables. After publish, confirm the phone table layout still wraps. `blog.css` is exempt from minification. If the CSS changes, bump the `?v=` query.
+- [ ] The meta title and the H1 are different. Paste each one into its own field.
+- [ ] The layout adds ` | Sweet Home` when the stored title does not already contain "Sweet Home". Blog meta titles in this batch do not include that suffix. Paste them without adding it.
+- [ ] A refresh keeps its URL, its hreflang pair, its `published_at`, and its current byline. Replace the title, the meta description, the H1, the body, the images, and the read time. Do not change `author_id` on a refresh. Merge the i18n JSON. Do not wipe the other language.
+- [ ] A new post uses the slug in the batch document. Do not invent a shorter slug. The Mitte slugs currently return 410 because no published post uses them. Publishing the new post is what turns those URLs into pages. Do not add a separate 410 exception unless the publish itself fails.
+- [ ] Save the German body from the German article and the English body from the English article. Do not Admin-Save one language. Admin-Save sends that language through DeepL and overwrites the other.
+- [ ] There is no category column and no read-time column. Those two fields stay in the tables below and are not stored. Use the existing topic chips. Do not invent a category.
+- [ ] Image files use a relative path under `/images/blog/`. Before using a Wikimedia image, open its file page, confirm the licence allows this use, and credit the author. Four images say "See file page" for the author. Those names are unknown until the file page is open. Do not guess them.
+- [ ] Content image paths stay relative. Do not hotlink Wikimedia on the live page.
+- [ ] Official sources only. Keep Adi's source list. A source that has no URL, such as Finanztip or the Mieterbund fact sheet, stays as text unless the live page already has a stable URL. Do not invent a URL.
+- [ ] Where the draft names another Sweet Home page, weave one link into that sentence. Do not add a link the draft does not support, and do not leave a named page unlinked.
+- [ ] Add the current-listing cards block only where the site already has listings for that topic.
+- [ ] `/es` stays a 301 to German. Do not rebuild Spanish. Spanish blog work waits.
+- [ ] Do not flip production `ICON_THEME` to christmas. Do not change Maria's admin password. Do not re-enable `public/js/contactbeat-triggers.js`. That file stays empty and unloaded. Do not click a ContactBeat overlay. A form the visitor opened from the corner button is never closed. V7 stays as it is unless an X7 check fails.
+- [ ] Do not send a real rental inquiry from localhost. Do not delete the published Prenzlauer Berg test apartment. Do not run the GitHub "Run SQL Migration" workflow.
+- [ ] After each page is deployed, leave the Search Console box open until José confirms the indexing request.
+- [ ] Cyprus and Dubai stay off the homepage. Footer links stay. Do not feature them.
+
+## X1 — Remove the staging duplicate. Closed 2026-12-23.
+
+Adi's note: `sweet-home-ien7.onrender.com` is still live and serving a full copy of the site, with no `robots.txt`. A `robots.txt` disallow alone does not remove pages Google has already indexed. She asked for one of these: take the Render service offline, password-protect it, return 410 or 404 for every URL, or send `X-Robots-Tag: noindex` site-wide and do not also block it in `robots.txt`.
+
+- [x] Open `https://sweet-home-ien7.onrender.com/`, `/robots.txt`, and one real page such as `/blog/mietpreise-berlin-bezirk`. Record the status, the body, and whether `X-Robots-Tag` is present. Checked 2026-12-23 at 15:36. `/`, `/robots.txt`, `/blog/mietpreise-berlin-bezirk`, `/sitemap.xml`, `/en`, and `/wohnungen-berlin-kaufen` all returned HTTP 404, body `Not Found`, header `x-render-routing: blocked-render-subdomain`. No `X-Robots-Tag`. The request never reached the app. This matches the W4 finding from 2026-12-12 and the first look earlier the same day.
+- [x] If the host still returns 404 and never reaches the app, do not add a `robots.txt` disallow, do not add a password, and do not pretend a noindex header is live. Write that finding in this box. Done 2026-12-23. No code change. The live site `robots.txt` still allows `/` and points at `https://sweethome-immobilien.de/sitemap.xml`. The live homepage canonical is `https://sweethome-immobilien.de/`. The live homepage HTML does not mention the Render host.
+- [x] If the host is serving the site again, stop and tell José. Then do one of Adi's four options. Prefer 404 or 410 for every URL, or a site-wide `X-Robots-Tag: noindex`. Do not block the host in `robots.txt` if the chosen fix is noindex, because Google must be able to crawl the page to see the noindex. The app already sets `X-Robots-Tag: noindex, nofollow` when the host contains `onrender.com`. That header only helps if the request reaches the app. Checked 2026-12-23: the host is not serving the site. This box does not apply.
+- [x] Ask José to open the Search Console property list again. On 2026-12-12 the only properties were `sweet-home.co.il` and `sweethome-immobilien.de`. A removal can be filed only if the Render host is a property. Adding that property needs the host to answer. José opened the list on 2026-12-23. The only properties are still `sweet-home.co.il` and `sweethome-immobilien.de`, both domain properties. `sweet-home-ien7.onrender.com` is not in the list.
+- [x] If the host still returns 404 and is still not a Search Console property, close X1 with that finding. A removal of a URL that already returns 404 expires, because Google treats the page as gone. Nothing further to submit. Closed 2026-12-23. Host returns 404. Render host is not a Search Console property. No removal was filed.
+- [x] If José files a removal, leave this box open until he says it was submitted. No removal was filed, because the host is not a property and already returns 404.
+
+## X2 — Fix indexing of key content
+
+Adi's Search Console export: 96 URLs "Discovered, currently not indexed", including real guides. 21 URLs "Crawled, currently not indexed", mostly pagination and individual listings. She named listing pages, Cyprus and Dubai pages, deep pagination, and stray `/es/` and `/de/` paths as the crawl-budget load.
+
+### X2a — Language duplicates. Closed 2026-12-23.
+
+- [x] Confirm `/es`, `/es/blog`, `/de`, and `/de/blog` still 301 to the German URL. Rechecked live 2026-12-23: `/es` → `/`, `/es/blog` → `/blog`, `/de` → `/`, `/de/blog` → `/blog`. Also `/es/wohnungen-berlin-kaufen` and `/de/wohnungen-berlin-kaufen` → `/wohnungen-berlin-kaufen`.
+- [x] Confirm a deeper leftover, such as `/es/blog/mietpreise-berlin-bezirk` and `/de/blog/mietpreise-berlin-bezirk`, also 301s to the German canonical and does not render a second copy. Both 301 to `/blog/mietpreise-berlin-bezirk`.
+- [x] Confirm `sitemap.xml` contains no `/es/` URL and no `/de/` URL. Live sitemap and the preview sitemap on 2026-12-23: neither path appeared.
+- [x] If any `/es/` or `/de/` URL still returns 200 with a full page, stop and tell José. The fix is a 301 to the German or English canonical, or a 410 if no canonical exists. Do not leave a crawlable duplicate. Do not add those URLs to the sitemap. No 200 duplicate was found.
+- [x] If the 301s and the sitemap check both pass, close X2a. Noindex is the wrong fix for a URL that already 301s. Closed 2026-12-23. No code change.
+
+### X2b — Pagination
+
+Adi asked for `noindex,follow` on list pages beyond page 1, and for those URLs to stay out of the sitemap.
+
+- [x] Confirm `sitemap.xml` contains no `?page=` URL. Live and preview on 2026-12-23: none.
+- [x] Open `/blog?page=2` and `/en/blog?page=2`. First look on 2026-12-23: `/blog?page=2` was `index,follow` and canonical `https://sweethome-immobilien.de/blog?page=2`. Preview after the change: both are `noindex,follow`, still self-canonical.
+- [x] Open `/properties?page=2` and `/en/properties?page=2`. First look on 2026-12-23: `/properties?page=2` was `index,follow` and canonical `https://sweethome-immobilien.de/properties?page=2`. Preview after the change: both are `noindex,follow`.
+- [x] Open `/wohnungen-berlin-kaufen?page=2` and `/en/properties-for-sale-berlin?page=2`. First look on 2026-12-23: the German page 2 canonical pointed at page 1, and no robots meta was printed. Preview after the change: both page 2 URLs print `noindex, follow` and still canonical to page 1. Page 1 of both still prints no robots meta, which leaves the default indexable. The same preview result holds for `/wohnung-kaufen-kreuzberg?page=2`, `/moeblierte-wohnungen-berlin?page=2`, and `/en/furnished-apartments-berlin?page=2`. `/projects?page=2` and `/en/projects?page=2` are also `noindex,follow`.
+- [x] Open page 2 of the blog, the Berlin sale lists, and `/properties` in both languages. If page 2 or later is `index,follow`, change it to `noindex,follow`. Keep page 1 indexable. Keep every `?page=` URL out of the sitemap. Done locally 2026-12-23. `app.js` sets `noindexPagination` when `page` is greater than 1. Blog, property, and project list heads print `noindex,follow` on page 2. Landing pages that had no robots tag get `noindex, follow` from the layout on page 2 only.
+- [x] Do not noindex page 1. Do not add pagination URLs to the sitemap. Preview 2026-12-23: `/blog`, `/en/blog`, `/properties`, `/en/properties`, `/projects`, and `/en/projects` stay `index,follow`. Preview sitemap has no `?page=` URL.
+- [x] After the change, preview the same URLs and confirm page 1 is still `index,follow` and page 2 is `noindex,follow`. Previewed on `http://127.0.0.1:3097` on 2026-12-23. `/blog?page=3` is also `noindex,follow`.
+- [ ] Deploy is José's step. After he says deployed, repeat the live check. Live is unchanged until that deploy.
+
+### X2c — Sold and expired listings
+
+- [x] Read the public listing query. A missing slug already returns 410. A sold row can still be `status = active`. Before this change, the sitemap query kept Berlin and Germany listings whose status is active, and it did not exclude `sold = true`. The detail page set `index,follow` unless the country is Cyprus or UAE. `showProperty` did not select `p.sold`.
+- [x] Query the live database for sold listings that still have a public slug. Do not print `DATABASE_URL`. Checked 2026-12-23: one sold row, property id 229, slug `geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite`, `status = active`, Germany, Berlin. The row was not deleted.
+- [x] Open one sold listing URL if one exists. Record the status and the robots tag. Live on 2026-12-23, before deploy: German and English URLs HTTP 200, robots `index,follow`. Preview after the change: both HTTP 200, robots `noindex,follow`. An unsold listing, `/properties/sanierungsbedurftige-altbauwohnung-eigennutzung-ab-2030`, stays `index,follow` on the preview.
+- [x] If a sold or expired listing still returns 200, set `noindex,follow` on that page and remove it from the sitemap. Do not delete the row. Do not delete the Prenzlauer Berg test apartment. Done locally 2026-12-23. `showProperty` now selects `p.sold` and sets `noindex,follow` when sold is true. The sitemap query adds `AND COALESCE(sold, false) IS NOT TRUE`. Preview sitemap no longer contains the Moabit sold slug.
+- [ ] If no sold listing is publicly reachable, write that finding and close X2c. One sold listing is still publicly reachable on the live site until deploy. After José says deployed, recheck the live robots tag and the live sitemap, then close this box.
+- [x] Cyprus and UAE listing pages are already `noindex,follow`, and individual Cyprus and Dubai listings are already kept out of the sitemap. Confirm the sitemap still lists only the four hub URLs for those markets: `/immobilien-dubai-kaufen`, `/en/properties-for-sale-dubai`, `/immobilien-zypern-kaufen`, `/en/properties-for-sale-cyprus`. Do not add the individual listings back. Preview sitemap on 2026-12-23 lists each of those four hubs once.
+
+### X2d — Sitemap lastmod
+
+Adi asked for a sitemap of canonical, valuable, indexable URLs, with lastmod dates.
+
+- [x] Count the live sitemap. First look on 2026-12-23: 296 URLs, 230 with `<lastmod>`, 66 without. Rechecked live later the same day: 296 URLs, 66 without lastmod, and the sold Moabit slug still listed once. The ones without lastmod included `/`, `/about`, `/contact`, `/projects`, `/properties`, `/blog`, `/privacy`, and `/terms`. Calculator URLs were also added with `lastmod: null`.
+- [x] Give every sitemap URL a lastmod where the site has a real date. Static pages can use the deploy date or the file date. Do not invent a date that changes on every request. Done locally 2026-12-23. Static URLs use the matching view file `mtime`. A missing file falls back to `app.js` `mtime`. Blog, property, project, and rental rows use `updated_at`, then the older stored date, then the detail view file date. Preview sitemap: 295 URLs, 295 with lastmod, 0 missing. Two fetches of `/` returned the same lastmod, `2026-12-23T22:13:20.041Z`, which is the homepage view file time, not the request time.
+- [x] Confirm the sitemap still excludes `/es/`, `/de/`, `?page=`, draft posts, `zz-archived` posts, the tenant-occupied strategy pages, and sold listings once X2c is done. Preview sitemap on 2026-12-23: 0 `/es`, 0 `/de`, 0 `page=`, 0 strategy URLs, 0 `zz-archived`, 0 sold Moabit slug.
+- [ ] Confirm each refreshed or new blog URL in X5 appears once in German and once in English after it is published. X5 is not published yet. Leave this box open.
+- [x] Confirm the six calculator URLs are still listed once each. Preview sitemap on 2026-12-23: `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, and `/en/rental-yield-calculator-germany` each appear once.
+
+### X2e — Internal links to the guides Google has not indexed
+
+Adi asked for a link from the homepage guide strip and from the relevant pillar posts. One link per target. If the homepage already links a URL, do not add a second homepage link.
+
+Current homepage strip, checked in `views/home.ejs` on 2026-12-23. German: prices, rents, transfer tax, purchase costs, financing, three calculators, investment guide, worth-it guide, Hausgeld, foreigners, landlord tax, rental laws, checklist. English: the matching English URLs, including the tenanted guide. The district guides and the furnished guide are not in that strip.
+
+- [x] Open the German homepage and the English homepage in view-source. Record which of the URLs below are already linked once. Live check 2026-12-23 before the homepage edit: German homepage already linked `/blog/auslaender-immobilien-kaufen-berlin` once and `/wohnung-kaufen-kreuzberg` once. English homepage already linked `/en/blog/buying-tenanted-apartment-berlin` once and `/en/properties-for-sale-kreuzberg` once. English homepage linked the furnished landing `/en/furnished-apartments-berlin`, not the furnished guide. The English foreigners guide was not on the live English homepage, so it was added once.
+- [x] Add one homepage guide-strip link for each URL below that is not already linked. German homepage gets the German URL. English homepage gets the English URL. Do not put a German URL on the English homepage. Done locally in `views/home.ejs` on 2026-12-23. Preview homepage HTML has each added URL once. English strip has no German `/blog/` URL. Browser check: English Kreuzberg guide and German Kreuzberg guide both open in the same tab.
+
+| Adi's URL | Pair to use on the other homepage | First look 2026-12-23 |
+| --- | --- | --- |
+| `/blog/moeblierte-wohnung-berlin` | `/en/blog/furnished-apartments-berlin` | Not in the German strip. English homepage already links the furnished landing `/en/furnished-apartments-berlin`, which is a different URL. |
+| `/blog/wohnung-kaufen-kreuzberg-ratgeber` | `/en/blog/buying-apartment-kreuzberg-guide` | German homepage links the Kreuzberg landing `/wohnung-kaufen-kreuzberg`, not the guide. |
+| `/blog/wohnung-kaufen-moabit-ratgeber` | `/en/blog/buying-apartment-moabit-guide` | German homepage links the Moabit landing, not the guide. |
+| `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber` | `/en/blog/buying-apartment-prenzlauer-berg-guide` | German homepage links the Prenzlauer Berg landing, not the guide. |
+| `/blog/hidden-costs-of-buying-property-in-berlin` | Do not link this URL. | Live 2026-12-23: 301 to `/blog/kaufnebenkosten-berlin`. The English twin 301s to `/en/blog/cost-of-buying-property-berlin`. Linking the old URL would break U6. |
+| `/en/blog/buying-apartment-charlottenburg-guide` | `/blog/wohnung-kaufen-charlottenburg-ratgeber` | Not in the homepage strip. |
+| `/en/blog/buying-apartment-kreuzberg-guide` | `/blog/wohnung-kaufen-kreuzberg-ratgeber` | Not in the homepage strip. |
+| `/en/blog/buying-apartment-prenzlauer-berg-guide` | `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber` | Not in the homepage strip. |
+| `/en/blog/furnished-apartments-berlin` | `/blog/moeblierte-wohnung-berlin` | English homepage links the furnished landing, not this guide. |
+| `/en/blog/how-foreigners-can-buy-property-in-berlin` | `/blog/auslaender-immobilien-kaufen-berlin` | Live English homepage on 2026-12-23 did not link this URL. Added once to the English strip. German homepage already links the German foreigners guide once. |
+| `/wohnung-kaufen-kreuzberg` | `/en/properties-for-sale-kreuzberg` | German homepage already links the Kreuzberg landing. Confirm it is still one link. |
+| `/blog/vermietete-wohnung-kaufen-berlin` | `/en/blog/buying-tenanted-apartment-berlin` | English strip already links the English tenanted guide. German strip does not link the German tenanted guide. |
+
+- [x] Add one link from the relevant pillar post to each guide above, if that pillar does not already link it. Use the prices post for the district guides, the rents post for the furnished guide, and the investment guide for the tenanted guide. English pillar links only to `/en/`. Do not add a second link if the pillar already links that target. Done in the live database on 2026-12-23, without Admin-Save. Prices post id 154 now links Kreuzberg and Prenzlauer Berg once in each language. The sentence changed from "drei" / "Three areas" to "mehreren" / "Several areas" because five guides are now named. Investment post id 131 now links the tenanted guide once in each language. `published_at` and `author_id` were left unchanged. Rents posts already linked the furnished guide in the body. A second furnished link on those posts is the automatic related-articles card, not a second body link. No rents edit.
+- [x] Do not link `/blog/hidden-costs-of-buying-property-in-berlin` or its English twin. Tell José that Adi's list includes a URL that 301s, and that the live pages are `/blog/kaufnebenkosten-berlin` and `/en/blog/cost-of-buying-property-berlin`. Neither homepage links the redirecting URL. Preview German and English homepages: 0 hits.
+- [ ] After deploy, open both homepages and the pillar posts and confirm each added link is in the server HTML, same tab, once. Pillar links are already live. Homepage links wait for deploy.
+
+### X2f — Request indexing
+
+José does this in Search Console, URL Inspection, Request Indexing. Do not mark these done until he says the request was sent.
+
+- [ ] `/blog/moeblierte-wohnung-berlin`
+- [ ] `/blog/wohnung-kaufen-kreuzberg-ratgeber`
+- [ ] `/blog/wohnung-kaufen-moabit-ratgeber`
+- [ ] `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`
+- [ ] `/blog/kaufnebenkosten-berlin`, the live page behind the hidden-costs redirect. Do not request the redirecting URL.
+- [ ] `/en/blog/buying-apartment-charlottenburg-guide`
+- [ ] `/en/blog/buying-apartment-kreuzberg-guide`
+- [ ] `/en/blog/buying-apartment-prenzlauer-berg-guide`
+- [ ] `/en/blog/furnished-apartments-berlin`
+- [ ] `/en/blog/how-foreigners-can-buy-property-in-berlin`
+- [ ] `/wohnung-kaufen-kreuzberg`
+- [ ] `/blog/vermietete-wohnung-kaufen-berlin`
+
+## X3 — Business schema, FAQ, and breadcrumbs
+
+Adi asked for JSON-LD with these exact details: Sweet Home Real Estate Investments GmbH, Hohenzollerndamm 196, 10717 Berlin, +49 30 65852933, sweethome-immobilien.de. She also asked for FAQ and breadcrumb schema on the guides.
+
+- [ ] Open the live homepage JSON-LD. First look on 2026-12-23: `@type` is `Organization`, `name` is `Sweet Home`, `legalName` is `Sweet Home Real Estate Investments` without GmbH, address is Hohenzollerndamm 196, 10717 Berlin, telephone is `+49-30-65852933`. The footer says `Sweet Home Real Estate Investments GMBH`.
+- [ ] Update the business JSON-LD so the legal name is exactly `Sweet Home Real Estate Investments GmbH`, the street, postcode, city, phone, and URL match Adi's line, and the type is `RealEstateAgent` or `LocalBusiness` as she asked. Keep one business entity. Do not add a second conflicting block.
+- [ ] Use the same name, address, and phone on the homepage, the contact page, and the about page if those pages emit business schema.
+- [ ] Open one guide and confirm BreadcrumbList is present. First look on 2026-12-23: `/blog/mietpreise-berlin-bezirk` has BlogPosting, BreadcrumbList, and FAQPage.
+- [ ] The guide FAQ schema is the shared two-question topic FAQ, not the article's own H3 questions. W4 closed that as present. Adi asked again for FAQ schema on the guides. Confirm it is still present on each guide in X5 after publish. Do not rebuild the FAQ schema into the article questions unless José asks.
+- [ ] After deploy, validate the homepage JSON-LD and one guide. Record the type, the legal name, the address, and the phone.
+
+## X4 — Year refresh, 2026 to 2027
+
+Adi said the new figures and text come from her. José's side is only the redirects. This batch still says "URL (keep)" for `/en/blog/berlin-rents-by-district-2026`, and the H1 still says 2026. No slug in this batch changes to 2027.
+
+Posts with the year in the URL. A 301 is needed only if Adi later changes the slug:
+
+- `/en/blog/berlin-property-prices-2026`
+- `/en/blog/berlin-rents-by-district-2026`
+- `/en/blog/berlin-real-estate-investment-guide-2026`
+
+Posts with the year in the title or text only. Same slug. No redirect:
+
+- German: `/blog/immobilienpreise-berlin`, `/blog/mietpreise-berlin-bezirk`, `/blog/immobilie-als-kapitalanlage-berlin`
+- German district and area guides: `/blog/beste-bezirke-immobilien-berlin`, `/blog/wo-in-berlin-wohnung-kaufen`, `/blog/wohnung-kaufen-charlottenburg-ratgeber`, `/blog/wohnung-kaufen-kreuzberg-ratgeber`, `/blog/wohnung-kaufen-moabit-ratgeber`, `/blog/wohnung-kaufen-neukoelln-ratgeber`, `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`
+- English district and area guides: `/en/blog/best-berlin-districts-for-property-investment`, `/en/blog/where-to-buy-apartment-in-berlin`, `/en/blog/buying-apartment-charlottenburg-guide`, `/en/blog/buying-apartment-kreuzberg-guide`, `/en/blog/buying-apartment-moabit-guide`, `/en/blog/buying-apartment-neukoelln-guide`, `/en/blog/buying-apartment-prenzlauer-berg-guide`
+
+- [ ] Do not change any of those slugs in this phase. The batch keeps the 2026 rent URL.
+- [ ] When X5 refreshes the rent index, keep `/en/blog/berlin-rents-by-district-2026` and `/blog/mietpreise-berlin-bezirk`. Update the title and the text only.
+- [ ] `/en/blog/berlin-rents-by-district-2026` currently takes its title and meta from `config/w1-document-seo.js`, not from the excerpt. When the rent refresh is published, replace that W1 override with Adi's new meta title and meta description. If the override stays, the old W1 title remains on the page.
+- [ ] Wait for Adi's later sweep of other posts that mention 2026. Do not invent 2027 copy.
+- [ ] If a later file changes a slug ending in `-2026` to `-2027`, add a 301 from the old URL to the new one, update the hreflang pair, update the sitemap, and leave the indexing box open for José. The three URL pairs to watch are the prices, rents, and investment-guide English slugs above, plus their German pairs.
+
+## X5 — Publish six articles
+
+Publishing order, and do not swap it. Article 1 is the hub. The other rent articles link to it.
+
+1. Article 1, Berlin rent index. Refresh.
+2. Article 6, tenanted apartments. Refresh.
+3. Article 5, furnished apartments and Wohnen auf Zeit. Refresh.
+4. Article 2, transfer tax. Refresh.
+5. Article 3, Hausgeld. Refresh.
+6. Article 4, buying in Mitte. New.
+
+Nothing in this batch is published. Author on every article is Irem Demirci. On a refresh, keep the current byline and confirm it is Irem before saving.
+
+### X5 shared checks, every article
+
+- [ ] German and English both come from the batch document, not from a translation of each other.
+- [ ] Slug, H1, meta title, and meta description match the field table for that language.
+- [ ] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence. Article 3 has a hero only.
+- [ ] Every internal link in that article's link table is in a sentence, same tab, one link per target. English points only at `/en/`.
+- [ ] Every source URL at the bottom of the article is an external link in a new tab. A Sweet Home listing URL in the source list stays a source line. If the same target is already linked in the body, do not link it a second time in the body.
+- [ ] FAQ questions are H3s. The article FAQ stays in the HTML.
+- [ ] No em dash outside a number range. No `LINK NEEDED`. No leftover heading from the document.
+- [ ] hreflang pairs the German URL with the English URL. Add the new Mitte pair to `config/n10-berlin-post-slugs.js`.
+- [ ] The page is in the sitemap after publish.
+- [ ] Human read-through of both languages before the post is written to the database.
+- [ ] Preview on a free port. Ports 3010 and 3012 are not used.
+- [ ] José requests indexing after the deploy. Leave the box open until he confirms.
+
+### Article 1 — rent index. Refresh. Publish first.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/berlin-rents-by-district-2026` | `/blog/mietpreise-berlin-bezirk` |
+| H1 | The Berlin rent index 2026 puts the typical rent at €7.71 per m² and decides what a landlord may charge | Der Mietspiegel Berlin 2026 nennt 7,71 € pro m² und bestimmt, welche Miete zulässig ist |
+| Meta title | Berlin Rent Index 2026 (Mietspiegel) at €7.71 per m² | Mietspiegel Berlin 2026, 7,71 € pro m² und so lesen Sie ihn |
+| Meta description | Berlin’s Mietspiegel 2026 puts the median rent at €7.71 per m². How to read the table, find your street’s rating and work out a legal rent. | Der Berliner Mietspiegel 2026 nennt 7,71 € pro m² als mittlere Miete. So finden Sie Wohnlage, Tabellenfeld und die zulässige Miete Ihrer Wohnung. |
+| Category | Berlin, Market trends | Berlin, Markttrends |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 6 minutes | 6 Minuten |
+| Keyword | berlin rent index (mietspiegel berlin) | mietspiegel berlin |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Apartment building at Dolziger Straße 9, Friedrichshain, 2012 | Kvikk | Berlin apartment building from around 1905 in Friedrichshain | Berliner Wohnhaus von 1905 in Friedrichshain |
+| Second, above the location table | Apartment buildings at Bänschstraße 64 to 66, Friedrichshain, 2012 | Kvikk | Row of Altbau apartment buildings in Berlin Friedrichshain | Altbauzeile in Berlin-Friedrichshain |
+
+Links to weave in. One each. The draft names these pages.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Furnished apartments guide | `/en/blog/furnished-apartments-berlin` | `/blog/moeblierte-wohnung-berlin` |
+| Buying a tenanted apartment | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| Berlin rental laws for buyers | `/en/blog/berlin-rental-laws-explained-for-property-buyers` | `/blog/mietrecht-berlin-kaeufer` |
+| Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| Apartments for sale in Berlin, in the closing CTA | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] Replace the W1 title and meta override for `berlin-rents-by-district-2026` with the meta title and meta description in the table above.
+- [ ] The location table is the full table from the batch: simple 29.4% and €7.05, medium 49.9% and €7.79, good 20.7% and €9.14, all of Berlin €7.71. The second image sits above this table.
+- [ ] The four steps, the three rent rules, the 65 m² example table, and the FAQ are in the body. Keep the official figures: median €7.71, in force since 28 May 2026, rent brake until 31 December 2029, 15% cap until 10 May 2028.
+- [ ] Official Mietspiegel links stay external and open in a new tab: `https://mietspiegel.berlin.de/` and the Senate sources.
+- [ ] Sources are the eight URLs at the end of each language: Senate press release of 28 May 2026, mietspiegel.berlin.de, Mietspiegeldokumentation 2026 table 13, Mietenbegrenzungsverordnung, Senate press release of 14 March 2023, BGB § 558, § 558d, and § 556d to § 556f.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 6 — tenanted apartments. Refresh. Publish second.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| H1 | Buying a tenanted apartment in Berlin costs less because the tenant stays, and the law decides for how long | Wer eine vermietete Wohnung in Berlin kaufen will, zahlt weniger, weil der Mieter bleibt, und das Gesetz bestimmt, wie lange |
+| Meta title | Buying a Tenanted Apartment in Berlin and What It Means | Vermietete Wohnung kaufen in Berlin, Preis und Regeln |
+| Meta description | A let flat in Berlin costs less because the tenant stays. Notice rules, the ten year block, rent caps and a real listing with the numbers. | Vermietete Wohnungen kosten weniger, weil der Mieter bleibt. Eigenbedarf, Sperrfrist, Mieterhöhung und ein echtes Angebot mit Zahlen. |
+| Category | Berlin, Investing | Berlin, Kapitalanlage |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 7 minutes | 7 Minuten |
+| Keyword | buying tenanted apartment berlin (vermietete wohnung kaufen) | vermietete wohnung kaufen |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Apartment building at Hewaldstraße 5, Schöneberg | See file page. Do not guess. | Berlin Altbau apartment building in Schöneberg | Berliner Altbau in Schöneberg |
+| Second, above the checklist | Stucco in the entrance of a Berlin apartment building, 2009 | Manfred Brueckels | Stucco ceiling in the entrance hall of a Berlin apartment building | Stuckdecke im Hausflur eines Berliner Mietshauses |
+
+- [ ] Before writing the example into the page, open the live Charlottenburg listings and confirm the let Altbau is still 62.7 m² and €252,000. First look on 2026-12-23: the Charlottenburg landing still showed €252.000 and 62.70 m². If it is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
+
+Links to weave in. One each. Follow each language's draft. The two languages do not name the same last page.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| How to calculate rental yield | `/en/blog/how-to-calculate-rental-yield-berlin` | `/blog/mietrendite-berechnen` |
+| Berlin rent index | `/en/blog/berlin-rents-by-district-2026` | `/blog/mietpreise-berlin-bezirk` |
+| Hausgeld guide | `/en/blog/hausgeld-service-charges-germany` | `/blog/hausgeld-eigentumswohnung` |
+| Tenant occupied entry strategy. English draft only. | `/en/berlin-tenant-occupied-entry-strategy` | Do not add this on the German page. The German draft does not name it. |
+| Berlin rental laws for buyers. German draft only. | Do not add this on the English page unless the English draft names it. | `/blog/mietrecht-berlin-kaeufer` |
+| Apartments for sale in Berlin, in the closing CTA | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] The price table, the notice table, the rent table, the seven papers, and the FAQ are in the body. Keep 23% lower, 2.1% yield, and the ten year block until 30 September 2033.
+- [ ] Sources are the ten lines at the end of each language: BGB § 566, § 566a, § 573, § 573c, § 574, § 577 and § 577a, § 558, the Senate conversion page, the Gutachterausschuss report, and the Sweet Home listing line. English source URL is `/en/properties-for-sale-berlin`. German source URL is `/wohnungen-berlin-kaufen`.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 5 — furnished and Wohnen auf Zeit. Refresh. Publish third.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/furnished-apartments-berlin` | `/blog/moeblierte-wohnung-berlin` |
+| H1 | Furnished apartments in Berlin fall under the rent brake, and a new federal law caps the furniture surcharge | Wohnen auf Zeit in Berlin ist erlaubt, aber für möblierte Wohnungen gilt die Mietpreisbremse |
+| Meta title | Furnished Apartments in Berlin and the 2026 Rent Rules | Wohnen auf Zeit in Berlin, Regeln für möblierte Wohnungen |
+| Meta description | Furnished flats in Berlin fall under the rent brake. What the furniture surcharge may be, how long a short let can run and when you need a permit. | Wohnen auf Zeit in Berlin ist erlaubt, aber eng geregelt. Möblierungszuschlag, Höchstdauer, Mietpreisbremse und Genehmigung im Überblick. |
+| Category | Berlin, Investing | Berlin, Kapitalanlage |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 7 minutes | 7 Minuten |
+| Keyword | furnished apartments berlin | wohnen auf zeit berlin |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Apartments with balconies at Karl-Marx-Allee 81, Friedrichshain, 2019 | Jens Cederskjold | Apartment building with balconies on Karl-Marx-Allee in Berlin | Wohnhaus mit Balkonen an der Karl-Marx-Allee in Berlin |
+| Second, above the table of contract types | Residential building at Rotherstraße 1, Friedrichshain | See file page. Do not guess. | Residential building in Berlin Friedrichshain | Wohnhaus in Berlin-Friedrichshain |
+
+Links to weave in. One each. Follow each language's draft.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Berlin rent index | `/en/blog/berlin-rents-by-district-2026` | `/blog/mietpreise-berlin-bezirk` |
+| How to calculate rental yield | `/en/blog/how-to-calculate-rental-yield-berlin` | `/blog/mietrendite-berechnen` |
+| Berlin rental laws for buyers | `/en/blog/berlin-rental-laws-explained-for-property-buyers` | `/blog/mietrecht-berlin-kaeufer` |
+| Furnished apartments landing. English CTA only. | `/en/furnished-apartments-berlin` | Do not add this on the German page. The German CTA names apartments for sale in Berlin. |
+| Apartments for sale in Berlin. German CTA only. | Do not swap the English CTA to the sale page. | `/wohnungen-berlin-kaufen` |
+
+- [ ] The 2012 and 2025 table, the contract-type table, the 45 m² example, the December 2026 reform points, and the FAQ are in the body. Keep the sentence that the reform is not in force yet. Keep the date 20 December 2026 in the FAQ, because that is the date Adi wrote.
+- [ ] Sources are the nine lines at the end of each language: Senate press release of 17 April 2026, furniture-surcharge guideline, Zweckentfremdungsverbot, Haufe report of 17 December 2026, Mieterbund fact sheet, BGB § 549, § 556d and § 556g, § 575, and mietspiegel.berlin.de.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 2 — transfer tax. Refresh. Publish fourth.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/berlin-transfer-tax-grunderwerbsteuer` | `/blog/grunderwerbsteuer-berlin` |
+| H1 | Berlin’s property transfer tax is 6% of the price and due one month after the tax notice | Die Grunderwerbsteuer in Berlin beträgt 6 % und ist einen Monat nach dem Bescheid fällig |
+| Meta title | Berlin Property Transfer Tax at 6% and When You Pay It | Grunderwerbsteuer Berlin 2026, 6 % und wann sie fällig ist |
+| Meta description | Berlin charges 6% Grunderwerbsteuer on the purchase price, €24,000 on a €400,000 flat. When it is due, who is exempt and what lowers the bill. | In Berlin beträgt die Grunderwerbsteuer 6 % des Kaufpreises, bei 400.000 € also 24.000 €. Fälligkeit, Ausnahmen und was die Steuer senkt. |
+| Category | Berlin, Buying guides | Berlin, Kaufratgeber |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 5 minutes | 5 Minuten |
+| Keyword | berlin property transfer tax (grunderwerbsteuer berlin) | grunderwerbsteuer berlin |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Apartment building at Hohenstaufenstraße 69, Schöneberg | See file page. Do not guess. | Listed apartment building from 1895 in Berlin Schöneberg | Denkmalgeschütztes Mietshaus von 1895 in Berlin-Schöneberg |
+| Second, above the timeline | Apartment building at Steinmetzstraße 3, Schöneberg | See file page. Do not guess. | Apartment building from 1874 in Berlin Schöneberg | Mietshaus von 1874 in Berlin-Schöneberg |
+
+Links to weave in. One each. Follow each language's draft.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| How foreigners can buy property in Berlin. English draft only. | `/en/blog/how-foreigners-can-buy-property-in-berlin` | Do not add this on the German page. The German draft does not name it. |
+| Cost of buying property in Berlin | `/en/blog/cost-of-buying-property-berlin` | `/blog/kaufnebenkosten-berlin` |
+| Down payment | `/en/blog/down-payment-for-buying-apartment-berlin` | `/blog/eigenkapital-wohnungskauf` |
+| Financing purchase costs. English draft only. | `/en/blog/financing-purchase-costs-germany` | Do not add this on the German page. The German draft does not name it. |
+| How to calculate rental yield. German draft only. | Do not add this on the English page. The English draft does not name it. | `/blog/mietrendite-berechnen` |
+| Apartments for sale in Berlin, in the closing CTA | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
+
+- [ ] The rate table, the six payment steps, the kitchen example, the €400,000 cost table, and the FAQ are in the body. Keep 6%, €24,000, Finanzamt Spandau, and the 2020 reserve-fund ruling.
+- [ ] Sources are the seven lines at the end of each language: Senate finance FAQ, GrEStG § 2, § 3, § 8 and § 9, the Haufe report of the 2020 judgment, BGB § 656c, and Finanztip as text unless a stable URL is already on the live page.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 3 — Hausgeld. Refresh. Publish fifth.
+
+| | English | German |
+| --- | --- | --- |
+| URL, keep | `/en/blog/hausgeld-service-charges-germany` | `/blog/hausgeld-eigentumswohnung` |
+| H1 | Hausgeld is the monthly bill every apartment owner in Germany pays, and a tenant covers only part of it | Das Hausgeld einer Eigentumswohnung zahlen Sie jeden Monat, und nur einen Teil davon trägt der Mieter |
+| Meta title | Hausgeld in Germany and What It Costs per Month | Hausgeld Eigentumswohnung, Kosten und was umlagefähig ist |
+| Meta description | Hausgeld is the monthly payment every flat owner makes to the building. What it covers, what a tenant can be charged and a 70 m² example. | Hausgeld zahlt jeder Wohnungseigentümer monatlich an die Gemeinschaft. Was drinsteckt, was Mieter tragen und ein Rechenbeispiel für 70 m². |
+| Category | Buying guides, Investing | Kaufratgeber, Kapitalanlage |
+| Author | Irem Demirci, keep the current byline | Irem Demirci, wie bisher |
+| Read time | 5 minutes | 5 Minuten |
+| Keyword | hausgeld (hausgeld eigentumswohnung) | hausgeld eigentumswohnung |
+
+Image, on Wikimedia Commons. Check the licence on the file page. There is no second image.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Stairwell at Hardenbergstraße 10, Charlottenburg, 2015 | Bodo Kubrak | Shared stairwell of a Berlin apartment building, paid for through the Hausgeld | Treppenhaus eines Berliner Wohnhauses, das über das Hausgeld unterhalten wird |
+
+Links to weave in. One each. Follow each language's draft.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Rental yield calculator | `/en/rental-yield-calculator-germany` | The German draft names the article, not the calculator page. |
+| How to calculate rental yield | `/en/blog/how-to-calculate-rental-yield-berlin` | `/blog/mietrendite-berechnen` |
+| What to check before buying. English draft only. | `/en/blog/what-to-check-before-buying-an-apartment-in-berlin` | Do not add this on the German page. |
+| German rental property taxes. English draft only. | `/en/blog/german-rental-property-taxes` | Do not add this on the German page. |
+| Cost of buying. German draft only. | Do not add this on the English page. | `/blog/kaufnebenkosten-berlin` |
+| Buying a tenanted apartment. German draft only. | Do not add this on the English page. | `/blog/vermietete-wohnung-kaufen-berlin` |
+
+- [ ] The three parts of Hausgeld, the tenant table, the 70 m² example, the papers list, and the FAQ are in the body. Keep €284, €97, and the €3.00 to €4.50 range.
+- [ ] Sources are the eight URLs at the end of each language: WEG § 16, § 19, § 28, BetrKV § 1 and § 2, BGB § 556, II. BV § 28, Immowelt, and Baufi24.
+- [ ] José requests indexing for both URLs after deploy.
+
+### Article 4 — buying in Mitte. New. Publish last.
+
+| | English | German |
+| --- | --- | --- |
+| Slug, new | `/en/blog/buying-apartment-mitte-guide` | `/blog/wohnung-kaufen-berlin-mitte-ratgeber` |
+| H1 | Buying an apartment in Berlin Mitte costs €9,374 per m² on average, and the street decides the rest | Wer eine Wohnung in Berlin-Mitte kaufen will, zahlt im Schnitt 9.374 € pro m², und die Straße entscheidet über den Rest |
+| Meta title | Buying an Apartment in Berlin Mitte at €9,374 per m² | Wohnung kaufen Berlin Mitte, Preise und Lagen 2026 |
+| Meta description | Mitte is Berlin’s most expensive area at €9,374 per m² on average. Six parts of Mitte compared, with building types, costs and what to check. | Mitte ist mit 9.374 € pro m² die teuerste Lage Berlins. Sechs Kieze im Vergleich, mit Haustypen, Nebenkosten und den wichtigsten Prüfpunkten. |
+| Category | Berlin, District guides | Berlin, Bezirksratgeber |
+| Author | Irem Demirci | Irem Demirci |
+| Read time | 7 minutes | 7 Minuten |
+| Keyword | buy apartment berlin mitte (wohnung kaufen berlin mitte) | wohnung kaufen berlin mitte |
+
+Images, both on Wikimedia Commons. Check the licence on each file page.
+
+| Use | Find this file | Author | Alt text EN | Alt text DE |
+| --- | --- | --- | --- | --- |
+| Hero | Hackescher Markt S-Bahn station, 2016 | Fred Romero | Brick arches of Hackescher Markt station in Berlin Mitte | Backsteinbögen des S-Bahnhofs Hackescher Markt in Berlin-Mitte |
+| Second, above the table of areas | Apartment building at Alte Schönhauser Straße 39 to 40, 2010 | Jörg Zägel | Restored Altbau apartment building in Spandauer Vorstadt, Berlin Mitte | Sanierter Altbau in der Spandauer Vorstadt in Berlin-Mitte |
+
+- [ ] Before writing the example into the page, open the live Mitte listings and confirm the two room flat is still 54 m² and €225,750, with move-in from early 2027. First look on 2026-12-23: the Mitte landing still showed €225.750 and 54.00 m². If it is gone or the price differs, stop and tell José. Do not publish a stale example and do not silently swap in another flat.
+- [ ] Both new URLs currently return 410. After publish they must return 200. If they still 410, stop and tell José.
+
+Links to weave in. One each. The Mitte listings page is named in the body. Link it once. The source line may repeat the same URL as a source, not as a second body link.
+
+| Anchor idea in the draft | English URL | German URL |
+| --- | --- | --- |
+| Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
+| New build or Altbau | `/en/blog/new-build-vs-altbau-in-berlin-which-is-better` | `/blog/neubau-oder-altbau-berlin` |
+| Cost of buying | `/en/blog/cost-of-buying-property-berlin` | `/blog/kaufnebenkosten-berlin` |
+| Mitte listings, once | `/en/properties-for-sale-mitte` | `/wohnung-kaufen-berlin-mitte` |
+| Buying a tenanted apartment | `/en/blog/buying-tenanted-apartment-berlin` | `/blog/vermietete-wohnung-kaufen-berlin` |
+| Prenzlauer Berg. English FAQ names the guide. German FAQ names the listings page. | `/en/blog/buying-apartment-prenzlauer-berg-guide` | `/wohnung-kaufen-prenzlauer-berg` |
+| How foreigners can buy. English FAQ only. | `/en/blog/how-foreigners-can-buy-property-in-berlin` | Do not add this on the German page. The German FAQ does not name it. |
+
+- [ ] The area price table, the six parts of Mitte, the transport list, the 60 m² cost table, the five checks, and the FAQ are in the body. Keep €9,374, €562,440, about €627,500, and the €225,750 example.
+- [ ] Sources are the six lines at the end of each language: Gutachterausschuss report, Senate press release of 31 July 2026, Bezirksamt Mitte conservation areas as text unless a stable URL is already known, Zweckentfremdungsverbot, BGB § 556d and § 556f, and the Sweet Home Mitte listing line. English source URL is `/en/properties-for-sale-mitte`. German source URL is `/wohnung-kaufen-berlin-mitte`.
+- [ ] Listing cards on this post, because Mitte listings exist.
+- [ ] José requests indexing for both URLs after deploy.
+
+## X6 — Internal links on existing pages
+
+Do this after the new Mitte guide is live, so none of these links point at a 410.
+
+- [ ] Mitte landing, `/wohnung-kaufen-berlin-mitte` and `/en/properties-for-sale-mitte`: add the new guide under "Guides for buying an apartment" / "Ratgeber zum Wohnungskauf". The Mitte list in `config/districtRatgeberLinks.js` currently has prices, foreigners, purchase costs, and where to buy. Add the new guide once. Add its cover to the cover map.
+- [ ] Prices post, English and German: add one link to the new Mitte guide beside the other district guides. EN `/en/blog/buying-apartment-mitte-guide`. DE `/blog/wohnung-kaufen-berlin-mitte-ratgeber`. Do not add a second link if the refreshed prices post already links it.
+- [ ] Related articles on these ten URLs: Kreuzberg, Prenzlauer Berg, Moabit, Neukölln, and Charlottenburg, both languages. Related articles are filled automatically by topic. Open each URL and confirm the Mitte guide is one card. If it is missing, add one card. If it is already there, do not add a second card.
+- [ ] Selling guide, English and German: link the words "Hausgeld" and "transfer tax" to articles 3 and 2. First look in the W2 source: Hausgeld is already linked once on both languages. Transfer tax is mentioned and not linked. Add the transfer-tax link once. Do not add a second Hausgeld link.
+- [ ] Tenant occupied strategy page, `/berlin-mieter-belegte-einstiegsstrategie` and `/en/berlin-tenant-occupied-entry-strategy`: link to article 6. German links `/blog/vermietete-wohnung-kaufen-berlin`. English links `/en/blog/buying-tenanted-apartment-berlin`. These pages stay `noindex` and stay out of the sitemap.
+- [ ] Furnished apartments landing, `/moeblierte-wohnungen-berlin` and `/en/furnished-apartments-berlin`: link to article 5. First look in the catalogue template: the landing already links the furnished guide once. If that link is still there, do not add a second one.
+- [ ] After deploy, open every URL in this section and confirm each required link is present once, same tab, and does not 301.
+
+## X7 — Lower priority
+
+Do this only after X1 to X6 are closed, or after a stop is written down. Adi said these are not urgent.
+
+### X7.1 — Title and meta, second round
+
+- [ ] Wait. Adi said she will send the exact new title and meta text per page. Do not invent strings. When the file arrives, add those strings here before pasting them.
+
+### X7.2 — English versions of the calculators
+
+Adi asked for the English blog pages to get the same interactive calculator the German blog has:
+
+- Rental yield: `/blog/mietrendite-berechnen` → `/en/blog/how-to-calculate-rental-yield-berlin`
+- Purchase costs: `/blog/kaufnebenkosten-berlin` → `/en/blog/cost-of-buying-property-berlin`
+- Equity: `/blog/eigenkapital-wohnungskauf` → `/en/blog/down-payment-for-buying-apartment-berlin`
+
+- [ ] Open the three German blog posts and the three English blog posts. Record whether a calculator is embedded in the article or only linked. First look on 2026-12-23: the German yield post links `/mietrendite-rechner`. The German purchase-costs post links `/kaufnebenkosten-rechner`. The English yield post links the German calculator `/mietrendite-rechner`. The English purchase-costs post links `/kaufnebenkosten-rechner`. No calculator form was found in those blog templates.
+- [ ] The standalone calculator pages already exist and were indexed on 2026-12-14: `/mietrendite-rechner`, `/kaufnebenkosten-rechner`, `/hypothekenrechner`, and the three `/en/` calculator URLs.
+- [ ] Make the three English blog pages give an English visitor the same tool the German blog page gives. If the German page only links the calculator, the English page links the English calculator. If a later check finds an embedded calculator on the German blog page, put the same embed on the English page, with English labels, and do not change the calculator layout beyond that.
+- [ ] Replace the English blog links that currently point at `/mietrendite-rechner` or `/kaufnebenkosten-rechner` with `/en/rental-yield-calculator-germany` and `/en/property-purchase-costs-calculator-germany`.
+- [ ] Check the equity pair the same way. First look on 2026-12-23 did not find a calculator form on `/blog/eigenkapital-wohnungskauf`.
+- [ ] Do not rewrite the existing English blog bodies beyond the calculator link or embed this item asks for.
+
+### X7.3 — Mobile map scroll
+
+Adi said the embedded map on `/contact` and `/en/contact` captures the finger scroll.
+
+- [ ] Open `/contact` and `/en/contact` at a phone width. First look on 2026-12-23: neither page has an embedded map. The contact view has the office card and the form only.
+- [ ] If there is still no map, close this item with that finding. Do not add a map.
+- [ ] If a map is present, make a one-finger scroll move the page. The map responds to touch only after a tap, or a scroll overlay does the same job. The homepage map already uses gesture handling. Reuse that rule. Do not change the homepage map unless that check fails.
+- [ ] Check the homepage map only if José asks, or if a live check shows the 2026-12-12 gesture handling is gone.
+
+### X7.4 — One overlay at a time
+
+- [ ] Check a first visit on a phone and on desktop, and a return visit. Only one overlay may show. A popup the visitor closed stays closed for the session. It must not return on every page view.
+- [ ] Cookie banner: first look on 2026-12-23 found no cookie banner in the layout. Consent default is granted. If no banner appears, write that finding.
+- [ ] ContactBeat: V7 stays. A first visit, on a phone, from Google, must be able to read the page without an automatic full-screen form. Desktop and returning visitors stay untouched. The corner button stays. Do not click the overlay. `contactbeat-triggers.js` stays unloaded.
+- [ ] Christmas popup stays off while `ICON_THEME` is default. Do not flip the production theme.
+- [ ] If two overlays stack, or a closed popup returns in the same session, stop and tell José before changing the popup code.
+
+---
+
+# Phase W — December 2026 (Adi, 8 December). Closed 2026-12-14.
 
 **Sources:** `docs/Sweet_Home_Jose_Tasks_Dec.docx` and `docs/Sweet Home Blog Batch December.docx`. Adi's email: she now writes the content. José handles the technical side. The title and meta text is ready to paste. Two posts are refreshes. Two posts are new. Nothing in the batch is published.
 
@@ -126,7 +608,7 @@ These five pages get many impressions and few clicks. Paste the strings below. T
 - [x] View source on each URL and confirm one title tag and one meta description, with no doubled "Sweet Home". Checked on the local preview, 2026-12-08. German pages were not changed.
 - [x] José requests indexing for these five URLs after the deploy. Confirmed 2026-12-08.
 
-**W1 is live as of 2026-12-08.** Checked on sweethome-immobilien.de: one title tag and one meta description on each of the five URLs, headings unchanged, German pages unchanged. Blog titles and metas are in `config/w1-document-seo.js`. The listings meta is the English string in `controllers/propertyController.js`. Indexing is still José's step.
+**W1 is live as of 2026-12-08.** Checked on sweethome-immobilien.de: one title tag and one meta description on each of the five URLs, headings unchanged, German pages unchanged. Blog titles and metas are in `config/w1-document-seo.js`. The listings meta is the English string in `controllers/propertyController.js`. José confirmed the indexing requests on 2026-12-08.
 
 ## W2 — Publish four articles
 

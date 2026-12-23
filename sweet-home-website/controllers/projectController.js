@@ -1302,7 +1302,7 @@ exports.listProjectsPublic = async (req, res, next) => {
     );
     const projectsBasePath = req.baseUrl || '/projects';
     const baseUrl = res.locals.baseUrl || '';
-    const robotsMeta = hasSeoFilters ? 'noindex,follow' : 'index,follow';
+    const robotsMeta = (hasSeoFilters || currentPageNum > 1) ? 'noindex,follow' : 'index,follow';
     const canonicalQuery = (!hasSeoFilters && currentPageNum > 1) ? `?page=${currentPageNum}` : '';
     const canonicalUrl = `${baseUrl}${projectsBasePath}${canonicalQuery}`;
     // Page 2+ must hreflang itself and the same page in the other language.
@@ -1318,6 +1318,7 @@ exports.listProjectsPublic = async (req, res, next) => {
       };
     }
 
+    res.locals.ownsRobots = true;
     res.render('projects/project-list', { 
       title: pageTitle,
       seoH1,
@@ -1514,6 +1515,7 @@ exports.showProject = async (req, res, next) => {
     const projectCountry = String(project.country || '').trim();
     const robotsMeta = ['Cyprus', 'UAE'].includes(projectCountry) ? 'noindex,follow' : 'index,follow';
 
+    res.locals.ownsRobots = true;
     res.render('projects/project-detail', {
       project,
       relatedProjects: normalizedRelatedProjects,

@@ -601,7 +601,7 @@ exports.listPropertiesPublic = async (req, res, next) => {
       && hasOnlyLocationAndPagination
       && !q
       && totalProperties > 0;
-    const robotsMeta = isIndexable ? 'index,follow' : 'noindex,follow';
+    const robotsMeta = (currentPage > 1 || !isIndexable) ? 'noindex,follow' : 'index,follow';
 
     const canonicalPath = selectedCountry ? locationPath : getPropertiesBasePath(req);
     const canonicalQuery = new URLSearchParams();
@@ -700,6 +700,7 @@ exports.listPropertiesPublic = async (req, res, next) => {
 
     const neighborhoodCounts = await getNeighborhoodCountMap(locations);
 
+    res.locals.ownsRobots = true;
     res.render('properties/property-list', {
       properties: normalizedProperties,
       locations,
@@ -765,7 +766,7 @@ exports.showProperty = async (req, res, next) => {
           WHEN p.type = 'Land' THEN p.land_size
           ELSE NULL
         END as size,
-        p.featured, p.created_at, p.description,
+        p.featured, p.created_at, p.description, p.sold,
         p.year_built, p.map_link,
         p.occupancy_type, p.rental_status, p.rental_income, p.housegeld,
         p.energy_certificate_type, p.energy_value, p.energy_efficiency_class,
@@ -840,8 +841,10 @@ exports.showProperty = async (req, res, next) => {
     };
 
     const countryKey = String(p.country || '').trim();
-    const robotsMeta = ['Cyprus', 'UAE'].includes(countryKey) ? 'noindex,follow' : 'index,follow';
+    const isSold = p.sold === true || p.sold === 't' || p.sold === 'true';
+    const robotsMeta = (isSold || ['Cyprus', 'UAE'].includes(countryKey)) ? 'noindex,follow' : 'index,follow';
 
+    res.locals.ownsRobots = true;
     res.render('properties/property-detail', { property, baseUrl: res.locals.baseUrl, robotsMeta });
   } catch (err) {
     next(err);
@@ -3735,6 +3738,7 @@ exports.berlinInvestorStrategyPageEn = async (req, res, next) => {
       'en': canonicalUrl,
     };
 
+    res.locals.ownsRobots = true;
     res.render('berlin-investment-strategy-en', {
       title: 'Berlin Tenant-Occupied Entry Strategy',
       useMainContainer: false,
@@ -3809,6 +3813,7 @@ exports.berlinInvestorStrategyPageDe = async (req, res, next) => {
       'en': `${baseUrl}/en/berlin-tenant-occupied-entry-strategy`,
     };
 
+    res.locals.ownsRobots = true;
     res.render('berlin-investment-strategy-de', {
       title: 'Berliner Einstiegsstrategie mit vermieteten Wohnungen',
       useMainContainer: false,

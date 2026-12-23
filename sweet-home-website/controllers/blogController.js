@@ -608,6 +608,7 @@ exports.listPublic = async (req, res, next) => {
       ? res.locals.t(`blog.topics.${topicFilter}`, topicFilter)
       : '';
     const pageTitle = `${blogTitle}${topicLabel ? `: ${topicLabel}` : ''}${page > 1 ? ` - Page ${page}` : ''}`;
+    res.locals.ownsRobots = true;
     res.render('blog/blog-list', {
       title: pageTitle,
       posts: localizedPosts,

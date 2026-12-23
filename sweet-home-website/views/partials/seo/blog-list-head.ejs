@@ -6,7 +6,8 @@
   const pageParam = (typeof page !== 'undefined' && page > 1) ? Number(page) : 0;
   // Topic filters are noindex; canonical always points at the clean blog list (page>1 only when no topic).
   const hasTopic = !!topicParam;
-  const robotsContent = hasTopic ? 'noindex,follow' : 'index,follow';
+  const pageBeyondOne = (typeof noindexPagination !== 'undefined' && noindexPagination) || pageParam > 1;
+  const robotsContent = (hasTopic || pageBeyondOne) ? 'noindex,follow' : 'index,follow';
   const buildQuery = (pageValue, includeTopic) => {
     const parts = [];
     if (includeTopic && topicParam) parts.push(`topic=${encodeURIComponent(topicParam)}`);
