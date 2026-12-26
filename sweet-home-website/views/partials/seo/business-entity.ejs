@@ -1,0 +1,40 @@
+<%
+  const businessBaseUrl = ((typeof baseUrl !== 'undefined' && baseUrl)
+    ? String(baseUrl)
+    : (process.env.APP_URL || 'https://sweethome-immobilien.de')).replace(/\/$/, '');
+  const businessEntity = {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    '@id': `${businessBaseUrl}/#organization`,
+    name: 'Sweet Home',
+    legalName: 'Sweet Home Real Estate Investments GmbH',
+    url: businessBaseUrl,
+    telephone: '+49-30-65852933',
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${businessBaseUrl}/#logo`,
+      url: `${businessBaseUrl}/images/Sweet%20Home%20Logo.png`,
+      contentUrl: `${businessBaseUrl}/images/Sweet%20Home%20Logo.png`,
+      caption: 'Sweet Home'
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Hohenzollerndamm 196',
+      postalCode: '10717',
+      addressLocality: 'Berlin',
+      addressCountry: 'DE'
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+49-30-65852933',
+      contactType: 'customer service',
+      availableLanguage: ['de', 'en']
+    },
+    sameAs: [
+      'https://www.facebook.com/profile.php?id=100093168151239',
+      'https://www.instagram.com/sweet.home.investments/',
+      'https://www.linkedin.com/company/sweet-home/'
+    ]
+  };
+%>
+<script type="application/ld+json"><%- (typeof minifyJSON !== 'undefined' ? minifyJSON(businessEntity) : JSON.stringify(businessEntity)) %></script>

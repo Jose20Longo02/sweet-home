@@ -28,6 +28,8 @@
 <meta name="twitter:title" content="<%= typeof title !== 'undefined' ? title : 'About Us - Sweet Home' %>">
 <meta name="twitter:description" content="<%= pageDesc %>">
 
+<%- include('business-entity') %>
+
 <!-- JSON-LD ItemList for team members carousel (only if team exists) -->
 <% if (typeof team !== 'undefined' && team && team.length > 0) { %>
 <script type="application/ld+json"><%- (typeof minifyJSON !== 'undefined' ? minifyJSON({
@@ -41,8 +43,7 @@
       name: member.name || (member.email || '').split('@')[0],
       jobTitle: member.position || member.role || 'Team Member',
       worksFor: {
-        '@type': 'Organization',
-        name: 'Sweet Home'
+        '@id': `${siteBaseUrl}/#organization`
       }
     }
   }))
@@ -57,8 +58,7 @@
       name: member.name || (member.email || '').split('@')[0],
       jobTitle: member.position || member.role || 'Team Member',
       worksFor: {
-        '@type': 'Organization',
-        name: 'Sweet Home'
+        '@id': `${siteBaseUrl}/#organization`
       }
     }
   }))

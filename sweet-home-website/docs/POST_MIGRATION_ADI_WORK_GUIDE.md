@@ -32,7 +32,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-12-23):** **Phase X is open.** X1 is closed. X2 code is local and previewed on port 3097. The prices and investment pillar links are already in the live database. Homepage, pagination, sold-listing, and sitemap changes wait for deploy. X2f stays open until José says each indexing request was sent. Do not start X3 until the X2 deploy checks are written down. Phase W stays closed. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
+- **Current priority (2026-12-25):** **Phase X is open.** X1 and X2 are closed. X3 is done locally and previewed on port 3097. The live homepage still has the old `Organization` schema until deploy. After José says deployed, check the live homepage JSON-LD and one guide. One X2d box stays open until the X5 articles are published and appear in the sitemap. Next after the X3 deploy check is X4. Phase W stays closed. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -72,7 +72,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ---
 
-# Phase X — December 2026 (Adi, 23 December). X1 closed. X2 local, waiting for deploy.
+# Phase X — December 2026 (Adi, 23 December). X1 and X2 closed. X3 local, waiting for deploy.
 
 **Sources:** `docs/Sweet_Home_Jose_Tasks.docx` and `docs/Sweet Home Blog Batch 2, December 2026.docx`. Adi's email of 23 December: start with the staging duplicate and indexing, because those protect the pages and the links being built. The posts are ready to publish. She asked whether the format is clear. The format matches the December batch and is clear.
 
@@ -154,7 +154,7 @@ Adi asked for `noindex,follow` on list pages beyond page 1, and for those URLs t
 - [x] Open page 2 of the blog, the Berlin sale lists, and `/properties` in both languages. If page 2 or later is `index,follow`, change it to `noindex,follow`. Keep page 1 indexable. Keep every `?page=` URL out of the sitemap. Done locally 2026-12-23. `app.js` sets `noindexPagination` when `page` is greater than 1. Blog, property, and project list heads print `noindex,follow` on page 2. Landing pages that had no robots tag get `noindex, follow` from the layout on page 2 only.
 - [x] Do not noindex page 1. Do not add pagination URLs to the sitemap. Preview 2026-12-23: `/blog`, `/en/blog`, `/properties`, `/en/properties`, `/projects`, and `/en/projects` stay `index,follow`. Preview sitemap has no `?page=` URL.
 - [x] After the change, preview the same URLs and confirm page 1 is still `index,follow` and page 2 is `noindex,follow`. Previewed on `http://127.0.0.1:3097` on 2026-12-23. `/blog?page=3` is also `noindex,follow`.
-- [ ] Deploy is José's step. After he says deployed, repeat the live check. Live is unchanged until that deploy.
+- [x] Deploy is José's step. After he says deployed, repeat the live check. Live check 2026-12-24: `/blog`, `/en/blog`, `/properties`, `/en/properties`, `/projects`, and `/en/projects` stay `index,follow`. `/blog?page=2`, `/en/blog?page=2`, `/blog?page=3`, `/properties?page=2`, `/en/properties?page=2`, `/projects?page=2`, and `/en/projects?page=2` are `noindex,follow`. `/wohnungen-berlin-kaufen?page=2`, `/en/properties-for-sale-berlin?page=2`, `/wohnung-kaufen-kreuzberg?page=2`, `/moeblierte-wohnungen-berlin?page=2`, and `/en/furnished-apartments-berlin?page=2` print `noindex, follow` and canonical to page 1. Page 1 of the Berlin sale lists still prints no robots meta. Live sitemap has no `?page=` URL. X2b closed 2026-12-24.
 
 ### X2c — Sold and expired listings
 
@@ -162,7 +162,7 @@ Adi asked for `noindex,follow` on list pages beyond page 1, and for those URLs t
 - [x] Query the live database for sold listings that still have a public slug. Do not print `DATABASE_URL`. Checked 2026-12-23: one sold row, property id 229, slug `geraumige-3-zimmer-wohnung-im-herzen-von-moabit-kapitalanlage-mit-stabiler-rendite`, `status = active`, Germany, Berlin. The row was not deleted.
 - [x] Open one sold listing URL if one exists. Record the status and the robots tag. Live on 2026-12-23, before deploy: German and English URLs HTTP 200, robots `index,follow`. Preview after the change: both HTTP 200, robots `noindex,follow`. An unsold listing, `/properties/sanierungsbedurftige-altbauwohnung-eigennutzung-ab-2030`, stays `index,follow` on the preview.
 - [x] If a sold or expired listing still returns 200, set `noindex,follow` on that page and remove it from the sitemap. Do not delete the row. Do not delete the Prenzlauer Berg test apartment. Done locally 2026-12-23. `showProperty` now selects `p.sold` and sets `noindex,follow` when sold is true. The sitemap query adds `AND COALESCE(sold, false) IS NOT TRUE`. Preview sitemap no longer contains the Moabit sold slug.
-- [ ] If no sold listing is publicly reachable, write that finding and close X2c. One sold listing is still publicly reachable on the live site until deploy. After José says deployed, recheck the live robots tag and the live sitemap, then close this box.
+- [x] If no sold listing is publicly reachable, write that finding and close X2c. Live check 2026-12-24: the sold Moabit listing still returns HTTP 200 in German and English, and both pages are `noindex,follow`. The unsold listing `/properties/sanierungsbedurftige-altbauwohnung-eigennutzung-ab-2030` stays `index,follow`. The live sitemap no longer contains the sold slug. The row was not deleted. X2c closed 2026-12-24.
 - [x] Cyprus and UAE listing pages are already `noindex,follow`, and individual Cyprus and Dubai listings are already kept out of the sitemap. Confirm the sitemap still lists only the four hub URLs for those markets: `/immobilien-dubai-kaufen`, `/en/properties-for-sale-dubai`, `/immobilien-zypern-kaufen`, `/en/properties-for-sale-cyprus`. Do not add the individual listings back. Preview sitemap on 2026-12-23 lists each of those four hubs once.
 
 ### X2d — Sitemap lastmod
@@ -171,9 +171,9 @@ Adi asked for a sitemap of canonical, valuable, indexable URLs, with lastmod dat
 
 - [x] Count the live sitemap. First look on 2026-12-23: 296 URLs, 230 with `<lastmod>`, 66 without. Rechecked live later the same day: 296 URLs, 66 without lastmod, and the sold Moabit slug still listed once. The ones without lastmod included `/`, `/about`, `/contact`, `/projects`, `/properties`, `/blog`, `/privacy`, and `/terms`. Calculator URLs were also added with `lastmod: null`.
 - [x] Give every sitemap URL a lastmod where the site has a real date. Static pages can use the deploy date or the file date. Do not invent a date that changes on every request. Done locally 2026-12-23. Static URLs use the matching view file `mtime`. A missing file falls back to `app.js` `mtime`. Blog, property, project, and rental rows use `updated_at`, then the older stored date, then the detail view file date. Preview sitemap: 295 URLs, 295 with lastmod, 0 missing. Two fetches of `/` returned the same lastmod, `2026-12-23T22:13:20.041Z`, which is the homepage view file time, not the request time.
-- [x] Confirm the sitemap still excludes `/es/`, `/de/`, `?page=`, draft posts, `zz-archived` posts, the tenant-occupied strategy pages, and sold listings once X2c is done. Preview sitemap on 2026-12-23: 0 `/es`, 0 `/de`, 0 `page=`, 0 strategy URLs, 0 `zz-archived`, 0 sold Moabit slug.
-- [ ] Confirm each refreshed or new blog URL in X5 appears once in German and once in English after it is published. X5 is not published yet. Leave this box open.
-- [x] Confirm the six calculator URLs are still listed once each. Preview sitemap on 2026-12-23: `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, and `/en/rental-yield-calculator-germany` each appear once.
+- [x] Confirm the sitemap still excludes `/es/`, `/de/`, `?page=`, draft posts, `zz-archived` posts, the tenant-occupied strategy pages, and sold listings once X2c is done. Live sitemap 2026-12-24: 295 URLs, 295 with lastmod, 0 missing. 0 `/es`, 0 `/de`, 0 `page=`, 0 strategy URLs, 0 `zz-archived`, 0 sold Moabit slug. Homepage lastmod stayed `2026-12-23T22:58:13.000Z` on a second fetch. Static pages share that deploy file time. The four Cyprus and Dubai hubs and the six calculator URLs each appear once.
+- [ ] Confirm each refreshed or new blog URL in X5 appears once in German and once in English after it is published. X5 is not published yet. Leave this box open. It is the only X2 box still open, and it belongs with the X5 publish check.
+- [x] Confirm the six calculator URLs are still listed once each. Live sitemap 2026-12-24: `/hypothekenrechner`, `/kaufnebenkosten-rechner`, `/mietrendite-rechner`, `/en/mortgage-calculator-germany`, `/en/property-purchase-costs-calculator-germany`, and `/en/rental-yield-calculator-germany` each appear once.
 
 ### X2e — Internal links to the guides Google has not indexed
 
@@ -201,35 +201,35 @@ Current homepage strip, checked in `views/home.ejs` on 2026-12-23. German: price
 
 - [x] Add one link from the relevant pillar post to each guide above, if that pillar does not already link it. Use the prices post for the district guides, the rents post for the furnished guide, and the investment guide for the tenanted guide. English pillar links only to `/en/`. Do not add a second link if the pillar already links that target. Done in the live database on 2026-12-23, without Admin-Save. Prices post id 154 now links Kreuzberg and Prenzlauer Berg once in each language. The sentence changed from "drei" / "Three areas" to "mehreren" / "Several areas" because five guides are now named. Investment post id 131 now links the tenanted guide once in each language. `published_at` and `author_id` were left unchanged. Rents posts already linked the furnished guide in the body. A second furnished link on those posts is the automatic related-articles card, not a second body link. No rents edit.
 - [x] Do not link `/blog/hidden-costs-of-buying-property-in-berlin` or its English twin. Tell José that Adi's list includes a URL that 301s, and that the live pages are `/blog/kaufnebenkosten-berlin` and `/en/blog/cost-of-buying-property-berlin`. Neither homepage links the redirecting URL. Preview German and English homepages: 0 hits.
-- [ ] After deploy, open both homepages and the pillar posts and confirm each added link is in the server HTML, same tab, once. Pillar links are already live. Homepage links wait for deploy.
+- [x] After deploy, open both homepages and the pillar posts and confirm each added link is in the server HTML, same tab, once. Live check 2026-12-24: German homepage links each added guide once, plus the existing foreigners guide and Kreuzberg landing once each. English homepage links the furnished guide, Kreuzberg, Moabit, Prenzlauer Berg, Charlottenburg, tenanted, and foreigners guides once each, and the Kreuzberg landing once. English homepage has no German `/blog/` URL. The added homepage links have no `target` attribute, so they open in the same tab. Neither homepage links the hidden-costs redirect. Prices and investment posts still link the new guides once. X2e closed 2026-12-24.
 
-### X2f — Request indexing
+### X2f — Request indexing. Closed 2026-12-24.
 
-José does this in Search Console, URL Inspection, Request Indexing. Do not mark these done until he says the request was sent.
+José does this in Search Console, URL Inspection, Request Indexing. Do not mark these done until he says the request was sent. José confirmed on 2026-12-24 that all crawl requests are done.
 
-- [ ] `/blog/moeblierte-wohnung-berlin`
-- [ ] `/blog/wohnung-kaufen-kreuzberg-ratgeber`
-- [ ] `/blog/wohnung-kaufen-moabit-ratgeber`
-- [ ] `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`
-- [ ] `/blog/kaufnebenkosten-berlin`, the live page behind the hidden-costs redirect. Do not request the redirecting URL.
-- [ ] `/en/blog/buying-apartment-charlottenburg-guide`
-- [ ] `/en/blog/buying-apartment-kreuzberg-guide`
-- [ ] `/en/blog/buying-apartment-prenzlauer-berg-guide`
-- [ ] `/en/blog/furnished-apartments-berlin`
-- [ ] `/en/blog/how-foreigners-can-buy-property-in-berlin`
-- [ ] `/wohnung-kaufen-kreuzberg`
-- [ ] `/blog/vermietete-wohnung-kaufen-berlin`
+- [x] `/blog/moeblierte-wohnung-berlin`
+- [x] `/blog/wohnung-kaufen-kreuzberg-ratgeber`
+- [x] `/blog/wohnung-kaufen-moabit-ratgeber`
+- [x] `/blog/wohnung-kaufen-prenzlauer-berg-ratgeber`
+- [x] `/blog/kaufnebenkosten-berlin`, the live page behind the hidden-costs redirect. Do not request the redirecting URL.
+- [x] `/en/blog/buying-apartment-charlottenburg-guide`
+- [x] `/en/blog/buying-apartment-kreuzberg-guide`
+- [x] `/en/blog/buying-apartment-prenzlauer-berg-guide`
+- [x] `/en/blog/furnished-apartments-berlin`
+- [x] `/en/blog/how-foreigners-can-buy-property-in-berlin`
+- [x] `/wohnung-kaufen-kreuzberg`
+- [x] `/blog/vermietete-wohnung-kaufen-berlin`
 
 ## X3 — Business schema, FAQ, and breadcrumbs
 
 Adi asked for JSON-LD with these exact details: Sweet Home Real Estate Investments GmbH, Hohenzollerndamm 196, 10717 Berlin, +49 30 65852933, sweethome-immobilien.de. She also asked for FAQ and breadcrumb schema on the guides.
 
-- [ ] Open the live homepage JSON-LD. First look on 2026-12-23: `@type` is `Organization`, `name` is `Sweet Home`, `legalName` is `Sweet Home Real Estate Investments` without GmbH, address is Hohenzollerndamm 196, 10717 Berlin, telephone is `+49-30-65852933`. The footer says `Sweet Home Real Estate Investments GMBH`.
-- [ ] Update the business JSON-LD so the legal name is exactly `Sweet Home Real Estate Investments GmbH`, the street, postcode, city, phone, and URL match Adi's line, and the type is `RealEstateAgent` or `LocalBusiness` as she asked. Keep one business entity. Do not add a second conflicting block.
-- [ ] Use the same name, address, and phone on the homepage, the contact page, and the about page if those pages emit business schema.
-- [ ] Open one guide and confirm BreadcrumbList is present. First look on 2026-12-23: `/blog/mietpreise-berlin-bezirk` has BlogPosting, BreadcrumbList, and FAQPage.
-- [ ] The guide FAQ schema is the shared two-question topic FAQ, not the article's own H3 questions. W4 closed that as present. Adi asked again for FAQ schema on the guides. Confirm it is still present on each guide in X5 after publish. Do not rebuild the FAQ schema into the article questions unless José asks.
-- [ ] After deploy, validate the homepage JSON-LD and one guide. Record the type, the legal name, the address, and the phone.
+- [x] Open the live homepage JSON-LD. Rechecked live 2026-12-25: `@type` is `Organization`, `name` is `Sweet Home`, `legalName` is `Sweet Home Real Estate Investments` without GmbH, address is Hohenzollerndamm 196, 10717 Berlin, telephone is `+49-30-65852933`, URL is `https://sweethome-immobilien.de`. The footer still says `Sweet Home Real Estate Investments GMBH`. About page had only a team ItemList. Contact page had no business schema.
+- [x] Update the business JSON-LD so the legal name is exactly `Sweet Home Real Estate Investments GmbH`, the street, postcode, city, phone, and URL match Adi's line, and the type is `RealEstateAgent` or `LocalBusiness` as she asked. Keep one business entity. Do not add a second conflicting block. Done locally 2026-12-25. Type is `RealEstateAgent`. The shared `@id` stays `/#organization`. Phone stays `+49-30-65852933`, the same number as Adi's `+49 30 65852933`. The public `name` stays Sweet Home. The legal name carries GmbH.
+- [x] Use the same name, address, and phone on the homepage, the contact page, and the about page if those pages emit business schema. Preview 2026-12-25: `/`, `/en`, `/about`, `/en/about`, `/contact`, and `/en/contact` each emit one `RealEstateAgent` with the same `@id`, legal name, street, postcode, city, phone, and URL. About team members now point `worksFor` at that same `@id`.
+- [x] Open one guide and confirm BreadcrumbList is present. Preview 2026-12-25: `/blog/mietpreise-berlin-bezirk` has BlogPosting, BreadcrumbList, and FAQPage. The publisher uses the same `@id` and the GmbH legal name. Breadcrumb positions are Blog, then the post title.
+- [x] The guide FAQ schema is the shared two-question topic FAQ, not the article's own H3 questions. W4 closed that as present. Adi asked again for FAQ schema on the guides. Confirm it is still present on each guide in X5 after publish. Do not rebuild the FAQ schema into the article questions unless José asks. Preview 2026-12-25: the German rents guide still has the two shared topic questions. The English rents guide has the matching two English questions. Nothing was rebuilt. The X5 confirmation stays with X5.
+- [ ] After deploy, validate the homepage JSON-LD and one guide. Record the type, the legal name, the address, and the phone. Live is unchanged until deploy.
 
 ## X4 — Year refresh, 2026 to 2027
 
