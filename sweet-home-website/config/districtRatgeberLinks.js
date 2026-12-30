@@ -24,7 +24,8 @@ const BLOG_ANCHORS = {
   'wohnung-kaufen-moabit-ratgeber': 'Wohnung kaufen Moabit',
   'wohnung-kaufen-neukoelln-ratgeber': 'Wohnung kaufen Neukölln',
   'wohnung-kaufen-prenzlauer-berg-ratgeber': 'Wohnung kaufen Prenzlauer Berg',
-  'wohnung-kaufen-kreuzberg-ratgeber': 'Wohnung kaufen Kreuzberg'
+  'wohnung-kaufen-kreuzberg-ratgeber': 'Wohnung kaufen Kreuzberg',
+  'wohnung-kaufen-berlin-mitte-ratgeber': 'Wohnung kaufen Berlin-Mitte'
 };
 
 const BLOG_ANCHORS_EN = {
@@ -47,7 +48,8 @@ const BLOG_ANCHORS_EN = {
   'wohnung-kaufen-moabit-ratgeber': 'Buying an apartment in Moabit',
   'wohnung-kaufen-neukoelln-ratgeber': 'Buying an apartment in Neukölln',
   'wohnung-kaufen-prenzlauer-berg-ratgeber': 'Buying an apartment in Prenzlauer Berg',
-  'wohnung-kaufen-kreuzberg-ratgeber': 'Buying an apartment in Kreuzberg'
+  'wohnung-kaufen-kreuzberg-ratgeber': 'Buying an apartment in Kreuzberg',
+  'wohnung-kaufen-berlin-mitte-ratgeber': 'Buying an apartment in Berlin Mitte'
 };
 
 /** Cover images for Ratgeber cards (synced from published blog_posts.cover_image). */
@@ -83,7 +85,8 @@ const BLOG_COVERS = {
   'wohnung-kaufen-neukoelln-ratgeber': '/images/blog/wohnung-kaufen-neukoelln-ratgeber.jpg',
   'wohnung-kaufen-prenzlauer-berg-ratgeber': '/images/blog/wohnung-kaufen-prenzlauer-berg-ratgeber.jpg',
   'wohnung-kaufen-kreuzberg-ratgeber': '/images/blog/wohnung-kaufen-kreuzberg-ratgeber.jpg',
-  'wohnung-kaufen-charlottenburg-ratgeber': '/images/blog/w2-charlottenburg-hero.jpg'
+  'wohnung-kaufen-charlottenburg-ratgeber': '/images/blog/w2-charlottenburg-hero.jpg',
+  'wohnung-kaufen-berlin-mitte-ratgeber': '/images/blog/x5-mitte-hero.jpg'
 };
 
 /** @type {Record<string, string[]>} district → ordered blog slugs (2–4) */
@@ -155,10 +158,10 @@ const DISTRICT_RATGEBER_SLUGS = {
     'wo-in-berlin-wohnung-kaufen'
   ],
   Mitte: [
+    'wohnung-kaufen-berlin-mitte-ratgeber',
     'immobilienpreise-berlin',
     'auslaender-immobilien-kaufen-berlin',
-    'kaufnebenkosten-berlin',
-    'wo-in-berlin-wohnung-kaufen'
+    'kaufnebenkosten-berlin'
   ],
   Pankow: [
     'berlin-stadtteile-familien',

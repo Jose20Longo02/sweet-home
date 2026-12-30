@@ -357,6 +357,16 @@ function resolveSelectedAuthorId(rawAuthorId, authorOptions, fallbackAuthorId) {
   return exists ? parsed : fallbackAuthorId;
 }
 
+// X6: related-article cards that stay in place when newer posts are published.
+// German slug of the page -> German slug of the card to keep.
+const PINNED_RELATED_POSTS = {
+  'wohnung-kaufen-kreuzberg-ratgeber': 'wohnung-kaufen-berlin-mitte-ratgeber',
+  'wohnung-kaufen-prenzlauer-berg-ratgeber': 'wohnung-kaufen-berlin-mitte-ratgeber',
+  'wohnung-kaufen-moabit-ratgeber': 'wohnung-kaufen-berlin-mitte-ratgeber',
+  'wohnung-kaufen-neukoelln-ratgeber': 'wohnung-kaufen-berlin-mitte-ratgeber',
+  'wohnung-kaufen-charlottenburg-ratgeber': 'wohnung-kaufen-berlin-mitte-ratgeber'
+};
+
 const BLOG_LISTING_CARDS = {
   'wohnung-kaufen-moabit-ratgeber': {
     district: 'Moabit',
@@ -716,6 +726,20 @@ exports.showPublic = async (req, res, next) => {
         recommendedPosts.push(row);
         seen.add(row.slug);
         if (recommendedPosts.length >= 4) break;
+      }
+    }
+    const pinnedSlug = PINNED_RELATED_POSTS[localizedPost.slugDe || post.slug];
+    if (pinnedSlug) {
+      const { rows: pinnedRows } = await query(
+        `SELECT ${recommendedSelect}
+           FROM blog_posts bp
+           LEFT JOIN users u ON u.id = bp.author_id
+          WHERE bp.status = 'published' AND bp.slug = $1
+          LIMIT 1`,
+        [pinnedSlug]
+      );
+      if (pinnedRows && pinnedRows[0]) {
+        recommendedPosts = [pinnedRows[0], ...recommendedPosts.filter((p) => p.slug !== pinnedSlug)];
       }
     }
     // Localize titles for the active language (fixes DE pages showing EN titles)

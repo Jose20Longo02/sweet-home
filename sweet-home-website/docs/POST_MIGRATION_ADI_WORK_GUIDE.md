@@ -23,7 +23,7 @@
 | `Sweet_Home_Jose_Tasks_Dec.docx`            | Phase W technical list — received 2026-12-08. **Closed** 2026-12-14                |
 | `Sweet Home Blog Batch December.docx`       | Phase W articles — received 2026-12-08. All four published and indexed 2026-12-09 |
 | `Sweet_Home_Jose_Tasks.docx`                | **ACTIVE** Phase X technical list — received 2026-12-23. Staging and indexing first |
-| `Sweet Home Blog Batch 2, December 2026.docx` | Phase X articles — received 2026-12-23. Five refreshes and one new Mitte guide. Published to the live database 2026-12-30. Covers, document titles, and Mitte listing cards wait on deploy |
+| `Sweet Home Blog Batch 2, December 2026.docx` | Phase X articles — received 2026-12-23. Five refreshes and one new Mitte guide. All six published and indexing requested 2026-12-30 |
 
 
 Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOOK.md)` (go-live / redirects / GSC).
@@ -32,7 +32,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ## How to use this document
 
-- **Current priority (2026-12-30):** **Phase X is open.** X1, X2, X3, and X4 are closed. X5 is published to the live database. All twelve article URLs return 200, including the two Mitte URLs that previously returned 410. Live sitemap lists each of those twelve URLs once. Live covers still 404, and the live English rents title is still the old W1 string, until José deploys the local code and images. Preview is on `http://127.0.0.1:3098`. X6 stays closed until that deploy is live and Mitte is confirmed live. Indexing stays José's step after deploy. Phase W stays closed. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
+- **Current priority (2026-12-30):** **Phase X is open.** X1, X2, X3, X4, and X5 are closed. The six X5 articles are live on twelve URLs, and José confirmed the indexing requests on 2026-12-30. X6 links are done. The blog body links are live in the database. The Mitte landing card and the pinned related-article card wait on deploy, then the live check closes X6. Phase W stays closed. U6 still applies to every new or refreshed page. Earlier phases stay as written further down. Do not reopen them unless a live check fails.
 - Check boxes as you go: `- [ ]` → `- [x]`.
 - Cyprus / Dubai content is **off-focus** — footer links stay; do not feature them on the homepage (S2).
 
@@ -72,7 +72,7 @@ Related internal doc: `[DOMAIN_MIGRATION_PLAYBOOK.md](./DOMAIN_MIGRATION_PLAYBOO
 
 ---
 
-# Phase X — December 2026 (Adi, 23 December). X1, X2, X3, and X4 closed. X5 published to the live database 2026-12-30. Deploy, live cover check, and indexing still open. X6 waits.
+# Phase X — December 2026 (Adi, 23 December). X1 to X5 closed. X6 waits on deploy and the live check.
 
 **Sources:** `docs/Sweet_Home_Jose_Tasks.docx` and `docs/Sweet Home Blog Batch 2, December 2026.docx`. Adi's email of 23 December: start with the staging duplicate and indexing, because those protect the pages and the links being built. The posts are ready to publish. She asked whether the format is clear. The format matches the December batch and is clear.
 
@@ -249,11 +249,11 @@ Posts with the year in the title or text only. Same slug. No redirect:
 
 - [x] Do not change any of those slugs in this phase. The batch keeps the 2026 rent URL. Checked 2026-12-25. The batch document still says URL (keep) for `/en/blog/berlin-rents-by-district-2026`. Live database: post 158 is `mietpreise-berlin-bezirk` / `berlin-rents-by-district-2026`, post 154 is `immobilienpreise-berlin` / `berlin-property-prices-2026`, post 131 is `immobilie-als-kapitalanlage-berlin` / `berlin-real-estate-investment-guide-2026`. No published slug ends in 2027. No slug was changed.
 - [x] When X5 refreshes the rent index, keep `/en/blog/berlin-rents-by-district-2026` and `/blog/mietpreise-berlin-bezirk`. Update the title and the text only. Published 2026-12-30. Post 158 stays `mietpreise-berlin-bezirk` / `berlin-rents-by-district-2026`, author 12, `published_at` 2026-08-21. Live H1s are Adi's new rent-index headings. No 301 was added.
-- [x] `/en/blog/berlin-rents-by-district-2026` currently takes its title and meta from `config/w1-document-seo.js`, not from the excerpt. When the rent refresh is published, replace that W1 override with Adi's new meta title and meta description. If the override stays, the old W1 title remains on the page. Done locally 2026-12-30. Preview title is `Berlin Rent Index 2026 (Mietspiegel) at €7.71 per m² | Sweet Home`. Live title stays the old W1 string until deploy.
+- [x] `/en/blog/berlin-rents-by-district-2026` currently takes its title and meta from `config/w1-document-seo.js`, not from the excerpt. When the rent refresh is published, replace that W1 override with Adi's new meta title and meta description. If the override stays, the old W1 title remains on the page. Done locally 2026-12-30. Preview title is `Berlin Rent Index 2026 (Mietspiegel) at €7.71 per m² | Sweet Home`. Live 2026-12-30 with the same title.
 - [x] Wait for Adi's later sweep of other posts that mention 2026. Do not invent 2027 copy. Checked 2026-12-25. No later sweep file is in `docs/`. The batch still uses 2026 in the rent-index H1, the Mietspiegel figures, and the official source titles. The only 2027 mentions in the batch are the Mitte listing move-in date. No 2027 copy was written. If Adi later sends extra posts, reopen this box.
-- [x] If a later file changes a slug ending in `-2026` to `-2027`, add a 301 from the old URL to the new one, update the hreflang pair, update the sitemap, and leave the indexing box open for José. The three URL pairs to watch are the prices, rents, and investment-guide English slugs above, plus their German pairs. Checked 2026-12-25: no later file changes those slugs, so no 301 was added. Live hreflang still pairs `/en/blog/berlin-property-prices-2026` with `/blog/immobilienpreise-berlin`, `/en/blog/berlin-rents-by-district-2026` with `/blog/mietpreise-berlin-bezirk`, and `/en/blog/berlin-real-estate-investment-guide-2026` with `/blog/immobilie-als-kapitalanlage-berlin`. X4 closed 2026-12-25 for this batch. The two X5 publish boxes above closed 2026-12-30. The new document title is local until deploy.
+- [x] If a later file changes a slug ending in `-2026` to `-2027`, add a 301 from the old URL to the new one, update the hreflang pair, update the sitemap, and leave the indexing box open for José. The three URL pairs to watch are the prices, rents, and investment-guide English slugs above, plus their German pairs. Checked 2026-12-25: no later file changes those slugs, so no 301 was added. Live hreflang still pairs `/en/blog/berlin-property-prices-2026` with `/blog/immobilienpreise-berlin`, `/en/blog/berlin-rents-by-district-2026` with `/blog/mietpreise-berlin-bezirk`, and `/en/blog/berlin-real-estate-investment-guide-2026` with `/blog/immobilie-als-kapitalanlage-berlin`. X4 closed 2026-12-25 for this batch. The two X5 publish boxes above closed 2026-12-30. The new document title is live.
 
-## X5 — Publish six articles
+## X5 — Publish six articles. Closed 2026-12-30.
 
 Publishing order, and do not swap it. Article 1 is the hub. The other rent articles link to it.
 
@@ -264,13 +264,13 @@ Publishing order, and do not swap it. Article 1 is the hub. The other rent artic
 5. Article 3, Hausgeld. Refresh.
 6. Article 4, buying in Mitte. New.
 
-Published to the live database on 2026-12-30, in the order above. Author on every article is Irem Demirci, author_id 12. Refreshes kept the current byline, slug, hreflang pair, `published_at`, and `author_id`. Mitte is post 173. Preview on `http://127.0.0.1:3098` shows Adi's meta titles, H1s, covers, tables, FAQ H3s, and Irem bylines. Live article text is already the new copy. Live covers 404, live document titles still fall back to the old W1 rents title or the H1, and live Mitte listing cards are missing, until deploy. X5 stays open for that deploy check and for José's indexing.
+Published to the live database on 2026-12-30, in the order above. Author on every article is Irem Demirci, author_id 12. Refreshes kept the current byline, slug, hreflang pair, `published_at`, and `author_id`. Mitte is post 173. **X5 is closed as of 2026-12-30.** The deploy check the same day found all twelve URLs at 200, each with one matching title tag, one matching meta description, one H1, the Irem byline, the cover and its alt text, wrapped tables, the hreflang pair, FAQPage and BreadcrumbList schema, and one sitemap entry. All eleven new JPEGs returned 200. All 33 internal link targets returned 200 directly. José confirmed the indexing requests for the twelve URLs the same day.
 
 ### X5 shared checks, every article
 
 - [x] German and English both come from the batch document, not from a translation of each other. Checked 2026-12-30 against `docs/Sweet Home Blog Batch 2, December 2026.docx`.
-- [x] Slug, H1, meta title, and meta description match the field table for that language. Preview 2026-12-30: all twelve URLs match. Document titles and descriptions are in `config/w1-document-seo.js`. Live titles wait on deploy.
-- [x] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence. Article 3 has a hero only. Files are local under `/images/blog/x5-*.jpg`. File pages were opened. Authors that the batch left as "See file page" are Jörg Zägel on the tenanted hero, the furnished second image, and both transfer-tax images. Preview images return 200. Live covers 404 until deploy.
+- [x] Slug, H1, meta title, and meta description match the field table for that language. Preview 2026-12-30: all twelve URLs match. Document titles and descriptions are in `config/w1-document-seo.js`. Confirmed live 2026-12-30.
+- [x] Hero and second image are in place, with the alt text from the image table and a caption that names the author and the licence. Article 3 has a hero only. Files are local under `/images/blog/x5-*.jpg`. File pages were opened. Authors that the batch left as "See file page" are Jörg Zägel on the tenanted hero, the furnished second image, and both transfer-tax images. All eleven images return 200 live.
 - [x] Every internal link in that article's link table is in a sentence, same tab, one link per target. English points only at `/en/`. Browser check 2026-12-30: the Mitte English link to the tenanted guide opened in the same tab.
 - [x] Every source URL at the bottom of the article is an external link in a new tab. A Sweet Home listing URL in the source list stays a source line. If the same target is already linked in the body, do not link it a second time in the body. Finanztip, Mieterbund, and the Mitte conservation overview stay as text.
 - [x] FAQ questions are H3s. The article FAQ stays in the HTML.
@@ -279,7 +279,7 @@ Published to the live database on 2026-12-30, in the order above. Author on ever
 - [x] The page is in the sitemap after publish. Live sitemap 2026-12-30 lists each of the twelve URLs once.
 - [x] Human read-through of both languages before the post is written to the database. Done 2026-12-30. Only a missing brand mention and the sale-page CTA links were added beyond Adi's drafts.
 - [x] Preview on a free port. Ports 3010 and 3012 are not used. Preview is `http://127.0.0.1:3098`.
-- [ ] José requests indexing after the deploy. Leave the box open until he confirms.
+- [x] José requests indexing after the deploy. All twelve URLs confirmed 2026-12-30.
 
 ### Article 1 — rent index. Refresh. Publish first.
 
@@ -311,12 +311,12 @@ Links to weave in. One each. The draft names these pages.
 | Berlin property prices | `/en/blog/berlin-property-prices-2026` | `/blog/immobilienpreise-berlin` |
 | Apartments for sale in Berlin, in the closing CTA | `/en/properties-for-sale-berlin` | `/wohnungen-berlin-kaufen` |
 
-- [x] Replace the W1 title and meta override for `berlin-rents-by-district-2026` with the meta title and meta description in the table above. Done locally 2026-12-30. German override added as well. Live English title stays the old W1 string until deploy.
+- [x] Replace the W1 title and meta override for `berlin-rents-by-district-2026` with the meta title and meta description in the table above. Done locally 2026-12-30. German override added as well. Confirmed live 2026-12-30.
 - [x] The location table is the full table from the batch: simple 29.4% and €7.05, medium 49.9% and €7.79, good 20.7% and €9.14, all of Berlin €7.71. The second image sits above this table.
 - [x] The four steps, the three rent rules, the 65 m² example table, and the FAQ are in the body. Keep the official figures: median €7.71, in force since 28 May 2026, rent brake until 31 December 2029, 15% cap until 10 May 2028.
 - [x] Official Mietspiegel links stay external and open in a new tab: `https://mietspiegel.berlin.de/` and the Senate sources.
 - [x] Sources are the eight URLs at the end of each language: Senate press release of 28 May 2026, mietspiegel.berlin.de, Mietspiegeldokumentation 2026 table 13, Mietenbegrenzungsverordnung, Senate press release of 14 March 2023, BGB § 558, § 558d, and § 556d to § 556f.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ### Article 6 — tenanted apartments. Refresh. Publish second.
 
@@ -353,7 +353,7 @@ Links to weave in. One each. Follow each language's draft. The two languages do 
 
 - [x] The price table, the notice table, the rent table, the seven papers, and the FAQ are in the body. Keep 23% lower, 2.1% yield, and the ten year block until 30 September 2033.
 - [x] Sources are the ten lines at the end of each language: BGB § 566, § 566a, § 573, § 573c, § 574, § 577 and § 577a, § 558, the Senate conversion page, the Gutachterausschuss report, and the Sweet Home listing line. English source URL is `/en/properties-for-sale-berlin`. German source URL is `/wohnungen-berlin-kaufen`. The listing line stays unlinked because the body already links the sale page.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ### Article 5 — furnished and Wohnen auf Zeit. Refresh. Publish third.
 
@@ -387,7 +387,7 @@ Links to weave in. One each. Follow each language's draft.
 
 - [x] The 2012 and 2025 table, the contract-type table, the 45 m² example, the December 2026 reform points, and the FAQ are in the body. Keep the sentence that the reform is not in force yet. Keep the date 20 December 2026 in the FAQ, because that is the date Adi wrote.
 - [x] Sources are the nine lines at the end of each language: Senate press release of 17 April 2026, furniture-surcharge guideline, Zweckentfremdungsverbot, Haufe report of 17 December 2026, Mieterbund fact sheet, BGB § 549, § 556d and § 556g, § 575, and mietspiegel.berlin.de. Mieterbund stays as text.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ### Article 2 — transfer tax. Refresh. Publish fourth.
 
@@ -422,7 +422,7 @@ Links to weave in. One each. Follow each language's draft.
 
 - [x] The rate table, the six payment steps, the kitchen example, the €400,000 cost table, and the FAQ are in the body. Keep 6%, €24,000, Finanzamt Spandau, and the 2020 reserve-fund ruling.
 - [x] Sources are the seven lines at the end of each language: Senate finance FAQ, GrEStG § 2, § 3, § 8 and § 9, the Haufe report of the 2020 judgment, BGB § 656c, and Finanztip as text unless a stable URL is already on the live page. Live transfer-tax pages had no Finanztip URL, so Finanztip stays as text.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ### Article 3 — Hausgeld. Refresh. Publish fifth.
 
@@ -456,7 +456,7 @@ Links to weave in. One each. Follow each language's draft.
 
 - [x] The three parts of Hausgeld, the tenant table, the 70 m² example, the papers list, and the FAQ are in the body. Keep €284, €97, and the €3.00 to €4.50 range. The closing CTA also links the sale page, because the draft names apartments for sale in Berlin.
 - [x] Sources are the eight URLs at the end of each language: WEG § 16, § 19, § 28, BetrKV § 1 and § 2, BGB § 556, II. BV § 28, Immowelt, and Baufi24.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ### Article 4 — buying in Mitte. New. Publish last.
 
@@ -495,20 +495,20 @@ Links to weave in. One each. The Mitte listings page is named in the body. Link 
 
 - [x] The area price table, the six parts of Mitte, the transport list, the 60 m² cost table, the five checks, and the FAQ are in the body. Keep €9,374, €562,440, about €627,500, and the €225,750 example.
 - [x] Sources are the six lines at the end of each language: Gutachterausschuss report, Senate press release of 31 July 2026, Bezirksamt Mitte conservation areas as text unless a stable URL is already known, Zweckentfremdungsverbot, BGB § 556d and § 556f, and the Sweet Home Mitte listing line. English source URL is `/en/properties-for-sale-mitte`. German source URL is `/wohnung-kaufen-berlin-mitte`. The conservation overview stays as text. The listing line stays unlinked because the body already links the Mitte listings page.
-- [x] Listing cards on this post, because Mitte listings exist. Done locally in `controllers/blogController.js`. Preview 2026-12-30: German Mitte guide shows the €225.750 balcony flat. Live cards wait on deploy. The English card still shows the German listing title, which is listing data, not this article.
-- [ ] José requests indexing for both URLs after deploy.
+- [x] Listing cards on this post, because Mitte listings exist. Done locally in `controllers/blogController.js`. Preview 2026-12-30: German Mitte guide shows the €225.750 balcony flat. Live 2026-12-30 in both languages. The English card still shows the German listing title, which is listing data, not this article.
+- [x] José requests indexing for both URLs after deploy. Confirmed 2026-12-30.
 
 ## X6 — Internal links on existing pages
 
 Do this after the new Mitte guide is live, so none of these links point at a 410.
 
-- [ ] Mitte landing, `/wohnung-kaufen-berlin-mitte` and `/en/properties-for-sale-mitte`: add the new guide under "Guides for buying an apartment" / "Ratgeber zum Wohnungskauf". The Mitte list in `config/districtRatgeberLinks.js` currently has prices, foreigners, purchase costs, and where to buy. Add the new guide once. Add its cover to the cover map.
-- [ ] Prices post, English and German: add one link to the new Mitte guide beside the other district guides. EN `/en/blog/buying-apartment-mitte-guide`. DE `/blog/wohnung-kaufen-berlin-mitte-ratgeber`. Do not add a second link if the refreshed prices post already links it.
-- [ ] Related articles on these ten URLs: Kreuzberg, Prenzlauer Berg, Moabit, Neukölln, and Charlottenburg, both languages. Related articles are filled automatically by topic. Open each URL and confirm the Mitte guide is one card. If it is missing, add one card. If it is already there, do not add a second card.
-- [ ] Selling guide, English and German: link the words "Hausgeld" and "transfer tax" to articles 3 and 2. First look in the W2 source: Hausgeld is already linked once on both languages. Transfer tax is mentioned and not linked. Add the transfer-tax link once. Do not add a second Hausgeld link.
-- [ ] Tenant occupied strategy page, `/berlin-mieter-belegte-einstiegsstrategie` and `/en/berlin-tenant-occupied-entry-strategy`: link to article 6. German links `/blog/vermietete-wohnung-kaufen-berlin`. English links `/en/blog/buying-tenanted-apartment-berlin`. These pages stay `noindex` and stay out of the sitemap.
-- [ ] Furnished apartments landing, `/moeblierte-wohnungen-berlin` and `/en/furnished-apartments-berlin`: link to article 5. First look in the catalogue template: the landing already links the furnished guide once. If that link is still there, do not add a second one.
-- [ ] After deploy, open every URL in this section and confirm each required link is present once, same tab, and does not 301.
+- [x] Mitte landing, `/wohnung-kaufen-berlin-mitte` and `/en/properties-for-sale-mitte`: add the new guide under "Guides for buying an apartment" / "Ratgeber zum Wohnungskauf". The Mitte list in `config/districtRatgeberLinks.js` currently has prices, foreigners, purchase costs, and where to buy. Add the new guide once. Add its cover to the cover map. Done locally 2026-12-30. The Mitte guide is the first card, with `/images/blog/x5-mitte-hero.jpg`. The block holds four cards, so `wo-in-berlin-wohnung-kaufen` left the Mitte list, as on Charlottenburg and Prenzlauer Berg. Each card has an image link and a title link, like every other district card.
+- [x] Prices post, English and German: add one link to the new Mitte guide beside the other district guides. EN `/en/blog/buying-apartment-mitte-guide`. DE `/blog/wohnung-kaufen-berlin-mitte-ratgeber`. Do not add a second link if the refreshed prices post already links it. Done in the live database 2026-12-30 with `scripts/x6-add-links.js`, post 154. One body link per language at the end of the district guide list. The automatic related-articles card also shows Mitte for now.
+- [x] Related articles on these ten URLs: Kreuzberg, Prenzlauer Berg, Moabit, Neukölln, and Charlottenburg, both languages. Related articles are filled automatically by topic. Open each URL and confirm the Mitte guide is one card. If it is missing, add one card. If it is already there, do not add a second card. Live 2026-12-30: all ten URLs already showed one Mitte card, because it is the newest post. `PINNED_RELATED_POSTS` in `controllers/blogController.js` now keeps that one card first on these guides after newer posts are published. Local until deploy.
+- [x] Selling guide, English and German: link the words "Hausgeld" and "transfer tax" to articles 3 and 2. First look in the W2 source: Hausgeld is already linked once on both languages. Transfer tax is mentioned and not linked. Add the transfer-tax link once. Do not add a second Hausgeld link. Done in the live database 2026-12-30, post 172. "transfer tax" and "Grunderwerbsteuer" are linked once, in the commission paragraph that names the 6% rate.
+- [x] Tenant occupied strategy page, `/berlin-mieter-belegte-einstiegsstrategie` and `/en/berlin-tenant-occupied-entry-strategy`: link to article 6. German links `/blog/vermietete-wohnung-kaufen-berlin`. English links `/en/blog/buying-tenanted-apartment-berlin`. These pages stay `noindex` and stay out of the sitemap. Live 2026-12-30: both pages already link article 6 once. Both are `noindex, follow` and out of the sitemap. No change.
+- [x] Furnished apartments landing, `/moeblierte-wohnungen-berlin` and `/en/furnished-apartments-berlin`: link to article 5. First look in the catalogue template: the landing already links the furnished guide once. If that link is still there, do not add a second one. Live 2026-12-30: both pages already link article 5 once. No change.
+- [ ] After deploy, open every URL in this section and confirm each required link is present once, same tab, and does not 301. Preview on `http://127.0.0.1:3099` passed 2026-12-30. Waiting on deploy.
 
 ## X7 — Lower priority
 
@@ -2098,6 +2098,8 @@ Confirmations you asked for:
 | 2026-11-09 | Adi and Israel replies                                                                                  | Applied locally               | Whole V4 batch approved. Shorter capital-gains line. Furnished slug `moeblierte-wohnung-berlin`. ContactBeat phone-from-Google limit agreed. BMBy campaign names confirmed. Guide excerpts updated in the database. Page descriptions and the ContactBeat limit wait on deploy. Furnished post not written yet. |
 | 2026-11-12 | **V9** furnished guide                                                                                  | Live in the database          | Post id 170. `/blog/moeblierte-wohnung-berlin` and `/en/blog/furnished-apartments-berlin`. Switcher pairs them. Backlinks from Mietpreise and Vermietete Wohnung. Catalogue sentence is local until deploy. |
 | 2026-12-30 | **X5** six articles published                                                                           | Live in the database          | Five refreshes keep Irem, slugs, and `published_at`. Mitte is id 173. Live URLs 200 and sitemap once each. Covers, document titles, and Mitte listing cards wait on deploy. Indexing stays with José. X6 not started. |
+| 2026-12-30 | **X5** deployed and verified live                                                                       | Live                          | Twelve URLs, eleven images, and 33 internal links checked. Mitte listing cards live. Indexing requested the same day. X5 closed. |
+| 2026-12-30 | **X6** internal links to the X5 articles                                                                | Partly live                   | Prices and selling links live in the database. Mitte landing card and pinned related card wait on deploy. Strategy and furnished pages already linked. |
 
 
 ---
