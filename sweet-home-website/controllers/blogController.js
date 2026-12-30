@@ -411,6 +411,11 @@ const BLOG_LISTING_CARDS = {
     where: `LOWER(COALESCE(p.neighborhood, '')) LIKE $1`,
     params: ['%charlottenburg%']
   },
+  'wohnung-kaufen-berlin-mitte-ratgeber': {
+    district: 'Mitte',
+    where: `LOWER(COALESCE(p.neighborhood, '')) LIKE $1`,
+    params: ['%mitte%']
+  },
   'berlin-stadtteile-familien': {
     district: 'Berlin',
     citywide: true,

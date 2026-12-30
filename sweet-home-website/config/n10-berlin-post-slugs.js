@@ -30,7 +30,8 @@ const N10_BERLIN_POSTS = [
   { de: 'wohnung-kaufen-charlottenburg-ratgeber', en: 'buying-apartment-charlottenburg-guide' },
   { de: 'wohnung-verkaufen-berlin', en: 'selling-apartment-berlin' },
   { de: 'kaufnebenkosten-finanzieren', en: 'financing-purchase-costs-germany' },
-  { de: 'moeblierte-wohnung-berlin', en: 'furnished-apartments-berlin' }
+  { de: 'moeblierte-wohnung-berlin', en: 'furnished-apartments-berlin' },
+  { de: 'wohnung-kaufen-berlin-mitte-ratgeber', en: 'buying-apartment-mitte-guide' }
 ];
 
 const DE_TO_EN_SLUG = Object.fromEntries(N10_BERLIN_POSTS.map((p) => [p.de, p.en]));

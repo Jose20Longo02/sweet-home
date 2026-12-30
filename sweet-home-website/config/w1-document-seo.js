@@ -8,8 +8,52 @@
  */
 const W1_DOCUMENT_SEO = {
   'berlin-rents-by-district-2026': {
-    title: 'Berlin Rents by District 2026: What You Pay per m2',
-    description: 'What rent costs across Berlin\'s districts in 2026, from the most affordable areas to the most expensive, compared side by side in a clear per-square-metre table.'
+    title: 'Berlin Rent Index 2026 (Mietspiegel) at €7.71 per m²',
+    description: 'Berlin’s Mietspiegel 2026 puts the median rent at €7.71 per m². How to read the table, find your street’s rating and work out a legal rent.'
+  },
+  'mietpreise-berlin-bezirk': {
+    title: 'Mietspiegel Berlin 2026, 7,71 € pro m² und so lesen Sie ihn',
+    description: 'Der Berliner Mietspiegel 2026 nennt 7,71 € pro m² als mittlere Miete. So finden Sie Wohnlage, Tabellenfeld und die zulässige Miete Ihrer Wohnung.'
+  },
+  'buying-tenanted-apartment-berlin': {
+    title: 'Buying a Tenanted Apartment in Berlin and What It Means',
+    description: 'A let flat in Berlin costs less because the tenant stays. Notice rules, the ten year block, rent caps and a real listing with the numbers.'
+  },
+  'vermietete-wohnung-kaufen-berlin': {
+    title: 'Vermietete Wohnung kaufen in Berlin, Preis und Regeln',
+    description: 'Vermietete Wohnungen kosten weniger, weil der Mieter bleibt. Eigenbedarf, Sperrfrist, Mieterhöhung und ein echtes Angebot mit Zahlen.'
+  },
+  'furnished-apartments-berlin': {
+    title: 'Furnished Apartments in Berlin and the 2026 Rent Rules',
+    description: 'Furnished flats in Berlin fall under the rent brake. What the furniture surcharge may be, how long a short let can run and when you need a permit.'
+  },
+  'moeblierte-wohnung-berlin': {
+    title: 'Wohnen auf Zeit in Berlin, Regeln für möblierte Wohnungen',
+    description: 'Wohnen auf Zeit in Berlin ist erlaubt, aber eng geregelt. Möblierungszuschlag, Höchstdauer, Mietpreisbremse und Genehmigung im Überblick.'
+  },
+  'berlin-transfer-tax-grunderwerbsteuer': {
+    title: 'Berlin Property Transfer Tax at 6% and When You Pay It',
+    description: 'Berlin charges 6% Grunderwerbsteuer on the purchase price, €24,000 on a €400,000 flat. When it is due, who is exempt and what lowers the bill.'
+  },
+  'grunderwerbsteuer-berlin': {
+    title: 'Grunderwerbsteuer Berlin 2026, 6 % und wann sie fällig ist',
+    description: 'In Berlin beträgt die Grunderwerbsteuer 6 % des Kaufpreises, bei 400.000 € also 24.000 €. Fälligkeit, Ausnahmen und was die Steuer senkt.'
+  },
+  'hausgeld-service-charges-germany': {
+    title: 'Hausgeld in Germany and What It Costs per Month',
+    description: 'Hausgeld is the monthly payment every flat owner makes to the building. What it covers, what a tenant can be charged and a 70 m² example.'
+  },
+  'hausgeld-eigentumswohnung': {
+    title: 'Hausgeld Eigentumswohnung, Kosten und was umlagefähig ist',
+    description: 'Hausgeld zahlt jeder Wohnungseigentümer monatlich an die Gemeinschaft. Was drinsteckt, was Mieter tragen und ein Rechenbeispiel für 70 m².'
+  },
+  'buying-apartment-mitte-guide': {
+    title: 'Buying an Apartment in Berlin Mitte at €9,374 per m²',
+    description: 'Mitte is Berlin’s most expensive area at €9,374 per m² on average. Six parts of Mitte compared, with building types, costs and what to check.'
+  },
+  'wohnung-kaufen-berlin-mitte-ratgeber': {
+    title: 'Wohnung kaufen Berlin Mitte, Preise und Lagen 2026',
+    description: 'Mitte ist mit 9.374 € pro m² die teuerste Lage Berlins. Sechs Kieze im Vergleich, mit Haustypen, Nebenkosten und den wichtigsten Prüfpunkten.'
   },
   'berlin-real-estate-investment-guide-2026': {
     title: 'Berlin Real Estate Investment Guide 2026: Yields, Prices, Risks',
@@ -69,7 +113,19 @@ const W2_COVER_ALT = {
   'buying-apartment-charlottenburg-guide': 'Savignyplatz in Berlin Charlottenburg',
   'wohnung-kaufen-charlottenburg-ratgeber': 'Savignyplatz in Berlin-Charlottenburg',
   'selling-apartment-berlin': 'Front of a listed Altbau apartment building in Berlin',
-  'wohnung-verkaufen-berlin': 'Fassade eines denkmalgeschützten Berliner Altbaus'
+  'wohnung-verkaufen-berlin': 'Fassade eines denkmalgeschützten Berliner Altbaus',
+  'berlin-rents-by-district-2026': 'Berlin apartment building from around 1905 in Friedrichshain',
+  'mietpreise-berlin-bezirk': 'Berliner Wohnhaus von 1905 in Friedrichshain',
+  'buying-tenanted-apartment-berlin': 'Berlin Altbau apartment building in Schöneberg',
+  'vermietete-wohnung-kaufen-berlin': 'Berliner Altbau in Schöneberg',
+  'furnished-apartments-berlin': 'Apartment building with balconies on Karl-Marx-Allee in Berlin',
+  'moeblierte-wohnung-berlin': 'Wohnhaus mit Balkonen an der Karl-Marx-Allee in Berlin',
+  'berlin-transfer-tax-grunderwerbsteuer': 'Listed apartment building from 1895 in Berlin Schöneberg',
+  'grunderwerbsteuer-berlin': 'Denkmalgeschütztes Mietshaus von 1895 in Berlin-Schöneberg',
+  'hausgeld-service-charges-germany': 'Shared stairwell of a Berlin apartment building, paid for through the Hausgeld',
+  'hausgeld-eigentumswohnung': 'Treppenhaus eines Berliner Wohnhauses, das über das Hausgeld unterhalten wird',
+  'buying-apartment-mitte-guide': 'Brick arches of Hackescher Markt station in Berlin Mitte',
+  'wohnung-kaufen-berlin-mitte-ratgeber': 'Backsteinbögen des S-Bahnhofs Hackescher Markt in Berlin-Mitte'
 };
 
 function w2CoverAlt(slug) {

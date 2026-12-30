@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sweet Home: AI Visibility Report, December 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2ea862;
+      --green-dark: #23804b;
+      --green-tint: #eaf6ef;
+      --sand: #d9cdb8;
+      --sand-dark: #a8946f;
+      --sand-light: #f4efe6;
+      --ink: #111111;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --line: #e6e0d4;
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--text);
+      font-size: 10.4pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 13mm 16mm 11mm;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+      position: relative;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    /* Header */
+    .head { display: flex; align-items: center; justify-content: space-between; }
+    .logo { width: 150px; height: 64px; overflow: hidden; flex: none; }
+    .logo img { width: 150px; margin-top: -43px; display: block; }
+    .head-meta { text-align: right; font-size: 8.6pt; color: var(--muted); line-height: 1.45; letter-spacing: .2px; }
+    .head-meta strong { color: var(--ink); font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; font-size: 8pt; }
+    .bricks { display: flex; gap: 5px; margin: 9px 0 0; }
+    .bricks i { display: block; height: 6px; border-radius: 3px; flex: 1; background: var(--green); }
+    .bricks i:nth-child(3n+2) { background: var(--sand); }
+    .bricks i:nth-child(3n) { background: var(--ink); }
+
+    /* Type */
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 25pt; line-height: 1.15; color: var(--ink); margin: 14px 0 5px; letter-spacing: -.2px; }
+    .sub { color: var(--muted); font-size: 10pt; margin: 0 0 14px; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 15.5pt; color: var(--ink); margin: 14px 0 4px; line-height: 1.2; }
+    h2 .num { color: var(--green); margin-right: 6px; }
+    .lead { margin: 0 0 10px; color: var(--muted); font-size: 10pt; }
+    p { margin: 0 0 8px; }
+    strong { color: var(--ink); }
+
+    /* Answer box */
+    h1 + .answer { margin-top: 16px; }
+    .answer { background: var(--green-tint); border-left: 5px solid var(--green); border-radius: 0 10px 10px 0; padding: 13px 16px 12px; }
+    .answer .tag { font-size: 8pt; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 4px; }
+    .answer p { margin: 0; font-size: 11.2pt; line-height: 1.5; color: var(--ink); }
+
+    /* Stat tiles */
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; }
+    .tile { border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px 9px; border-top: 4px solid var(--sand); }
+    .tile.g { border-top-color: var(--green); }
+    .tile.k { border-top-color: var(--ink); }
+    .tile.s { border-top-color: var(--sand-dark); }
+    .tile .label { font-size: 8pt; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+    .tile .value { font-family: 'Playfair Display', Georgia, serif; font-size: 25pt; font-weight: 700; color: var(--ink); line-height: 1.15; margin-top: 2px; }
+    .tile .value small { font-family: 'Lato', sans-serif; font-size: 9.5pt; font-weight: 700; color: var(--muted); }
+    .tile .delta { font-size: 8.6pt; font-weight: 700; color: var(--green-dark); }
+    .tile .delta.warn { color: #b45f06; }
+    .tile .what { font-size: 8.8pt; color: var(--muted); line-height: 1.35; margin-top: 5px; }
+
+    /* Two terms */
+    .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .term { background: var(--sand-light); border-radius: 10px; padding: 11px 13px; }
+    .term h3 { margin: 0 0 3px; font-size: 11pt; color: var(--ink); font-weight: 900; }
+    .term p { margin: 0 0 6px; font-size: 9.6pt; }
+    .term .eg { font-size: 9pt; color: var(--muted); border-top: 1px solid var(--sand); padding-top: 6px; margin: 0; }
+    .term .status { display: inline-block; font-size: 8pt; font-weight: 900; letter-spacing: .8px; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+    .ok { background: var(--green); color: #fff; }
+    .gap { background: var(--ink); color: #fff; }
+
+    /* Charts */
+    .charts { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; margin-top: 2px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .card h4 { margin: 0 0 4px; font-size: 9.4pt; font-weight: 900; color: var(--ink); }
+    .card .note { font-size: 7.8pt; color: var(--muted); margin: 3px 0 0; line-height: 1.35; }
+    svg text { font-family: 'Lato', sans-serif; }
+    .bars { margin-top: 2px; }
+    .bar { display: grid; grid-template-columns: 118px 1fr 18px; align-items: center; gap: 7px; font-size: 8.8pt; margin: 4px 0; }
+    .bar .track { background: var(--sand-light); border-radius: 4px; height: 10px; }
+    .bar .fill { background: var(--green); height: 10px; border-radius: 4px; }
+    .bar .n { font-weight: 900; color: var(--ink); text-align: right; }
+    .bars-title { font-size: 8pt; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 7px 0 2px; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+    th { text-align: left; font-size: 8pt; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px 0; border-bottom: 2px solid var(--ink); }
+    td { padding: 5.5px 10px 5.5px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+    td:first-child { width: 47%; color: var(--ink); }
+    td .tick { color: var(--green); font-weight: 900; margin-right: 6px; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Gaps */
+    .gaps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gapcard { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px 10px; position: relative; }
+    .gapcard.big { grid-column: 1 / -1; background: var(--sand-light); border-color: var(--sand); }
+    .gapcard .n { font-family: 'Playfair Display', Georgia, serif; font-size: 17pt; font-weight: 700; color: var(--green); line-height: 1; float: left; margin: -3px 10px 0 0; }
+    .gapcard h3 { margin: 0 0 3px; font-size: 10.6pt; color: var(--ink); font-weight: 900; }
+    .gapcard p { margin: 0; font-size: 9.5pt; overflow: hidden; }
+    .pill { display: inline-block; font-size: 7.6pt; font-weight: 900; letter-spacing: .9px; text-transform: uppercase; background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+
+    /* Plan */
+    .track { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 9px; overflow: hidden; }
+    .track-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 13px; background: var(--sand-light); }
+    .track-head h3 { margin: 0; font-size: 10.8pt; font-weight: 900; color: var(--ink); }
+    .track-head .who { font-size: 7.8pt; font-weight: 900; letter-spacing: .9px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--sand); color: var(--ink); white-space: nowrap; }
+    .track.main .track-head { background: var(--green); }
+    .track.main .track-head h3 { color: #fff; }
+    .track.main .track-head .who { border-color: #fff; }
+    .track ul { margin: 0; padding: 8px 13px 9px 30px; }
+    .track li { margin: 0 0 3.5px; font-size: 9.6pt; line-height: 1.4; }
+    .track li::marker { color: var(--green); }
+    .track p.body { margin: 0; padding: 8px 13px 9px; font-size: 9.6pt; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 3px; }
+    .decision { background: var(--ink); color: #f2f2f2; border-radius: 10px; padding: 12px 14px; }
+    .decision .tag { font-size: 8pt; font-weight: 900; letter-spacing: 1.6px; text-transform: uppercase; color: var(--sand); margin-bottom: 4px; }
+    .decision h3 { margin: 0 0 4px; font-family: 'Playfair Display', Georgia, serif; font-size: 12.5pt; color: #fff; }
+    .decision p { margin: 0; font-size: 9.4pt; line-height: 1.45; }
+    .decision strong { color: #fff; }
+    .expect { background: var(--sand-light); border-radius: 10px; padding: 12px 14px; }
+    .expect h3 { margin: 0 0 4px; font-family: 'Playfair Display', Georgia, serif; font-size: 12.5pt; color: var(--ink); }
+    .expect ul { margin: 0; padding-left: 16px; }
+    .expect li { font-size: 9.3pt; line-height: 1.4; margin-bottom: 3px; }
+
+    .sources { font-size: 7.6pt; color: var(--muted); line-height: 1.45; margin-top: 10px; }
+    .sources strong { color: var(--muted); }
+
+    /* Footer */
+    .foot { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--muted); letter-spacing: .3px; }
+  </style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <div class="head">
+    <div class="logo"><img src="../public/images/Sweet%20Home%20Logo.png" alt="Sweet Home"></div>
+    <div class="head-meta"><strong>AI Visibility Report</strong><br>26 December 2026<br>sweethome-immobilien.de</div>
+  </div>
+  <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <h1>How AI assistants see Sweet Home, and how we improve it</h1>
+  <div class="answer">
+    <div class="tag">The short answer</div>
+    <p><strong>Our current SEO work and AI visibility are the same road</strong>, not two separate projects, and we are about halfway down it. The SEO work is the reason AI assistants already use <strong>57 of our pages</strong> as sources. What is still missing is that they rarely say our <strong>name</strong>. That part depends less on our website and more on how often Sweet Home is talked about elsewhere on the internet.</p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile k">
+      <div class="label">Semrush score</div>
+      <div class="value">27<small> /100</small></div>
+      <div class="delta warn">Rated "Low"</div>
+      <div class="what">How often AI names us versus competitors.</div>
+    </div>
+    <div class="tile g">
+      <div class="label">Citations</div>
+      <div class="value">78</div>
+      <div class="delta">+129% vs November</div>
+      <div class="what">AI answers that used our site as a source.</div>
+    </div>
+    <div class="tile s">
+      <div class="label">Pages cited</div>
+      <div class="value">57</div>
+      <div class="delta">+84% vs November</div>
+      <div class="what">Different pages of ours that AI has quoted.</div>
+    </div>
+    <div class="tile k">
+      <div class="label">Mentions</div>
+      <div class="value">17</div>
+      <div class="delta">+55% vs November</div>
+      <div class="what">AI answers that said our name in the text.</div>
+    </div>
+  </div>
+
+  <h2>Two words that explain the whole picture</h2>
+  <div class="terms">
+    <div class="term">
+      <h3>Citation <span class="status ok">Going well</span></h3>
+      <p>The AI reads one of our pages and lists it as a source for its answer. The reader may never notice our name.</p>
+      <p class="eg"><strong>Example:</strong> someone asks what purchase costs are in Berlin. The AI answers and links to our guide as a source.</p>
+    </div>
+    <div class="term">
+      <h3>Mention <span class="status gap">The gap</span></h3>
+      <p>The AI writes our name in the answer itself. This is what makes a person remember us and contact us.</p>
+      <p class="eg"><strong>Example:</strong> someone asks which agency can help a foreign buyer in Berlin. The AI lists agencies by name.</p>
+    </div>
+  </div>
+
+  <h2>Six months since the new domain went live</h2>
+  <div class="charts">
+    <div class="card">
+      <h4>Everything started at zero in July and is growing</h4>
+      <svg viewBox="0 0 540 288" width="100%" role="img" aria-label="Line chart of citations, pages cited and mentions from July to December 2026">
+        <g stroke="#ece6da" stroke-width="1">
+          <line x1="34" y1="260" x2="440" y2="260"/><line x1="34" y1="198.5" x2="440" y2="198.5"/>
+          <line x1="34" y1="137" x2="440" y2="137"/><line x1="34" y1="75.5" x2="440" y2="75.5"/><line x1="34" y1="14" x2="440" y2="14"/>
+        </g>
+        <g font-size="11.5" fill="#8a8a8a" text-anchor="end">
+          <text x="27" y="264">0</text><text x="27" y="202.5">20</text><text x="27" y="141">40</text><text x="27" y="79.5">60</text><text x="27" y="18">80</text>
+        </g>
+        <g font-size="11.5" fill="#8a8a8a" text-anchor="middle">
+          <text x="40" y="280">Jul</text><text x="120" y="280">Aug</text><text x="200" y="280">Sep</text><text x="280" y="280">Oct</text><text x="360" y="280">Nov</text><text x="440" y="280">Dec</text>
+        </g>
+        <polyline fill="none" stroke="#2ea862" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" points="40,260 120,192.4 200,112.4 280,158.5 360,155.5 440,20.2"/>
+        <polyline fill="none" stroke="#a8946f" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" points="40,260 120,207.7 200,143.2 280,170.8 360,164.7 440,84.7"/>
+        <polyline fill="none" stroke="#111111" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" points="40,260 120,260 200,232.3 280,229.3 360,226.2 440,207.7"/>
+        <circle cx="440" cy="20.2" r="4.8" fill="#2ea862"/><circle cx="440" cy="84.7" r="4.8" fill="#a8946f"/><circle cx="440" cy="207.7" r="4.8" fill="#111"/>
+        <g font-size="12.5" font-weight="700">
+          <text x="451" y="24.5" fill="#23804b">Citations 78</text>
+          <text x="451" y="89" fill="#8a7650">Pages 57</text>
+          <text x="451" y="212" fill="#111">Mentions 17</text>
+        </g>
+      </svg>
+      <p class="note">Source: Semrush AI Visibility, 25 December 2026. November and December are exact. August to October are read from the Semrush chart and are approximate.</p>
+    </div>
+    <div class="card">
+      <h4>Where our 17 mentions come from</h4>
+      <div class="bars">
+        <div class="bars-title">By AI assistant</div>
+        <div class="bar"><span>Google AI Mode</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="n">6</span></div>
+        <div class="bar"><span>Google AI Overview</span><span class="track"><span class="fill" style="display:block;width:83%"></span></span><span class="n">5</span></div>
+        <div class="bar"><span>ChatGPT</span><span class="track"><span class="fill" style="display:block;width:50%"></span></span><span class="n">3</span></div>
+        <div class="bar"><span>Gemini</span><span class="track"><span class="fill" style="display:block;width:50%"></span></span><span class="n">3</span></div>
+        <div class="bars-title">By country</div>
+        <div class="bar"><span>Germany</span><span class="track"><span class="fill" style="display:block;width:100%;background:#111"></span></span><span class="n">15</span></div>
+        <div class="bar"><span>Brazil</span><span class="track"><span class="fill" style="display:block;width:7%;background:#111"></span></span><span class="n">1</span></div>
+        <div class="bar"><span>Israel</span><span class="track"><span class="fill" style="display:block;width:7%;background:#111"></span></span><span class="n">1</span></div>
+      </div>
+      <p class="note">Two thirds come from Google, which is where our SEO work is focused.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Sweet Home · AI Visibility Report · December 2026</span><span>Page 1 of 3</span></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <div class="head">
+    <div class="logo"><img src="../public/images/Sweet%20Home%20Logo.png" alt="Sweet Home"></div>
+    <div class="head-meta"><strong>AI Visibility Report</strong><br>What works, what is missing</div>
+  </div>
+  <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <h2><span class="num">1</span>What our SEO work already does for AI</h2>
+  <p class="lead">AI assistants build their answers from pages they can find, read and trust. That is exactly what the SEO plan with Adi has been building since August.</p>
+
+  <table>
+    <thead><tr><th>What we have done</th><th>Why it helps with AI</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tick">✓</span>Cleaned up after the domain move: old links redirected, duplicates removed, key pages indexed</td><td>An AI can only quote a page it is able to find. Google's AI answers draw on the pages Google has stored.</td></tr>
+      <tr><td><span class="tick">✓</span>Published in-depth Berlin guides with real figures and official sources</td><td>Prices, rents, purchase costs, districts: these are the pages AI quotes, and why 57 of ours are already used as sources.</td></tr>
+      <tr><td><span class="tick">✓</span>Wrote out questions and answers on district pages and guides, and opened articles with the direct answer</td><td>A clear question followed by a clear answer is the easiest thing for an AI to lift into its reply.</td></tr>
+      <tr><td><span class="tick">✓</span>Added our company details in a format machines read: name, address, phone, social profiles</td><td>Helps AI understand that Sweet Home is a real estate company in Berlin, and which one.</td></tr>
+      <tr><td><span class="tick">✓</span>Show the author and their role, the "last updated" date, and refresh the figures each year</td><td>AI prefers information that is current and comes from a named person.</td></tr>
+      <tr><td><span class="tick">✓</span>Added a short guide file for AI assistants and began naming "Sweet Home Berlin" inside our articles</td><td>Two steps Adi introduced that are aimed directly at AI.</td></tr>
+      <tr><td><span class="tick">✓</span>Confirmed that AI assistants are allowed to read the site</td><td>Tested on 26 December with simulated visits from ChatGPT, Perplexity and Claude. All were let in.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">2</span>What is still missing</h2>
+  <p class="lead">Our current plan improves the website. The points below are mostly outside it.</p>
+
+  <div class="gaps">
+    <div class="gapcard big">
+      <div class="n">1</div>
+      <h3>Other websites rarely talk about us <span class="pill">Biggest gap</span></h3>
+      <p>An AI names the companies it has seen named many times, in many places. A study of 75,000 brands by Ahrefs found that being mentioned on other websites is the strongest signal linked to being named by Google's AI, far stronger than the number of links pointing to a site. Our plan so far has only updated the website address on our social profiles. Reviews, business directories, property portals and press are not yet part of it.</p>
+    </div>
+    <div class="gapcard">
+      <div class="n">2</div>
+      <h3>We use three versions of our name</h3>
+      <p>"Sweet Home", "Sweet Home Berlin" and "Sweet Home Real Estate Investments GmbH" all appear on the site. "Sweet Home" on its own is an everyday phrase, so an AI cannot easily tell it means our company.</p>
+    </div>
+    <div class="gapcard">
+      <div class="n">3</div>
+      <h3>We answer "how", not yet "who"</h3>
+      <p>Our guides answer questions like "how much are purchase costs?". Mentions come from questions like "which agency should I use?". For those, AI needs clear facts about us that it can repeat.</p>
+    </div>
+    <div class="gapcard">
+      <div class="n">4</div>
+      <h3>We cannot yet see AI enquiries</h3>
+      <p>Our lead tracking recognises visitors from Google and Bing. It does not yet recognise visitors who arrive from ChatGPT, Gemini or Perplexity, so we cannot tell whether AI brings us clients.</p>
+    </div>
+    <div class="gapcard">
+      <div class="n">5</div>
+      <h3>A few small technical gaps</h3>
+      <p>The machine-readable questions on each guide are generic rather than the guide's own, and the author details given to machines are only a name. Both are quick to fix.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Sweet Home · AI Visibility Report · December 2026</span><span>Page 2 of 3</span></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page">
+  <div class="head">
+    <div class="logo"><img src="../public/images/Sweet%20Home%20Logo.png" alt="Sweet Home"></div>
+    <div class="head-meta"><strong>AI Visibility Report</strong><br>Recommended plan</div>
+  </div>
+  <div class="bricks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <h2><span class="num">3</span>What we recommend</h2>
+  <p class="lead">Keep the SEO plan exactly as it is, and add a second track for the brand. Three parts, in order of impact.</p>
+
+  <div class="track main">
+    <div class="track-head"><h3>A. Keep the SEO plan running</h3><span class="who">No change</span></div>
+    <p class="body">It is the engine behind the 78 citations, and citations are how AI discovers us in the first place. The six articles waiting in the current batch, and the yearly refresh of figures, all feed it.</p>
+  </div>
+
+  <div class="track">
+    <div class="track-head"><h3>B. Get Sweet Home talked about outside our website</h3><span class="who">Needs the Sweet Home team</span></div>
+    <ul>
+      <li><strong>Google Business Profile:</strong> make sure it is complete and active, and ask satisfied clients for reviews. Reviews are among the first things an AI reads about a local company.</li>
+      <li><strong>Portals and directories:</strong> an agency profile on the main German property portals and business directories, always with the identical name, address and phone number.</li>
+      <li><strong>Be named by others:</strong> Berlin press, sites for expats and international investors, and the websites of partners such as developers, banks and notaries. One article that names us is worth more here than one that only links to us.</li>
+      <li><strong>Social profiles:</strong> the same name and the same one-line description on Instagram, Facebook and LinkedIn.</li>
+    </ul>
+  </div>
+
+  <div class="track">
+    <div class="track-head"><h3>C. Small improvements on the website</h3><span class="who">Website work · Medialy</span></div>
+    <ul>
+      <li>Give each guide its own questions and answers in the machine-readable data.</li>
+      <li>Connect each article's author to their role and their profile on the About page.</li>
+      <li>Track enquiries that arrive from ChatGPT, Gemini and Perplexity as their own source.</li>
+      <li>Register the site with Bing as well as Google, and confirm in Cloudflare that AI assistants are not blocked.</li>
+      <li>Review the About and Services pages so they state plain facts about us that an AI can repeat: who we help, in which languages, and what we have done.</li>
+    </ul>
+  </div>
+
+  <div class="two">
+    <div class="decision">
+      <div class="tag">Decision needed from you</div>
+      <h3>One public name, everywhere</h3>
+      <p>We suggest <strong>"Sweet Home Berlin"</strong> as the single public name, on the site and on every outside profile, with the GmbH name kept for legal text only. It is distinctive and says where we are. This reverses an earlier choice to keep "Sweet Home" in the site's company data, so it should be agreed with Adi before we change anything.</p>
+      <p style="margin-top:8px">Once agreed, we update the website in one go and the team updates the outside profiles to match.</p>
+    </div>
+    <div class="expect">
+      <h3>What to expect</h3>
+      <ul>
+        <li>This builds over months, not weeks. Citations moved first; mentions follow more slowly.</li>
+        <li>The numbers are still small, so they will jump up and down from month to month.</li>
+        <li>The score of 27 compares us with the competitors set in Semrush. Against large portals it will stay modest even as we improve.</li>
+        <li>Nobody can guarantee what an AI will say. We can only raise the odds, and check the Semrush figures each month.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="sources"><strong>Sources:</strong> Semrush AI Visibility Overview for sweethome-immobilien.de, 25 December 2026, and Semrush's published definitions of its metrics. Ahrefs, "An Analysis of AI Overview Brand Visibility Factors (75K Brands Studied)"; it reports a link between the two, not proof of cause. Website findings come from a review of the site and its work log on 26 December 2026. The access test used simulated visits; real AI crawlers can be treated differently by Cloudflare, which is why that setting is on the list above.</p>
+
+  <div class="foot"><span>Sweet Home · AI Visibility Report · December 2026 · Prepared by Medialy Agency</span><span>Page 3 of 3</span></div>
+</section>
+
+</body>
+</html>
